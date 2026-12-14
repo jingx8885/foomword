@@ -1,0 +1,114 @@
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  color: var(--ink);
+  background: var(--card);
+  padding: 0;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  width: min(680px, calc(100% - 40px));
+  max-width: none;
+  max-height: 90dvh;
+  box-shadow: 5px 6px 0 var(--line);
+  overscroll-behavior: contain;
+}
+dialog[open] { animation: appear .17s ease-out }
+dialog::backdrop { background: #161a2c8f; backdrop-filter: blur(4px) }
+@keyframes appear { from { transform: translateY(12px); opacity: 0 } }
+.dialog-content { padding: 27px 32px 26px; position: relative }
+.close { position: absolute; top: 25px; right: 26px }
+.lesson-top, .lesson-row, .lesson-bottom { display: flex; align-items: center }
+.lesson-top { padding-right: 38px; gap: 4px; margin-top: -2px }
+.lesson-top .tag { margin-right: auto }
+.lesson h2 { margin-top: 14px; align-items: start }
+dialog h2 { font-size: 36px; font-weight: 850; letter-spacing: -.05em; line-height: 1.12 }
+dialog .local-name { display: block; font-size: 16px }
+.definition { color: var(--muted); margin: 10px 0 23px; font-size: 17px; line-height: 1.5 }
+.prompt { background: var(--paper); border: 1px solid var(--faint); padding: 13px 18px 16px; border-radius: 12px }
+.prompt p { font-size: 15px; line-height: 1.55; margin-top: 8px; overflow-wrap: anywhere }
+.prompt small { margin-top: 10px; display: block; color: var(--muted) }
+.lesson-row { gap: 12px; flex-wrap: wrap }
+.lesson-row h3 { font-weight: 820; font-size: 18px; letter-spacing: -.025em }
+.lesson-row .select { margin-left: auto; font-size: 13px; gap: 4px; padding: 5px 8px; border: 1px solid var(--faint); background: var(--card) }
+.copy, .rerun { font-size: 14px; gap: 6px; padding: 5px 0 }
+.copy:hover, .rerun:hover, .next:hover { text-decoration: underline }
+.live { margin-top: 21px }
+.live .lesson-row { margin-bottom: 10px }
+.js { font-family: monospace; color: var(--muted); font-size: 13px }
+.rerun { margin-left: auto }
+.console {
+  border-radius: 12px;
+  background: #1b2233;
+  min-height: 58px;
+  color: white;
+  padding: 17px 20px;
+}
+.output { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; animation: reveal .45s ease-out }
+@keyframes reveal { from { opacity: .2; transform: translateY(3px) } }
+.output span { color: #ccd8f3; font-weight: 600 }
+.output code { font: 600 15px/1.5 ui-monospace, monospace; overflow-wrap: anywhere }
+.output strong { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px }
+.trials { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; font-size: 13px }
+.trials span { margin-right: auto; font-family: ui-monospace, monospace }
+.trials button { background: #334259; border-radius: 6px; padding: 6px 11px }
+.trials button:hover { background: #4e6281 }
+.trials button[aria-pressed="true"] { background: var(--yellow); color: #181924 }
+.ball { animation: pop .25s ease-out both }
+@keyframes pop { from { opacity: .2 } to { opacity: 1 } }
+.passed { color: #88ecc3 }
+.failed { color: #ff8877 }
+.plot { display: block; width: 100%; max-height: 115px; margin-bottom: 15px; padding-block: 1px 12px; border-bottom: 1px dashed #4a5469 }
+.plot text { fill: #f6f6ff; text-anchor: middle; font: 14px ui-monospace, monospace }
+.trace { stroke-dasharray: 1; animation: trace 1.1s ease-in-out }
+.scan { animation: scan 1.5s linear; opacity: 0 }
+@keyframes scan { 0% { transform: translateX(0); opacity: 1 } 100% { transform: translateX(422px); opacity: 1 } }
+@keyframes trace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+summary { list-style: none; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; cursor: pointer }
+summary::-webkit-details-marker { display: none }
+details[open] summary svg:last-child { transform: rotate(90deg) }
+.code-block { padding: 12px 16px 17px; border-radius: 12px; font-size: 14px; color: #e0ebff; background: #1b2233; margin-top: 10px }
+.code-block button { display: flex; margin-left: auto }
+.code-block pre { overflow: auto; padding-block: 3px; line-height: 1.5; tab-size: 2 }
+.related { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 16px; font-size: 13px }
+.related span { color: var(--muted) }
+.related button { text-decoration: underline; text-underline-offset: 3px }
+.related a { color: var(--muted); margin-left: auto; text-underline-offset: 3px }
+.lesson-bottom { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--faint); gap: 8px }
+.lesson-bottom button { font-size: 15px }
+.learn { padding: 10px 15px; background: var(--pressed); border-radius: 8px }
+.learn[aria-pressed="true"] { background: #c9f4e3; color: #146544 }
+.prev { margin-left: auto }
+.practice { max-width: 510px }
+.practice h2 { display: flex; align-items: center; gap: 9px; padding-right: 34px; font-size: 30px }
+.practice p { margin: 17px 0; color: var(--muted); font-size: 17px; line-height: 1.5 }
+.practice .select, .options button { width: 100%; border: 1.5px solid; border-radius: 10px; padding: 14px; justify-content: space-between; text-align: left }
+.wide { width: 100%; margin-block: 20px 6px }
+.practice-progress { display: flex; align-items: center; gap: 12px; margin-block: 25px; font-weight: 700; font-size: 14px }
+.practice-progress progress { flex: 1; width: 100%; min-width: 40px; accent-color: var(--success) }
+.practice p.question { color: var(--ink); font-size: 19px; font-weight: 600; min-height: 85px }
+.options { display: grid; gap: 10px }
+.options button:hover:not(:disabled) { background: var(--pressed) }
+.options .right { color: #07573e; background: #c3f2d9 }
+.options .wrong { color: #882616; background: #ffdbd3 }
+.score { padding-block: 30px; display: flex; align-items: center; justify-content: center; gap: 20px; font: 56px/1 var(--pixel) }
+.score svg { fill: var(--yellow) }
+.review { width: 100%; padding: 14px 0; border-bottom: 1px solid var(--faint); text-align: left }
+.review:hover { background: var(--pressed) }
+.review svg:last-child { margin-left: auto }
+
+@media (max-width: 600px) {
+  dialog { width: calc(100% - 24px); max-height: 93dvh; border-radius: 14px; box-shadow: 3px 4px 0 var(--line) }
+  .dialog-content { padding: 17px 16px 16px }
+  .close { top: 15px; right: 11px }
+  dialog h2 { font-size: 30px }
+  .definition { font-size: 16px; margin-bottom: 15px }
+  .prompt { padding: 12px }
+  .lesson-row { gap: 9px }
+  .lesson-row h3 { font-size: 16px }
+  .prompt h3 { flex: 1 0 100% }
+  .lesson-row .select { margin: 0 auto 0 0 }
+  .lesson-bottom { flex-wrap: wrap; gap: 4px }
+  .lesson-bottom button { font-size: 13px; gap: 3px }
+  .learn { padding: 9px 6px }
+  .console { padding: 13px }
+  .practice h2 { font-size: 25px }
+}

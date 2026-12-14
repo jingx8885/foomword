@@ -1,0 +1,46 @@
+import type { WordDefinition } from '../../types'
+
+export default {
+  phase: 4,
+  phaseOrder: 8,
+  order: 28,
+  en: {
+    name: "Shader",
+    meaning: "A small GPU program can shape geometry or decide how each fragment looks.",
+    task: "Simulate a fragment shader that inverts 8-bit RGB [40,120,255] and return the new color",
+  },
+  zh: {
+    name: "着色器",
+    meaning: "运行在 GPU 上的小程序，可以改变几何形状或决定每个片元的外观。",
+    task: "模拟片元着色器，将 8 位 RGB [40,120,255] 反色并返回新颜色",
+  },
+  ja: {
+    name: "シェーダー",
+    meaning: "GPU 上で動く小さなプログラムで、形状や各フラグメントの見た目を決めます。",
+    task: "フラグメントシェーダーを模擬し、8 ビット RGB [40,120,255] を反転した色を返して",
+  },
+  es: {
+    name: "Sombreador",
+    meaning: "Un programa pequeño de la GPU puede cambiar la geometría o definir el aspecto de cada fragmento.",
+    task: "Simula un sombreador de fragmentos que invierte el RGB de 8 bits [40,120,255] y devuelve el nuevo color",
+  },
+  ko: {
+    name: "셰이더",
+    meaning: "GPU에서 실행되는 작은 프로그램으로 기하 구조나 각 프래그먼트의 모양을 정합니다.",
+    task: "프래그먼트 셰이더를 모사해 8비트 RGB [40,120,255]를 반전한 색상을 반환해 줘",
+  },
+  fr: {
+    name: "Shader",
+    meaning: "Un petit programme sur le GPU modifie la géométrie ou définit l’aspect de chaque fragment.",
+    task: "Simule un shader de fragments qui inverse la couleur RVB 8 bits [40,120,255] et renvoie la nouvelle couleur",
+  },
+  tags: "GLSL HLSL WGSL GPU WebGL Unity Godot fragment color",
+  related: ['depth-buffer', 'deferred-rendering', 'draw-call', 'ambient-occlusion', 'bloom', 'anti-aliasing'],
+  trial: {
+    variable: "red",
+    initial: 40,
+    alternatives: {"128":[127,135,0],"255":[0,135,0]},
+  },
+  demo: (red = 40) => [red, 120, 255].map(channel => 255 - channel),
+  expected: [215, 135, 0],
+} satisfies WordDefinition

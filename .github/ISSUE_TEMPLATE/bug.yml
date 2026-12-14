@@ -1,0 +1,24 @@
+name: 网站故障 / Report a website bug
+description: 页面显示、操作或示例运行异常。 / Report a display problem, a broken interaction or an example that fails to run.
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: 哪个页面？怎样重现？ / Which page and steps reproduce the issue?
+      placeholder: |
+        打开「纯词库」，搜索 PWM，点击第一个词条。
+        Open the word library, search for PWM and select the first entry.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你期待看到什么？实际发生了什么？ / What did you expect and what happened?
+      description: 可以附上截图，请遮住个人信息。 / Screenshots are welcome. Hide personal details first.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 设备、浏览器和界面语言（可选） / Device, browser and interface language (optional)
+      placeholder: iPhone, Safari, 简体中文

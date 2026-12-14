@@ -1,0 +1,118 @@
+import { useEffect, useState } from 'react'
+import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Code2, Play, Route } from 'lucide-react'
+import { byId, execute, explain, type Result, type Word } from './dictionary'
+import { targets } from './data/word'
+import { promptFor, useLanguage } from './i18n'
+import { CopyButton, Modal, Save, Select, useStored } from './ui'
+import { Pixel } from './Pixel'
+import { Visualization } from './Visualization'
+import { variant } from './trials'
+import { feedbackLink, repository } from './community'
+
+function Sample({ entry }: { entry: Word }) {
+  const { lang, label } = useLanguage()
+  const [target, setTarget] = useStored('target', targets[0])
+  const [result, setResult] = useState<Result>()
+  const [runs, setRuns] = useState(0)
+  const trial = entry.trial
+  const [input, setInput] = useState(trial?.initial)
+  const prompt = promptFor(entry, lang, target, input)
+  const example = variant(entry, input)
+  useEffect(() => {
+    let active = true
+    execute(variant(entry, input)).then(value => { if (active) setResult(value) })
+    return () => { active = false }
+  }, [entry, input, runs])
+
+  return <>
+    <section className="prompt">
+      <div className="lesson-row">
+        <h3>{label('prompt')}</h3>
+        <Select title={label('target')} options={targets} value={target} change={setTarget} display={option => option} />
+        <CopyButton key={prompt} text={prompt} />
+      </div>
+      <p>{prompt}</p>
+      {target !== 'JavaScript' && <small>{label('onlyJS').replace('{lang}', target)}</small>}
+    </section>
+    <section className="live">
+      <div className="lesson-row">
+        <h3>{label('demo')}</h3>
+        <span className="js">JavaScript</span>
+        <button className="rerun" onClick={() => { setResult(undefined); setRuns(runs + 1) }}>
+          <Play size={14} fill="currentColor" />{label('run')}
+        </button>
+      </div>
+      <div className="console" aria-live="polite">
+        {trial && <div className="trials" role="group" aria-label={trial.variable}>
+          <span>{trial.variable}</span>
+          {[trial.initial, ...Object.keys(trial.alternatives).map(Number)].sort((left, right) => left - right).map(number =>
+            <button key={number} aria-pressed={number === input} onClick={() => {
+              if (input === number) return
+              setResult(undefined)
+              setInput(number)
+            }}>{number}</button>)}
+        </div>}
+        {result && <>
+          {result.passed && <Visualization key={`${runs}-${input}`} entry={entry} input={input} output={result.output} />}
+          <div className="output">
+            <span>{label('actual')}</span><code>{result.output}</code>
+            <strong className={result.passed ? 'passed' : 'failed'}>
+              {result.passed ? <CircleCheck size={17} /> : <CircleX size={17} />}
+              {label(result.passed ? 'tested' : 'failed')}
+            </strong>
+          </div>
+          {!result.passed && <p>{label('expected')} <code>{JSON.stringify(example.expected)}</code></p>}
+        </>}
+      </div>
+      <details>
+        <summary><Code2 size={18} />{label('code')}<ChevronRight size={17} /></summary>
+        <div className="code-block">
+          <CopyButton key={input} text={example.source} />
+          <pre><code>{example.source}</code></pre>
+        </div>
+      </details>
+    </section>
+  </>
+}
+
+export function Lesson({ entry, queue, saved, learned, save, mark, open, close, guided, workflow }: {
+  entry: Word, queue: Word[], saved: boolean, learned: boolean, save: () => void,
+  mark: () => void, open: (entry: Word) => void, close: () => void, guided?: boolean,
+  workflow?: { title: string, show: () => void },
+}) {
+  const { lang, label } = useLanguage()
+  const position = queue.indexOf(entry)
+  const change = (next: Word) => {
+    open(next)
+    document.querySelector('dialog')?.scrollTo(0, 0)
+  }
+  return <Modal close={close} className={`lesson ${entry.field}`}>
+    <div className="lesson-top">
+      <span className="tag"><Pixel type={entry.field} size={20} />{label(entry.field)}</span>
+      <CopyButton text={`${location.origin}${location.pathname}#${entry.id}`} link key={entry.id} />
+      <Save entry={entry} active={saved} toggle={save} />
+    </div>
+    <h2 id="modal-heading">{entry.name.en}</h2>
+    {entry.name[lang] !== entry.name.en && <span className="local-name">{entry.name[lang]}</span>}
+    <p className="definition">{explain(entry, lang).meaning}</p>
+    <Sample key={entry.id} entry={entry} />
+    {workflow && <button className="find-phase" onClick={workflow.show}>
+      <Route size={16} />{label('workflows')} · {workflow.title}<ChevronRight size={16} />
+    </button>}
+    <div className="related">
+      <span>{label('related')}</span>
+      {entry.related.slice(0, 3).map(id => {
+        const item = byId.get(id)
+        return item && <button key={id} onClick={() => change(item)}>{item.name.en}</button>
+      })}
+      {repository && <a href={feedbackLink(entry)} target="_blank" rel="noopener noreferrer">{label('suggestEdit')} ↗</a>}
+    </div>
+    <div className="lesson-bottom">
+      <button className="learn" aria-pressed={learned} onClick={mark}><Check size={18} />{label(learned ? 'learned' : 'understood')}</button>
+      {guided ? <button className="next prev" onClick={close}>{label('returnProject')}<ChevronRight size={18} /></button> : queue.length > 1 && <>
+        <button className="icon-btn prev" aria-label={label('prev')} title={label('prev')} onClick={() => change(queue[(position + queue.length - 1) % queue.length])}><ChevronLeft size={20} /></button>
+        <button className="next" onClick={() => change(queue[(position + 1) % queue.length])}>{label('next')}<ChevronRight size={18} /></button>
+      </>}
+    </div>
+  </Modal>
+}

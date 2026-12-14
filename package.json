@@ -1,0 +1,32 @@
+{
+  "name": "foomword",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT AND CC-BY-4.0",
+  "repository": "github:jingx8885/foomword",
+  "bugs": "https://github.com/jingx8885/foomword/issues",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "new:word": "tsx scripts/new-word.ts",
+    "test": "tsx scripts/check.ts",
+    "build": "tsc --noEmit && npm test && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/jersey-10": "^5.2.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  }
+}

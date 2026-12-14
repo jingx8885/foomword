@@ -1,0 +1,50 @@
+import type { WordDefinition } from '../../types'
+
+export default {
+  phase: 5,
+  phaseOrder: 5,
+  order: 32,
+  en: {
+    name: "Bisection Method",
+    meaning: "Find a root of a continuous function by repeatedly halving an interval that brackets a sign change.",
+    task: "Bracket the positive root of x²−2 by bisecting [1,2] three times and return the final interval",
+  },
+  zh: {
+    name: "二分法",
+    meaning: "对两端函数值异号的连续函数区间反复二分，逐步逼近零点。",
+    task: "从 [1,2] 开始二分三次，返回包含 x²−2 正根的最终区间",
+  },
+  ja: {
+    name: "二分法",
+    meaning: "連続関数の符号が両端で異なる区間を繰り返し半分にして、根に近づきます。",
+    task: "[1,2] を 3 回二分し、x²−2 の正の根を含む最後の区間を返して",
+  },
+  es: {
+    name: "Método de bisección",
+    meaning: "Acota una raíz de una función continua partiendo por la mitad un intervalo con cambio de signo.",
+    task: "Haz tres bisecciones desde [1,2] y devuelve el intervalo final que contiene la raíz positiva de x²−2",
+  },
+  ko: {
+    name: "이분법",
+    meaning: "연속 함수의 부호가 바뀌는 구간을 반복해서 절반으로 나누며 근을 찾습니다.",
+    task: "[1,2]에서 세 번 이분해 x²−2의 양의 근이 들어 있는 최종 구간을 반환해 줘",
+  },
+  fr: {
+    name: "Méthode de dichotomie",
+    meaning: "Pour trouver un zéro d’une fonction continue, on divise en deux un intervalle où le signe change.",
+    task: "À partir de [1,2], effectue trois dichotomies et renvoie le dernier intervalle contenant la racine positive de x²−2",
+  },
+  tags: "Python SciPy MATLAB root finding numerical analysis",
+  related: ['newtons-method', 'floating-point-tolerance'],
+  demo: () => {
+    let lower = 1
+    let upper = 2
+    for (let step = 0; step < 3; step++) {
+      const middle = (lower + upper) / 2
+      if (middle ** 2 < 2) lower = middle
+      else upper = middle
+    }
+    return [lower, upper]
+  },
+  expected: [1.375, 1.5],
+} satisfies WordDefinition

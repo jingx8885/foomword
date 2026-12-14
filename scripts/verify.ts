@@ -1,0 +1,182 @@
+import assert from 'node:assert/strict'
+import { runInNewContext } from 'node:vm'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { fields, locales, targets } from '../src/data/word'
+import { byId, catalog, execute, explain, searchWords, starters, words } from '../src/dictionary'
+import { Visualization } from '../src/Visualization'
+import { ProjectGraphic } from '../src/ProjectGraphic'
+import { local, projectPrompt, projects } from '../src/projects/index'
+import { flows, phaseIndex, phaseWords } from '../src/flows'
+import { flowLink, readRoute, stageLink, viewLink } from '../src/routes'
+import { variant } from '../src/trials'
+import { promptFor } from '../src/i18n'
+
+function checkText(value: string, context: string) {
+  assert.ok(typeof value === 'string' && value.trim(), `Missing ${context}`)
+  assert.doesNotMatch(value, /\bTODO\b/, `Unfinished ${context}`)
+}
+
+assert.equal(words.length, byId.size, 'Every word must have a unique URL')
+assert.equal(new Set(searchWords(words, '土豆姐', 'zh')).size, 12)
+assert.deepEqual(searchWords(words, '@poteto', 'en'), starters)
+for (const target of targets) {
+  const matches = searchWords(words, target, 'en')
+  assert.ok(matches.length && matches.every(entry => entry.tags.toLowerCase().split(' ').includes(target.toLowerCase())), target)
+}
+for (const [query, id] of [
+  ['cpp raycasting', 'raycasting'], ['C# raycasting', 'raycasting'], ['A*', 'a-star-search'],
+  ["Ohm's Law", 'ohms-law'], ['gradient-descent', 'gradient-descent'], ['Bézier curve', 'bezier-curve'],
+  ['Go API', 'api'], ['JS debounce', 'debounce'], ['Ｃ＋＋ raycasting', 'raycasting'],
+]) assert.equal(searchWords(words, query, 'en')[0]?.id, id, query)
+let total = 0
+let diagrams = 0
+for (const field of fields) {
+  const entries = catalog[field]
+  for (const word of entries) {
+    const title = `content/words/${field}/${word.id}.ts`
+    assert.ok(Number.isInteger(word.phase) && word.phase >= 1 && word.phase <= flows[field].length, `Invalid phase in ${title}`)
+    for (const lang of locales) {
+      const copy = explain(word, lang)
+      checkText(copy.name, `${title} ${lang}.name`)
+      checkText(copy.meaning, `${title} ${lang}.meaning`)
+      checkText(copy.task, `${title} ${lang}.task`)
+    }
+    checkText(word.tags, `${title} tags`)
+    assert.ok(Array.isArray(word.related) && word.related.length, `Missing related words in ${title}`)
+    assert.equal(word.related.length, new Set(word.related).size, `Repeated related word in ${title}`)
+    for (const id of word.related) assert.ok(id !== word.id && byId.has(id), `Invalid related word ${id} in ${title}`)
+    const trial = word.trial
+    if (trial) {
+      checkText(trial.variable, `${title} trial.variable`)
+      assert.ok(Number.isFinite(trial.initial) && Object.keys(trial.alternatives).length, `Invalid trial in ${title}`)
+      assert.deepEqual(await word.demo(trial.initial), word.expected, `Initial trial value in ${title}`)
+      for (const key of Object.keys(trial.alternatives)) {
+        assert.ok(Number.isFinite(Number(key)) && String(Number(key)) === key && Number(key) !== trial.initial, `Invalid trial input ${key} in ${title}`)
+      }
+    }
+    for (const input of [undefined, ...Object.keys(trial?.alternatives ?? {}).map(Number)]) {
+      const sample = variant(word, input)
+      const expected = JSON.stringify(sample.expected)
+      assert.ok(expected, `Missing JSON result in ${title}`)
+      assert.deepEqual(JSON.parse(expected), sample.expected, `Non-JSON value in ${title}`)
+      assert.deepEqual(await sample.demo(), sample.expected, `${title} ${input}`)
+      let printed: unknown
+      await runInNewContext(sample.source, { console: { log(value: unknown) { printed = value } } }, { timeout: 1000, filename: title })
+      assert.equal(JSON.stringify(printed), JSON.stringify(sample.expected), `Displayed code: ${title}`)
+      const result = await execute(sample)
+      assert.ok(result.passed, `${title} ${input}`)
+      const chart = Visualization({ entry: word, output: result.output, input: input ?? trial?.initial })
+      if (starters.includes(word)) assert.ok(chart, `Missing diagram: ${title}`)
+      if (chart) {
+        const svg = renderToStaticMarkup(chart)
+        assert.doesNotMatch(svg, /NaN|Infinity|undefined/, `Diagram: ${title}`)
+        if (input === undefined) diagrams++
+      }
+      if (input !== undefined) {
+        for (const lang of locales) {
+          assert.notEqual(promptFor(word, lang, 'JavaScript', input), promptFor(word, lang, 'JavaScript'), `${lang} ${title}`)
+        }
+      }
+      total++
+    }
+  }
+  console.log(`${field}: ${entries.length} examples and snippets verified`)
+}
+for (const lang of locales) {
+  for (const entry of words) {
+    const copy = explain(entry, lang)
+    assert.equal(entry.name[lang], copy.name)
+    assert.ok(searchWords([entry], entry.name[lang], lang).includes(entry))
+    for (const target of targets) {
+      const prompt = promptFor(entry, lang, target)
+      assert.ok(prompt.includes(entry.name.en) && prompt.includes(target) && prompt.includes(copy.task))
+      if (!entry[lang]) assert.equal(prompt, promptFor(entry, 'en', target))
+    }
+  }
+}
+console.log(`${words.length} terms, ${total} examples and variants, ${diagrams} diagrams, ${locales.length} languages, ${targets.length} prompt targets verified`)
+
+let stageCount = 0
+for (const field of fields) {
+  const project = projects[field]
+  assert.equal(project.field, field)
+  assert.equal(project.steps.length, 5, field)
+  assert.equal(project.cases.length, 3, field)
+  assert.equal(new Set(project.cases.map(item => item.label)).size, 3, field)
+  const terms = project.steps.flatMap(stage => stage.terms)
+  assert.equal(new Set(terms.map(([id]) => id)).size, 10, field)
+  for (const [id] of terms) assert.ok(byId.has(id), `Missing project word ${field}/${id}`)
+  const copy = [
+    project.title, project.goal, project.control,
+    ...project.steps.flatMap(stage => [stage.title, stage.task]),
+    ...terms.map(([, usage]) => usage),
+  ]
+  for (const text of copy) {
+    assert.equal(text.length, locales.length, field)
+    for (const lang of locales) checkText(local(text, lang), `project ${field} ${lang}`)
+  }
+  for (const [step, stage] of project.steps.entries()) {
+    assert.equal(stage.terms.length, 2, `${field} step ${step + 1}`)
+    const link = stageLink(field, step)
+    assert.deepEqual(readRoute(link), { section: 'projects', project: field, step, lesson: undefined })
+    for (const [id] of stage.terms) assert.equal(readRoute(`${link}/${id}`).lesson, byId.get(id))
+  }
+  assert.equal(readRoute(stageLink(field, project.steps.length)).step, project.steps.length)
+  for (const { label: input, expected } of project.cases) {
+    const results = project.run(input)
+    assert.equal(results.length, project.steps.length, field)
+    assert.deepEqual(results, expected, `${field} input ${input}`)
+    for (const step of project.steps.keys()) {
+      const context = `${field} step ${step + 1} input ${input}`
+      const output = results.slice(0, step + 1)
+      const svg = renderToStaticMarkup(createElement(ProjectGraphic, { field, step, input, output }))
+      assert.match(svg, /<svg\b/, context)
+      assert.doesNotMatch(svg, /NaN|Infinity|undefined/, context)
+      for (const lang of locales) {
+        const requirements = project.steps.slice(0, step + 1).flatMap(stage => [
+          local(stage.task, lang, input), ...stage.terms.map(([id]) => byId.get(id)!.name.en),
+        ])
+        for (const target of targets) {
+          const prompt = projectPrompt(project, lang, target, input, step)
+          assert.ok(prompt.includes(target) && requirements.every(part => prompt.includes(part)), `${context} ${lang} ${target}`)
+          assert.doesNotMatch(prompt, /\{input\}|undefined/, context)
+        }
+      }
+      stageCount++
+    }
+  }
+}
+console.log(`${fields.length} projects, ${stageCount} stage outputs, diagrams and cumulative prompts verified`)
+
+assert.equal(readRoute('').section, 'flow')
+assert.equal(readRoute('', '?q=poteto').section, 'words')
+assert.equal(readRoute('#words').section, 'words')
+assert.equal(readRoute('#debounce').lesson, byId.get('debounce'))
+assert.equal(readRoute('#saved/debounce').saved, true)
+assert.equal(readRoute('#flow/games/900').step, 4)
+assert.equal(readRoute('#flow/games/1.5').step, 0)
+for (const field of fields) {
+  const phases = flows[field]
+  assert.equal(phases.length, 5)
+  const expected = words.filter(entry => entry.field === field).map(entry => entry.id)
+  assert.deepEqual(phases.flatMap(phase => phase.terms).sort(), expected.sort(), `Coverage for ${field}`)
+  for (const [step, phase] of phases.entries()) {
+    assert.ok(phase.terms.length >= 5)
+    for (const lang of locales) {
+      checkText(local(phase.title, lang), `flow ${field} ${step + 1} ${lang} title`)
+      checkText(local(phase.task, lang), `flow ${field} ${step + 1} ${lang} task`)
+    }
+    const link = flowLink(field, step)
+    for (const entry of phaseWords(field, step)) {
+      assert.equal(phaseIndex(entry), step)
+      const route = readRoute(`${link}/${entry.id}`)
+      assert.equal(route.flow, field)
+      assert.equal(route.step, step)
+      assert.equal(route.lesson, entry)
+      assert.equal(viewLink(route), link)
+      assert.equal(readRoute(`#words/${entry.id}`).lesson, entry)
+    }
+  }
+}
+console.log(`${fields.length} workflows, ${words.length} word placements and routes verified`)

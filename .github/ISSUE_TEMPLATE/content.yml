@@ -1,0 +1,35 @@
+name: 内容共创 / Suggest content
+description: 提词、勘误、翻译或建议项目，无需写代码。 / Suggest a term, correction, translation or project. No coding needed.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎用你熟悉的语言写几句话。想不起术语也没关系，说说你想实现什么效果就好。
+
+        Write in any language. If you don’t know the term, just describe the effect you want.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 建议类型 / Suggestion type
+      options:
+        - 新词 / New term
+        - 内容勘误 / Correction
+        - 翻译 / Translation
+        - 项目或流程 / Project or workflow
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 你想添加或修改什么？ / What would you add or change?
+      description: 勘误或翻译请附上原文、语言和建议写法。 / For corrections or translations, include the original text, language and suggested wording.
+      placeholder: |
+        希望学会让游戏角色按住跳跃键越久就跳得越高。
+        I want to learn how to make a character jump higher when I hold the button longer.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充材料（可选） / Extra context (optional)
+      description: 可以贴上相关词条、项目步骤、提示词或参考资料。 / Share a related term, project step, prompt or reference.

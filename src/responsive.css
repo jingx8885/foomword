@@ -1,0 +1,148 @@
+:is(:lang(es), :lang(fr), :lang(ja)) .category { padding-inline: clamp(8px, 1vw, 14px); font-size: 14px }
+@media (min-width: 1640px) {
+  #root { max-width: 2048px; margin-inline: auto }
+  .hero-content { min-height: 505px }
+}
+@media (max-width: 1250px) {
+  .category { padding-inline: 12px; gap: 7px }
+  .categories { gap: 10px }
+  .category svg.pixel { width: 23px; height: 23px }
+  .catalog { padding-top: 29px }
+  .search { height: 55px }
+  .cards { gap: 20px }
+  .card { padding-inline: 19px }
+}
+@media (max-width: 1090px) {
+  :root { --gutter: 4vw }
+  .category { height: 43px; border-radius: 9px; font-size: 14px; gap: 6px; padding-inline: 8px }
+  .category.all { padding-inline: 14px }
+  .hero-content { min-height: 330px; padding-block: 18px 60px }
+  h1:before { width: .24em }
+  .flyer { width: 40vw; left: 58.5%; top: 5% }
+  .header-row { grid-template-columns: auto 1fr auto; gap: 18px }
+  nav { justify-content: center; gap: 16px }
+  nav button { font-size: 14px; gap: 5px }
+  .hero p { max-width: 54vw }
+  .search { height: 52px; padding-inline: 12px; gap: 9px }
+  .search input { font-size: 16px }
+  .card h3 { font-size: 24px }
+  .card p { font-size: 15px }
+  .toolbar { margin-block: 30px 18px }
+}
+@media (min-width: 661px) and (max-width: 960px) {
+  .category { flex: 1 1 20% }
+}
+@media (min-width: 961px) and (max-width: 1130px) {
+  :is(:lang(es), :lang(fr), :lang(ja)) .category { flex: 1 1 20% }
+}
+@media (max-width: 930px) {
+  .header-row { height: 68px }
+  .brand { font-size: 37px; gap: 7px }
+  .brand img { width: 36px; height: 36px }
+  nav { gap: 18px }
+  nav button { font-size: 14px; gap: 6px }
+  nav svg { width: 18px; height: 18px }
+  .header-actions { gap: 9px }
+  .language { gap: 5px; font-size: 14px }
+  kbd { display: none }
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .hero-content { padding-block: 16px 60px; min-height: 290px }
+  .search .random { width: 26px }
+  .flyer { top: auto; bottom: -14% }
+  .categories { justify-content: center }
+  .hero p { font-size: 16px; max-width: 49vw }
+  .suggestions { margin-top: 16px }
+  .list .card { grid-template-columns: 148px 1fr 1.2fr 30px; gap: 8px }
+  .list .card h3 { font-size: 18px }
+}
+@media (min-width: 801px) and (max-width: 900px) {
+  nav { gap: 12px }
+  nav button svg { display: none }
+}
+@media (max-width: 800px) {
+  footer .licenses { order: 1; width: 100% }
+  :root { --gutter: max(18px, 5vw) }
+  .header-row { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: 59px 44px; gap: 0 }
+  nav { grid-row: 2; grid-column: 1/-1; justify-content: space-around; height: 100%; gap: 8px }
+  nav button { height: 100%; font-size: 15px }
+  nav button[aria-current]:after, nav button:hover:after { bottom: 0; height: 4px }
+  .language { gap: 6px }
+  .hero-content { padding-block: 12px 50px; min-height: 250px }
+  .hero p { max-width: 48vw; margin-top: 9px; font-size: 15px; line-height: 1.35 }
+  .search { height: 48px; gap: 6px; padding-inline: 10px }
+  .search svg { width: 18px }
+  .search input { font-size: 14px }
+  .suggestions { font-size: 13px; gap: 11px }
+  .list .card { display: flex; align-items: flex-start; gap: 6px }
+  .list .card .save { top: 12px }
+  .list .card h3 { font-size: 21px }
+  .list .local-name { margin: 0 }
+  .cards { gap: 16px }
+  .toolbar h2 { font-size: 27px; gap: 8px }
+}
+@media (max-width: 660px) {
+  .brand { font-size: 35px }
+  .brand img { width: 34px; height: 34px }
+  .categories { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 4px var(--gutter) 8px; margin: -4px calc(-1 * var(--gutter)) -8px; scrollbar-width: none; mask-image: linear-gradient(to right, #000 93%, transparent) }
+  .categories::-webkit-scrollbar { display: none }
+  .categories:after { content: ""; padding-right: 12px }
+  .hero-content { min-height: 0; padding-block: 17px max(45px,10vw) }
+  .landscape { background-size: auto 100%; background-position: 66% center }
+  h1 { font-size: 22.9vw; margin-top: 17px }
+  h1:before { display: none }
+  .stars i:nth-child(-n + 8) { display: none }
+  .stars i:nth-child(9) { top: 50% !important }
+  .speed { top: 40% }
+  .hero p { max-width: none; font-size: clamp(14px, 3.6vw, 17px); margin-top: 10px }
+  .search { width: 100%; flex: none; padding-inline: 12px 9px; gap: 8px; border-radius: 9px; height: 48px }
+  .search svg { width: 19px }
+  .search input { font-size: 16px }
+  .search input::placeholder { font-size: 14px }
+  .search .icon-btn { width: 25px; height: 32px }
+  .flyer { width: min(63vw, 305px); left: auto; top: auto; right: 4%; bottom: -8% }
+  .suggestions { font-size: 14px }
+  .suggestions button { padding-block: 3px }
+  .catalog { padding-block: 22px 45px }
+  .grid { grid-template-columns: minmax(0,1fr) }
+  .card { min-height: 208px; padding: 18px 19px }
+  .card .save { top: 13px; right: 12px }
+  .card h3 { font-size: 25px; margin-top: 13px }
+  .card p { margin: 8px 0 18px }
+  .category { height: 40px; font-size: 14px }
+  .toolbar { margin-block: 26px 16px; gap: 8px; flex-wrap: wrap }
+  .toolbar h2 { font-size: 24px; gap: 7px }
+  .count { font-size: 13px; padding: 3px 6px; border-radius: 5px }
+  .view-actions { gap: 10px; margin-left: auto }
+  .order { font-size: 14px; gap: 4px }
+  .layout button { width: 35px; height: 32px }
+  .layout svg { width: 17px }
+  footer { font-size: 12px }
+}
+@media (max-width: 410px) {
+  .header-actions { gap: 7px }
+  .language { gap: 4px; font-size: 13px }
+  .header-actions:after { display: none }
+  nav button { font-size: 14px; gap: 5px }
+  .suggestions { font-size: 13px; gap: 6px 10px }
+  .toolbar h2 { font-size: 22px }
+  .view-actions { gap: 7px }
+  .order { font-size: 13px }
+}
+@media (max-width: 540px) {
+  nav button { font-size: 13px }
+  nav button svg { width: 16px }
+  :is(:lang(fr), :lang(es), :lang(ja)) nav button { font-size: 12px }
+}
+@media (max-width: 380px) {
+  nav button svg { display: none }
+  .brand { font-size: 30px; gap: 6px }
+  .brand img { width: 30px; height: 30px }
+  .flyer { width: 59vw; bottom: -4% }
+}
+@media (max-width: 350px) {
+  .language svg:first-child { display: none }
+  nav { gap: 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}

@@ -1,0 +1,50 @@
+import type { WordDefinition } from '../../types'
+
+export default {
+  phase: 2,
+  phaseOrder: 8,
+  order: 5,
+  en: {
+    name: "Lerp",
+    meaning: "Pick a point a given fraction of the way from one value to another.",
+    task: "Move a platform 25% of the way from x=20 to x=100 and return its position",
+  },
+  zh: {
+    name: "线性插值",
+    meaning: "按给定比例，在起点和终点之间取值。",
+    task: "让平台从 x=20 向 x=100 移动全程的 25%，返回位置",
+  },
+  ja: {
+    name: "線形補間",
+    meaning: "二つの値の間で、指定した割合だけ進んだ位置を求めます。",
+    task: "足場を x=20 から x=100 までの 25% だけ進めて位置を返して",
+  },
+  es: {
+    name: "Interpolación lineal",
+    meaning: "Busca el punto a una fracción dada del recorrido entre dos valores.",
+    task: "Mueve una plataforma el 25% del trayecto de x=20 a x=100 y devuelve su posición",
+  },
+  ko: {
+    name: "선형 보간",
+    meaning: "두 값 사이에서 지정한 비율만큼 이동한 지점을 구합니다.",
+    task: "발판을 x=20에서 x=100까지 거리의 25%만큼 옮기고 위치를 반환해 줘",
+  },
+  fr: {
+    name: "Interpolation linéaire",
+    meaning: "On trouve le point situé à une fraction donnée du trajet entre deux valeurs.",
+    task: "Déplace une plateforme de 25 % du trajet de x=20 à x=100 et renvoie sa position",
+  },
+  tags: "C# Unity GDScript GLSL JavaScript animation linear interpolation",
+  related: ['easing', 'tween', 'keyframe', 'bezier-curve', 'polynomial-interpolation'],
+  trial: {
+    variable: "progress (%)",
+    initial: 25,
+    alternatives: {"50":60,"75":80},
+  },
+  demo: (percentage = 25) => {
+    const start = 20
+    const end = 100
+    return start + (end - start) * (percentage / 100)
+  },
+  expected: 40,
+} satisfies WordDefinition

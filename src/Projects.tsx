@@ -1,0 +1,185 @@
+import { useState, type Dispatch, type SetStateAction } from 'react'
+import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleCheck, Gamepad2, Play, Rocket, Trophy } from 'lucide-react'
+import { fields, targets } from './data/word'
+import { byId, type Word } from './dictionary'
+import { useLanguage } from './i18n'
+import { Pixel } from './Pixel'
+import { ProjectGraphic } from './ProjectGraphic'
+import { local, projects, projectDestination, projectPrompt, type Progress } from './projects/index'
+import { stageLink } from './routes'
+import type { Project } from '../content/types'
+import { CopyButton, Select, useStored } from './ui'
+
+type Navigation = { progress: Progress, go: (url: string) => void }
+
+export function ProjectList({ progress, go }: Navigation) {
+  const { label, lang } = useLanguage()
+  return <section className="project-list">
+    <div className="project-heading">
+      <div className="wrap">
+        <div className="project-row">
+          <h2><Pixel type="star" size={32} />{label('guided')}</h2>
+        </div>
+        <p>{label('projectIntro')}</p>
+        <img className="projects-mascot" src="/boost.webp" alt="" />
+      </div>
+    </div>
+    <div className="wrap projects-grid">
+      {fields.map(field => {
+        const project = projects[field]
+        const state = progress[field]
+        const completed = state?.completed.length ?? 0
+        const finished = completed === project.steps.length
+        const destination = projectDestination(field, progress)
+        return <button key={field} className={`project-card ${field}`} onClick={() => go(stageLink(field, destination))}>
+          <span className="project-art"><span className="tag"><Pixel type={field} size={18} />{label(field)}</span></span>
+          <strong>{local(project.title, lang)}</strong>
+          <span className="project-goal">{local(project.goal, lang)}</span>
+          <span className="project-meta">
+            {finished ? <span><CircleCheck size={16} />{label('completed')}</span>
+              : completed ? `${completed} / ${project.steps.length}` : label('projectSize')}
+            <b>{label(finished ? 'reviewStage' : state ? 'resume' : 'begin')}<ArrowRight size={16} /></b>
+          </span>
+        </button>
+      })}
+    </div>
+  </section>
+}
+
+type PageProps = Navigation & {
+  project: Project, step: number, open: (word: Word) => void,
+  setProgress: Dispatch<SetStateAction<Progress>>, practice: () => void,
+}
+
+export function ProjectPage({ project, step, go, open, progress, setProgress, practice }: PageProps) {
+  const { label, lang } = useLanguage()
+  const { field, steps, cases } = project
+  const state = progress[field]
+  const completed = state?.completed ?? []
+  const inputIndex = state?.input ?? 0
+  const currentCase = cases[inputIndex] ?? cases[0]
+  const input = currentCase.label
+  const full = completed.length === steps.length
+  const recap = step === steps.length && full
+  const active = step < steps.length ? step : full ? steps.length - 1 : steps.findIndex((_, index) => !completed.includes(index))
+  const stage = steps[active]
+  const finishing = full ? active === steps.length - 1 : completed.length === steps.length - 1 && !completed.includes(active)
+  const [runs, setRuns] = useState(0)
+  const [target, setTarget] = useStored('target', targets[0])
+  const output = project.run(input).slice(0, active + 1)
+  const passed = output.every((result, index) => result === currentCase.expected[index]) && output.length === active + 1
+  const prompt = projectPrompt(project, lang, target, input, active)
+  function record(position: number, done = completed, choice = inputIndex) {
+    setProgress(previous => ({ ...previous, [field]: { step: position, completed: done, input: choice } }))
+  }
+  function visit(position: number, done = completed) {
+    record(position, done)
+    go(stageLink(field, position))
+  }
+  function advance() {
+    const done = completed.includes(active) ? completed : [...completed, active]
+    const missing = steps.findIndex((_, index) => !done.includes(index))
+    visit(finishing ? steps.length : active + 1 < steps.length ? active + 1 : missing, done)
+  }
+  return <main className={`journey ${field}`}>
+    <div className="journey-sky">
+      <div className="wrap">
+        <div className="journey-top">
+          <button onClick={() => go('#projects')}><ArrowLeft size={17} />{label('guided')}</button>
+          <span className="tag"><Pixel type={field} size={18} />{label(field)}</span>
+        </div>
+        <h2>{local(project.title, lang)}</h2>
+        <p>{local(project.goal, lang)}</p>
+        <div className="flight-path" aria-hidden="true">
+          <div style={{ width: `${(recap ? steps.length : active) / steps.length * 100}%` }}><img src="/boost.webp" alt="" /></div>
+          <Pixel type="star" size={37} />
+        </div>
+      </div>
+    </div>
+    <div className="wrap journey-body">
+      <aside className="roadmap">
+        <div className="roadmap-head">{label('projectSize')}<span>{completed.length}/{steps.length}</span></div>
+        <ol>
+          {steps.map((item, index) => <li key={index}>
+            <button onClick={() => visit(index)} aria-current={!recap && active === index ? 'step' : undefined}
+              aria-label={`${index + 1}. ${local(item.title, lang)}`} className={completed.includes(index) ? 'checked' : ''}>
+              <span>{completed.includes(index) ? <Check size={17} /> : index + 1}</span>
+              <strong>{local(item.title, lang)}</strong>
+            </button>
+          </li>)}
+          <li><button disabled={!full} onClick={() => visit(steps.length)} aria-current={recap ? 'step' : undefined}
+            aria-label={label('recap')}><span><Trophy size={16} /></span><strong>{label('recap')}</strong></button></li>
+        </ol>
+      </aside>
+      <section className="stage-panel">
+        {recap ? <div className="recap">
+          <h2><Trophy size={30} fill="#ffda46" />{label('projectDone')}</h2>
+          <p>{label('recap')}</p>
+          {steps.map((item, index) => <button className="recap-row" key={index} onClick={() => visit(index)}>
+            <span>{index + 1}. {local(item.title, lang)}
+              <small>{item.terms.map(([id]) => byId.get(id)!.name.en).join(' + ')}</small>
+            </span><code>{output[index]}</code><ChevronRight size={17} />
+          </button>)}
+        </div> : <div className="stage-intro" key={active}>
+          <span className="stage-number">{label('step')} {active + 1} / {steps.length}</span>
+          <h2>{local(stage.title, lang)}</h2>
+          <p>{local(stage.task, lang, input)}</p>
+          {active > 0 && <div className="prior">{label('fromStep')} <code>{output[active - 1]}</code></div>}
+          <h3>{label('currentTerms')}</h3>
+          <div className="stage-terms">
+            {stage.terms.map(([id, usage]) => {
+              const entry = byId.get(id)!
+              return <button key={id} onClick={() => open(entry)}>
+                <strong>{entry.name.en} <ChevronRight size={17} /></strong>
+                {lang !== 'en' && entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
+                <span>{local(usage, lang, input)}</span>
+              </button>
+            })}
+          </div>
+        </div>}
+        <div className="simulation">
+          <div className="project-row">
+            <h3>{label('simulation')}</h3>
+            <button onClick={() => setRuns(value => value + 1)}><Play size={14} fill="currentColor" />{label('run')}</button>
+          </div>
+          <div className="console">
+            <div className="trials"><span>{local(project.control, lang)}</span>
+              {cases.map((item, index) => <button key={item.label} aria-pressed={input === item.label}
+                onClick={() => record(recap ? steps.length : active, completed, index)}>{item.label}</button>)}
+            </div>
+            <div key={`${active}-${input}-${runs}`} className="stage-graphic">
+              <ProjectGraphic field={field} step={active} input={input} output={output} />
+            </div>
+            <div className="output" aria-live="polite">
+              <span>{label('actual')}</span><code>{output[active]}</code>
+              <strong className={passed ? 'passed' : 'failed'}>{passed && <CircleCheck size={16} />}{label(passed ? 'tested' : 'failed')}</strong>
+            </div>
+          </div>
+        </div>
+        <details className="stage-prompt" open={recap}>
+          <summary><Rocket size={17} />{label('projectPrompt')}<ChevronRight size={16} /></summary>
+          <div className="prompt">
+            <div className="lesson-row">
+              <Select title={label('target')} options={targets} value={target} change={setTarget} display={item => item} />
+              <CopyButton text={prompt} key={prompt} />
+            </div>
+            <p>{prompt}</p>
+            {target !== 'JavaScript' && <small>{label('onlyJS').replace('{lang}', target)}</small>}
+          </div>
+        </details>
+        <div className="stage-nav">
+          {recap ? <>
+            <button onClick={() => visit(0)}><ArrowLeft size={17} />{label('reviewStage')}</button>
+            <button className="solid" onClick={practice}><Gamepad2 size={19} />{label('projectPractice')}</button>
+          </> : <>
+            {active > 0 && <button onClick={() => visit(active - 1)}><ArrowLeft size={17} />{label('prevStage')}</button>}
+            <button className="solid" onClick={advance} disabled={!passed}>
+              {label(finishing ? 'finish' : 'nextStage')}
+              <ArrowRight size={18} />
+            </button>
+          </>}
+        </div>
+      </section>
+    </div>
+  </main>
+}

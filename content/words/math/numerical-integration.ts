@@ -1,0 +1,48 @@
+import type { WordDefinition } from '../../types'
+
+export default {
+  phase: 5,
+  phaseOrder: 7,
+  order: 34,
+  en: {
+    name: "Numerical Integration",
+    meaning: "Approximate a definite integral by adding contributions from smaller intervals.",
+    task: "Estimate the integral of x² from 0 to 2 with two equal trapezoids",
+  },
+  zh: {
+    name: "数值积分",
+    meaning: "将区间分成小段，累加每段的近似积分来估算定积分。",
+    task: "将 [0,2] 等分为两段，用梯形法估算 x² 在该区间的积分",
+  },
+  ja: {
+    name: "数値積分",
+    meaning: "区間を細かく分け、各部分の寄与を足し合わせて定積分を近似します。",
+    task: "0 から 2 までの x² の積分を、幅の等しい 2 個の台形で近似して",
+  },
+  es: {
+    name: "Integración numérica",
+    meaning: "Aproxima una integral definida sumando las contribuciones de intervalos más pequeños.",
+    task: "Estima la integral de x² de 0 a 2 con dos trapecios de igual anchura",
+  },
+  ko: {
+    name: "수치 적분",
+    meaning: "구간을 잘게 나누고 각 구간의 기여분을 더해 정적분을 근사합니다.",
+    task: "폭이 같은 사다리꼴 2개를 써서 0부터 2까지 x²의 적분을 근사해 줘",
+  },
+  fr: {
+    name: "Intégration numérique",
+    meaning: "On approche une intégrale définie en additionnant les contributions de petits intervalles.",
+    task: "Estime l’intégrale de x² de 0 à 2 avec deux trapèzes de même largeur",
+  },
+  tags: "Python SciPy NumPy calculus quadrature trapezoidal rule",
+  related: ['monte-carlo-simulation', 'expected-value'],
+  demo: () => {
+    const step = (2 - 0) / 2
+    let area = 0
+    for (let left = 0; left < 2; left += step) {
+      area += (left ** 2 + (left + step) ** 2) * step / 2
+    }
+    return area
+  },
+  expected: 3,
+} satisfies WordDefinition

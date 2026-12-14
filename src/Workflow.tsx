@@ -1,0 +1,95 @@
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Gamepad2, Rocket } from 'lucide-react'
+import { fields, type Field } from './data/word'
+import { explain, type Word } from './dictionary'
+import { flows, phaseWords } from './flows'
+import { useLanguage } from './i18n'
+import { Pixel } from './Pixel'
+import { local, projectDestination, projects, type Progress } from './projects/index'
+import { flowLink, stageLink } from './routes'
+import { Sky } from './Sky'
+
+const icons = ['idea', 'plan', 'build', 'tune', 'finish'] as const
+
+type WorkflowProps = {
+  field: Field, step: number, learned: string[], progress: Progress,
+  go: (url: string, scroll?: boolean) => void, open: (word: Word) => void, practice: () => void,
+}
+
+export function Workflow({ field, step, learned, progress, go, open, practice }: WorkflowProps) {
+  const { lang, label } = useLanguage()
+  const phases = flows[field]
+  const stage = phases[step]
+  const terms = phaseWords(field, step)
+  const ids = phases.flatMap(phase => phase.terms)
+  const completed = ids.filter(id => learned.includes(id)).length
+  const projectTitle = local(projects[field].title, lang)
+  function selectPhase(position: number) {
+    go(flowLink(field, position), false)
+    document.querySelector('.flow-overview')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }
+  return <main>
+    <section className="hero">
+      <Sky words={terms.slice(0, 3).map(entry => entry.name.en)} />
+      <div className="wrap hero-content">
+        <h1 aria-label={`Foomword — ${label('workflows')}`}>FOOM<span>WORD</span></h1>
+        <p>{label('workflowIntro')}</p>
+        <div className="flow-fields" role="group" aria-label={label('subject')}>
+          {fields.map(option => <button key={option} aria-pressed={field === option} onClick={() => go(flowLink(option, 0), false)}>
+            <Pixel type={option} size={24} />{label(option)}
+          </button>)}
+        </div>
+      </div>
+    </section>
+    <section className={`wrap flow-overview ${field}`} aria-labelledby="flow-title">
+      <div className="flow-heading">
+        <h2 id="flow-title"><Pixel type="star" size={32} />{label('workflowTitle').replace('{field}', label(field))}</h2>
+        <div className="flow-progress">
+          <span>{label('learned')} <b>{completed} / {ids.length}</b></span>
+          <progress value={completed} max={ids.length} aria-label={label('learned')} />
+        </div>
+      </div>
+      <ol className="flow-track">
+        {phases.map((phase, index) => <li key={index}>
+          <button onClick={() => selectPhase(index)} aria-current={step === index ? 'step' : undefined}>
+            <span>{phase.terms.every(id => learned.includes(id)) ? <Check size={17} /> : `0${index + 1}`}</span>
+            <Pixel type={icons[index]} size={42} />
+            <strong>{local(phase.title, lang)}</strong>
+            <small>{phase.terms.filter(id => learned.includes(id)).length} / {phase.terms.length}</small>
+          </button>
+          {index !== phases.length - 1 && <ArrowRight size={21} />}
+        </li>)}
+      </ol>
+      <div className="phase-content" key={`${field}-${step}`}>
+        <div className="phase-heading">
+          <h3 aria-live="polite"><span>{label('step')} {step + 1}</span>{local(stage.title, lang)}</h3>
+          <button onClick={practice}><Gamepad2 size={19} />{label('practiceStep')}</button>
+        </div>
+        <p>{local(stage.task, lang)}</p>
+        <div className="key-terms">
+          {terms.slice(0, 3).map(entry => <button key={entry.id} onClick={() => open(entry)}>
+            <strong>{entry.name.en}{learned.includes(entry.id) ? <Check size={18} /> : <ChevronRight size={18} />}</strong>
+            {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
+            <span>{explain(entry, lang).meaning}</span>
+          </button>)}
+        </div>
+        <h4>{label('moreTerms')}</h4>
+        <div className="additional-terms">
+          {terms.slice(3).map(entry => <button key={entry.id} onClick={() => open(entry)}>
+            {learned.includes(entry.id) && <Check size={15} />}{entry.name.en}
+            {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
+          </button>)}
+        </div>
+        <div className="phase-nav">
+          {step > 0 && <button onClick={() => selectPhase(step - 1)}><ArrowLeft size={16} />{label('prevStage')}</button>}
+          <button className={step === phases.length - 1 ? 'solid' : 'try-project'} title={projectTitle}
+            onClick={() => go(stageLink(field, projectDestination(field, progress)))}>
+            <Rocket size={18} />{label('applyProject')}
+          </button>
+          {step < phases.length - 1 && <button className="solid" onClick={() => selectPhase(step + 1)}>
+            {label('nextStage')}<ArrowRight size={17} />
+          </button>}
+        </div>
+      </div>
+    </section>
+  </main>
+}

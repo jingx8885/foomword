@@ -1,0 +1,34 @@
+import type { Field, Language } from '../src/data/word'
+
+type Translation = { name: string, meaning: string, task: string }
+
+export type WordDefinition = {
+  phase: 1 | 2 | 3 | 4 | 5
+  phaseOrder?: number
+  order?: number
+  en: Translation
+  tags: string
+  related: string[]
+  demo: (input?: number) => unknown
+  expected: unknown
+  trial?: {
+    variable: string
+    initial: number
+    alternatives: Record<number, unknown>
+  }
+} & Partial<Record<Language, Translation>>
+
+export type Copy = [en: string, zh: string, ja: string, es: string, ko: string, fr: string]
+type Term = [id: string, use: Copy]
+
+export type Phase = { title: Copy, task: Copy }
+
+export type Project = {
+  field: Field
+  title: Copy
+  goal: Copy
+  control: Copy
+  cases: { label: string, expected: string[] }[]
+  steps: (Phase & { terms: [Term, Term] })[]
+  run: (input: string) => string[]
+}

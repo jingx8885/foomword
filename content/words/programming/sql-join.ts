@@ -1,0 +1,44 @@
+import type { WordDefinition } from '../../types'
+
+export default {
+  phase: 2,
+  phaseOrder: 7,
+  order: 23,
+  en: {
+    name: "SQL Join",
+    meaning: "Combine related rows from tables by matching columns such as a customer ID.",
+    task: "Simulate an inner join of orders [2,1,3] by user ID with users 1=Ada and 2=Kai and return names in order",
+  },
+  zh: {
+    name: "SQL 表连接",
+    meaning: "按照客户编号等关联字段匹配并组合不同表中的行。",
+    task: "订单中的用户编号依次为 [2,1,3]，用户表为 1=Ada、2=Kai，模拟内连接并按订单顺序返回名字",
+  },
+  ja: {
+    name: "SQL結合",
+    meaning: "顧客 ID などの共通列を使って複数の表の行を結び付けます。",
+    task: "注文のユーザー ID [2,1,3] と利用者 1=Ada、2=Kai の内部結合を模擬し、注文順に名前を返す",
+  },
+  es: {
+    name: "Unión de tablas SQL",
+    meaning: "Combina filas de tablas relacionadas mediante columnas como el ID de cliente.",
+    task: "Simula un INNER JOIN de pedidos con ID de usuario [2,1,3] y usuarios 1=Ada y 2=Kai. Devuelve los nombres en orden de pedido",
+  },
+  ko: {
+    name: "SQL 조인",
+    meaning: "고객 ID와 같은 열을 기준으로 여러 테이블의 관련 행을 결합합니다.",
+    task: "주문의 사용자 ID [2,1,3]과 사용자 1=Ada, 2=Kai를 내부 조인해 주문 순서대로 이름을 반환해 줘",
+  },
+  fr: {
+    name: "Jointure SQL",
+    meaning: "Associe les lignes de plusieurs tables par des colonnes communes comme l’identifiant client.",
+    task: "Simule une jointure interne entre les commandes des utilisateurs [2,1,3] et les utilisateurs 1=Ada et 2=Kai. Renvoie les noms dans l’ordre des commandes",
+  },
+  tags: "SQL PostgreSQL MySQL SQLite inner join database relational",
+  related: ['pagination', 'crud', 'database-index', 'transaction'],
+  demo: () => {
+    const users = [{ id: 1, name: 'Ada' }, { id: 2, name: 'Kai' }]
+    return [2, 1, 3].flatMap(id => users.filter(user => user.id === id).map(user => user.name))
+  },
+  expected: ['Kai', 'Ada'],
+} satisfies WordDefinition
