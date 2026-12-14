@@ -77,7 +77,7 @@ for (const field of fields) {
       const result = await execute(sample)
       assert.ok(result.passed, `${title} ${input}`)
       const chart = Visualization({ entry: word, output: result.output, input: input ?? trial?.initial })
-      if (starters.includes(word)) assert.ok(chart, `Missing diagram: ${title}`)
+      if (starters.includes(word) || word.id === 'kernel') assert.ok(chart, `Missing diagram: ${title}`)
       if (chart) {
         const svg = renderToStaticMarkup(chart)
         assert.doesNotMatch(svg, /NaN|Infinity|undefined/, `Diagram: ${title}`)

@@ -4,6 +4,24 @@ import { starterPlot } from './StarterPlots'
 function plot(id: string, value: unknown, input: number) {
   const starter = starterPlot(id, value, input)
   if (starter) return starter
+  if (id === 'kernel') {
+    const rows = value as { length: number, blocks: number, skipped: number }[]
+    return rows.map(({ length, blocks, skipped }, row) => {
+      const total = length + skipped
+      const blockSize = total / blocks
+      return <g key={length} transform={`translate(0 ${row * 31 + 7})`}>
+        <text x="39" y="14">N={length}</text>
+        {Array.from({ length: blocks }, (_, block) => {
+          const active = Math.min(blockSize, length - block * blockSize)
+          return <g key={block} transform={`translate(${85 + block * 143} 0)`}>
+            <rect width="136" height="18" fill="#465675" />
+            <rect width={136 * active / blockSize} height="18" fill="#6de9b9" />
+          </g>
+        })}
+        <text x="425" y="14">{length} / {total}</text>
+      </g>
+    })
+  }
   if (id === 'debounce' || id === 'throttle') {
     const times = id === 'debounce' ? [0, 80, 160, 500] : [0, 40, 110, 160, 230]
     const outputs = value as number[]
