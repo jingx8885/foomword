@@ -33,6 +33,7 @@ dialog .local-name { display: block; font-size: 16px }
 .copy:hover, .rerun:hover, .next:hover { text-decoration: underline }
 .live { margin-top: 21px }
 .live .lesson-row { margin-bottom: 10px }
+.test-case { color: var(--muted); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; margin: 0 0 12px }
 .js { font-family: monospace; color: var(--muted); font-size: 13px }
 .rerun { margin-left: auto }
 .console {

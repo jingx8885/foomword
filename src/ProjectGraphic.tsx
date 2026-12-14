@@ -159,6 +159,98 @@ function arithmetic(step: number, input: string, output: string[]) {
   </g>
 }
 
+function vectors(step: number, input: string, output: string[]) {
+  const length = Number(input)
+  const count = step < 2 ? length : Math.ceil(length / 4) * 4
+  const result: number[] = step >= 3 ? JSON.parse(output[3]) : []
+  return <>
+    <text x="20" y="22">A</text><text x="20" y="57">B</text><text x="20" y="96">+</text>
+    {Array.from({ length: count }, (_, index) => {
+      const valid = index < length
+      const offset = 256 + (index - (count - 1) / 2) * 35
+      return <g key={index} transform={`translate(${offset},0)`}>
+        {step >= 2 && index % 4 === 0 && <rect x="-16" y="1" width="137" height="113" rx="6" stroke={blue} strokeDasharray="3 3" fill="none" />}
+        <text y="22" fill={step === 1 ? gold : blue}>{valid ? index + 1 : '·'}</text>
+        <text y="57" fill={step === 1 ? gold : blue}>{valid ? (index + 1) * 2 : '·'}</text>
+        <path d="M-12 69h24" stroke={valid ? green : coral} strokeWidth="2" />
+        <text y="96" fill={valid ? step === 4 ? gold : green : coral}>{valid ? result[index] ?? '?' : '×'}</text>
+      </g>
+    })}
+  </>
+}
+
+function serving(step: number, input: string, output: string[]) {
+  const tokens = input.split(' ')
+  if (!step) return tokens.map((token, index) => <g key={index}>
+    {block(240 + (index - (tokens.length - 1) / 2) * 65, 54, token, 59)}
+  </g>)
+  const rounds = Math.ceil(tokens.length / 3)
+  if (step < 3) return Array.from({ length: step === 1 ? 1 : rounds }, (_, round) =>
+    <g key={round} transform={`translate(0,${58 + (round - (step === 1 ? 0 : rounds - 1) / 2) * 36})`}>
+      {block(56, 0, 'A', 48, gold)}
+      {[0, 1, 2].map(slot => {
+        const word = step === 1 ? 'B' : tokens[round * 3 + slot]
+        return <g key={slot}>{block(136 + slot * 91, 0, word ?? '–', 82, !word ? panel : green)}</g>
+      })}
+      {step === 2 && <text x="420" y="5">{(round + 1) * 6} ms</text>}
+    </g>)
+  return <>
+    <path d="M34 60H453" stroke={blue} strokeWidth="2" />
+    <text x="34" y="89">0</text>
+    {output[3].split(' ').map((word, index) => {
+      const time = rounds * 6 + index * 4
+      return <g key={index} transform={`translate(${34 + time * 15},0)`}>
+        {block(0, 31, word, 42, index ? green : gold)}
+        <circle cy="60" r="4" fill={index ? green : gold} />
+        <text y="89">{time} ms</text>
+      </g>
+    })}
+    {step === 4 && <text y="47" x={34 + rounds * 45} fill={gold}>TTFT</text>}
+  </>
+}
+
+function prediction(step: number, input: string, output: string[]) {
+  const ids: number[] = JSON.parse(output[0])
+  const tokens = input.split(' ')
+  if (!step) return tokens.map((token, index) => <g key={index}>
+    {block(108 + index * 132, 33, token, 96)}
+    {block(108 + index * 132, 85, String(ids[index]), 56, green)}
+  </g>)
+  const probabilities: number[] = step >= 3 ? JSON.parse(output[3].split(' → ')[0]) : []
+  return <>
+    {[0, 1].map(index => <g key={index} transform={`translate(0,${33 + index * 50})`}>
+      {block(56, 0, step === 1 && index === 1 ? '·' : tokens[0], 80)}
+      {block(150, 0, index ? tokens[1] : '×', 80, index ? blue : coral)}
+      <text x="215" y="5">→</text>
+      {block(280, 0, tokens[index + 1], 76, green)}
+      {step >= 3 && <text x="360" y="5" fill={gold}>{probabilities[index]}</text>}
+    </g>)}
+    {step === 4 && <text x="434" y="65">{output[4].slice(4)}</text>}
+  </>
+}
+
+function preference(step: number, input: string, output: string[]) {
+  if (step < 2) return <>
+    {block(76, 58, '1 + 1', 102)}<text x="153" y="63">→</text>
+    {block(293, step ? 31 : 58, 'A   {"answer":2}', 194, green)}
+    {step === 1 && <>{block(293, 85, 'B   2', 194, coral)}<text x="430" y="36" fill={green}>✓</text></>}
+  </>
+  const gap = Number(input) + 4
+  return <>
+    <text x="50" y="41" fill={blue}>Δπ</text>
+    <path d="M94 16v86" stroke={blue} strokeWidth="2" />
+    <rect x="94" y="27" width={gap * 64} height="17" fill={blue} />
+    <text x={111 + gap * 64} y="41">{gap}</text>
+    {step >= 3 && <>
+      <text x="50" y="87" fill={gold}>Δref</text>
+      <rect x="94" y="73" width="64" height="17" fill={gold} />
+      <text x="175" y="87">1</text>
+      {block(393, step === 4 ? 35 : 58, `Δ ${gap - 1}`, 118, gap > 1 ? green : coral)}
+    </>}
+    {step === 4 && block(393, 83, output[4], 132, gold)}
+  </>
+}
+
 export function ProjectGraphic({ field, step, input, output }: { field: Field, step: number, input: string, output: string[] }) {
   const render = {
     programming: () => search(step, output),
@@ -167,6 +259,10 @@ export function ProjectGraphic({ field, step, input, output }: { field: Field, s
     math: () => songs(step, input, output),
     decompilation: () => arithmetic(step, input, output),
     hardware: () => lamp(step, input, output),
+    cuda: () => vectors(step, input, output),
+    inference: () => serving(step, input, output),
+    pretraining: () => prediction(step, input, output),
+    posttraining: () => preference(step, input, output),
   }
   return <svg className="project-graphic" viewBox="0 0 480 116" aria-hidden="true" textAnchor="middle"
     fontSize="16" fontFamily="ui-monospace, monospace" fontWeight="600" fill="#ecf5ff">

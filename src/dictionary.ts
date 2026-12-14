@@ -69,13 +69,16 @@ export function searchWords(pool: Word[], query: string, lang: Language) {
   if (!text) return pool
   if (isStarterQuery(text)) return starters.filter(entry => pool.includes(entry))
   const terms = text.split(' ').map(term => aliases.get(term) ?? term)
+  const subject = terms.filter(term => !targetNames.has(term)).join(' ') || text
   function priority(entry: Word) {
     const title = normalize(entry.name.en)
-    if (title === text || normalize(entry.name[lang]) === text) return 0
-    if (title.startsWith(text) || normalize(entry.name[lang]).startsWith(text)) return 1
-    if (title.includes(text) || normalize(entry.name[lang]).includes(text)) return 2
-    if (normalize(entry.tags).split(' ').includes(text)) return 3
-    return 4
+    const localTitle = normalize(entry.name[lang])
+    if (title === text || localTitle === text) return 0
+    if (title === subject || localTitle === subject) return 1
+    if (title.startsWith(subject) || localTitle.startsWith(subject)) return 2
+    if (title.includes(subject) || localTitle.includes(subject)) return 3
+    if (normalize(entry.tags).split(' ').includes(subject)) return 4
+    return 5
   }
   return pool.filter(entry => {
     const index = `${entry.index} ${normalize(explain(entry, lang).meaning)}`

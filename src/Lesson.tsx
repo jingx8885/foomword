@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Code2, Play, Route } from 'lucide-react'
 import { byId, execute, explain, type Result, type Word } from './dictionary'
-import { targets } from './data/word'
-import { promptFor, useLanguage } from './i18n'
+import { defaultTarget, isComputeLab, targets } from './data/word'
+import { promptFor, testCaseFor, useLanguage } from './i18n'
 import { CopyButton, Modal, Save, Select, useStored } from './ui'
 import { Pixel } from './Pixel'
 import { Visualization } from './Visualization'
@@ -11,7 +11,8 @@ import { feedbackLink, repository } from './community'
 
 function Sample({ entry }: { entry: Word }) {
   const { lang, label } = useLanguage()
-  const [target, setTarget] = useStored('target', targets[0])
+  const [preference, setTarget] = useStored('target', '')
+  const target = preference || defaultTarget(entry.field)
   const [result, setResult] = useState<Result>()
   const [runs, setRuns] = useState(0)
   const trial = entry.trial
@@ -42,6 +43,8 @@ function Sample({ entry }: { entry: Word }) {
           <Play size={14} fill="currentColor" />{label('run')}
         </button>
       </div>
+      <p className="test-case">{testCaseFor(entry, lang, input)}</p>
+      {isComputeLab(entry.field) && <p className="model-note">{label('modelNote')}</p>}
       <div className="console" aria-live="polite">
         {trial && <div className="trials" role="group" aria-label={trial.variable}>
           <span>{trial.variable}</span>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import {
-  ArrowRight, ArrowUp, Bookmark, BookOpen, Check, ChevronDown, Dices, Gamepad2, Globe2,
+  ArrowRight, ArrowUp, Bookmark, BookOpen, Check, ChevronDown, Dices, Gamepad2, Github, Globe2,
   LayoutGrid, List, Moon, Rocket, Route, Search, Sun, X,
 } from 'lucide-react'
 import { fields, languages, locales, type Language } from './data/word'
@@ -39,6 +39,8 @@ function Header({ section, go, practice, count, savedPage, dark, setDark, setLan
         <button onClick={() => go('#words')} aria-current={section === 'words' ? 'page' : undefined}><BookOpen />{label('library')}</button>
       </nav>
       <div className="header-actions">
+        {repository && <a className="icon-btn repo-link" href={repository} title="Foomword · GitHub" aria-label="Foomword · GitHub"
+          target="_blank" rel="noopener noreferrer"><Github size={21} /></a>}
         <button className="icon-btn" onClick={practice} title={label('practice')} aria-label={label('practice')}><Gamepad2 size={22} /></button>
         <button className="icon-btn bookmarks" onClick={() => go(savedPage ? '#words' : '#saved')}
           title={label('saved')} aria-label={label('saved')} aria-pressed={savedPage}>
@@ -266,7 +268,7 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
         },
       }}
       guided={!!project} queue={lessonQueue} open={open} close={closeLesson} />}
-    {practice && <Practice saved={savedWords} courseWords={courseWords} initial={flow ? 'phaseWords' : project ? 'projectWords' : savedPage ? 'saved' : starterSet ? 'starters' : subject} close={() => setPractice(false)} review={open} />}
+    {practice && <Practice saved={savedWords} courseWords={flow ? phaseWords(flow, step, true) : courseWords} initial={flow ? 'phaseWords' : project ? 'projectWords' : savedPage ? 'saved' : starterSet ? 'starters' : subject} close={() => setPractice(false)} review={open} />}
   </>
 }
 

@@ -15,7 +15,7 @@ npm ci
 npm run new:word -- programming 4 request-cache "Request Cache"
 ```
 
-可选领域 / Available fields `programming` · `games` · `systems` · `math` · `decompilation` · `hardware`
+可选领域 / Available fields `programming` · `games` · `systems` · `math` · `decompilation` · `hardware` · `cuda` · `inference` · `pretraining` · `posttraining`
 
 每个词只改 `content/words/<field>/<id>.ts`，词库和标准流程会自动收录。参考 [Debounce](content/words/programming/debounce.ts)，在生成的 `content/words/programming/request-cache.ts` 中补齐所有 `TODO`。翻译已有词时，直接编辑原文件即可。
 
@@ -29,11 +29,13 @@ export default {
   en: {
     name: 'Request Cache',
     meaning: 'Save a response so a repeated request can reuse it.',
+    prompt: 'Our {target} product page reloads details when switching back to a previous item. Cache successful responses by product ID for this session. Verify that opening A, B, then A makes only two requests and that failures can be retried.',
     task: 'Simulate requests for A, B and A. Return the number of loads after caching each response.',
   },
   zh: {
     name: '请求缓存',
     meaning: '保存请求结果，下次发出相同请求时就能复用。',
+    prompt: '用 {target} 写的商品页，切回刚看过的商品还会重新加载。按商品 ID 缓存本次会话里成功的响应，失败后要能重试。验证依次打开 A、B、A 只请求两次。',
     task: '依次模拟请求 A、B、A，缓存每次加载的结果，返回实际加载次数。',
   },
   tags: 'JavaScript cache request frontend',
@@ -56,17 +58,23 @@ export default {
 
 English (`en`) is required. Add `zh`, `ja`, `es`, `ko` and `fr` in any order. Missing translations fall back to English. Each language needs a name, a plain definition and a task with inputs and a goal. Separate tags with spaces and use existing term IDs in `related`.
 
-文件名决定词条 ID，请保留已有 ID，让旧链接与收藏继续有效。`phase` 选用[标准流程](content/flows)中最常用的阶段。可省略 `order` 和 `phaseOrder`，新词默认排在已有排序的词条后面。
+`prompt` 写成同行会发出的请求，说明实际问题、约束和验收标准，含一次 `{target}`。`task` 只描述 `demo` 实际验证的输入和行为。示例中只检查加载次数，不代表已经测试失败重试。
+
+Write `prompt` as a real request with context, constraints and acceptance criteria. Include `{target}` exactly once. Limit `task` to the behavior tested by `demo`. Here we check the load count, not retry behavior.
+
+文件名决定词条 ID，请保留已有 ID，让旧链接与收藏继续有效。`phase` 选用[标准流程](content/flows)中最常用的阶段。可省略 `order` 和 `phaseOrder`，新词默认进入进阶区。若是完成该阶段必需的概念，请将 ID 加入 `content/flows/<field>.ts` 对应阶段的 `core`，并在 PR 中说明原因。每阶段至少五个核心词，前三个展示为重点卡片。
 
 The filename determines the ID. Keep existing IDs stable for links and bookmarks. Choose the most relevant [workflow](content/flows) step for `phase`. Leave `order` and `phaseOrder` out to place new terms after explicitly ordered terms.
+
+New terms appear under further reading. For a prerequisite, add the ID to the matching step’s `core` in `content/flows/<field>.ts` and explain why in the PR. List at least five core terms per step; the first three get featured cards.
 
 `demo` 使用自包含的纯 JavaScript，可异步，必须能在浏览器本地运行。避免外部访问、随机数和系统时间。每次运行都应返回与 `expected` 一致、可用 JSON 表示的结果。
 
 Write `demo` in self-contained JavaScript that runs locally in the browser. Async functions are welcome. Avoid external access, randomness and the system clock. Each run must return a deterministic, JSON-serializable value matching `expected`.
 
-可调示例可参考 [Debounce](content/words/programming/debounce.ts) 的 `trial`。将参数默认值写进每种语言的任务里，切换输入时提示词会替换第一次出现的默认值。`alternatives` 将每个备选数字对应到预期结果。
+可调示例可参考 [Debounce](content/words/programming/debounce.ts) 的 `trial`。每种语言的 `prompt` 和 `task` 都要用 `{input}` 标记可调参数。`alternatives` 将每个备选数字对应到预期结果。
 
-For interactive examples, follow `trial` in [Debounce](content/words/programming/debounce.ts). Include the default value in each translated task. The prompt replaces its first occurrence when the input changes. Map each alternative numeric input to its expected result in `alternatives`.
+For interactive examples, follow `trial` in [Debounce](content/words/programming/debounce.ts). Put `{input}` in both `prompt` and `task` for each language. Map each alternative numeric input to its expected result in `alternatives`.
 
 ## 验证与提交 / Verify and submit
 

@@ -1,5 +1,7 @@
 # Foomword
 
+[在线使用 · Live site](https://foomword.ai/) · [Workflows](https://foomword.ai/#flow) · [Guided projects](https://foomword.ai/#projects) · [Dictionary](https://foomword.ai/#words)
+
 [![CI](https://github.com/jingx8885/foomword/actions/workflows/ci.yml/badge.svg)](https://github.com/jingx8885/foomword/actions/workflows/ci.yml)
 · [提词或纠错 · Suggest content](https://github.com/jingx8885/foomword/issues/new?template=content.yml)
 · [报告故障 · Report a bug](https://github.com/jingx8885/foomword/issues/new?template=bug.yml)
@@ -51,44 +53,52 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 | 入口 | 适合的学习目标 |
 | --- | --- |
-| [标准流程](http://127.0.0.1:5173/#flow) | 先了解一个领域的工作顺序，再看每个阶段的任务和术语。 |
-| [跟着项目学](http://127.0.0.1:5173/#projects) | 从想做的成品出发，逐步改变输入、运行模拟、核对输出。 |
-| [纯词库](http://127.0.0.1:5173/#words) | 直接搜索、按领域筛选或收藏词条。从词条中的标准流程按钮能跳到相应阶段。 |
+| [标准流程](https://foomword.ai/#flow) | 先了解一个领域的工作顺序，再看每个阶段的任务和术语。 |
+| [跟着项目学](https://foomword.ai/#projects) | 从想做的成品出发，逐步改变输入、运行模拟、核对输出。 |
+| [纯词库](https://foomword.ai/#words) | 直接搜索、按领域筛选或收藏词条。从词条中的标准流程按钮能跳到相应阶段。 |
 
-首页默认展示标准流程。六个领域各有五个阶段，收录的每个词都按一个主要使用场景归类。阶段顺序为教学建议，真实项目可能多次回到前面的步骤。每一步先展示三个重点词，再列出其余词条。点击首页的小电脑会带着这三个词起飞。启用系统的减少动态效果选项后，角色、星星和项目演示保留静态画面。
+首页默认展示标准流程。十个领域各有五个阶段，收录的每个词都按一个主要使用场景归类。阶段顺序为教学建议，真实项目可能多次回到前面的步骤。每一步先展示三个重点词，再列出其余核心词，进阶阅读默认折叠。点击首页的小电脑会带着这三个词起飞。启用系统的减少动态效果选项后，角色、星星和项目演示保留静态画面。
 
-例如在 [游戏开发第二阶段](http://127.0.0.1:5173/#flow/games/2) 可以了解角色操控时用到的词。点开 [Coyote Time](http://127.0.0.1:5173/#flow/games/2/coyote-time) 测试稍晚按跳的效果，关闭后回到原阶段。阶段练习从该阶段抽取五个词，掌握进度与纯词库共享。
+例如在 [游戏开发第二阶段](https://foomword.ai/#flow/games/2) 可以了解角色操控时用到的词。点开 [Coyote Time](https://foomword.ai/#flow/games/2/coyote-time) 测试稍晚按跳的效果，关闭后回到原阶段。阶段练习从该阶段抽取五个核心词，掌握进度与纯词库共享。
 
 ## 跟着项目学
 
-从 [全部 6 个项目](http://127.0.0.1:5173/#projects) 里选一个目标。每一步都能看到任务、两个词在当前任务里的作用、模拟结果和累积提示词。切换输入时会从头重算，下一步会带上之前的结果。点开词条可以单独运行示例，关闭后回到原步骤。完成全部五步后可以回顾成果、复制完整提示词，或从本项目的十个词里抽五个练习。
+从 [全部 10 个项目](https://foomword.ai/#projects) 里选一个目标。每一步都能看到任务、两个词在当前任务里的作用、模拟结果和累积提示词。切换输入时会从头重算，下一步会带上之前的结果。点开词条可以单独运行示例，关闭后回到原步骤。完成全部五步后可以回顾成果、复制完整提示词，或从本项目的十个词里抽五个练习。
 
 | 项目 | 从开始到完成 | 试试看 |
 | --- | --- | --- |
-| [给曲库做即时搜索](http://127.0.0.1:5173/#projects/programming/1) | 整理输入、等待停顿、筛选曲风、按热度排序、显示歌曲 | 选 LoFi，搜索只发出一次，推荐 Moon 和 Dawn。 |
-| [跳过缺口摘星](http://127.0.0.1:5173/#projects/games/1) | 铺设平台、跑出边缘、判断起跳、计算落点、拾取星星 | 离开平台 50 毫秒按跳能摘星，100 毫秒跳过了星星，150 毫秒就会掉下去。 |
-| [做一个音频播放缓冲器](http://127.0.0.1:5173/#projects/systems/1) | 接收音频、解码、写入缓冲区、补静音、恢复并调节增益 | 把增益改成 2 倍，观察哪些样本被限制在 16 位有符号整数范围内。 |
-| [推荐下一首歌](http://127.0.0.1:5173/#projects/math/1) | 计算偏好、点积、余弦相似度、标准化、输出推荐 | 把第二首歌的向量改成 `[0,10]`，首选从 Orbit 变为 Echo。 |
-| [还原积木里的算式](http://127.0.0.1:5173/#projects/decompilation/1) | 读课堂积木、分离数字与运算、画表达式树、写出算式、核对结果 | 第一项选 7，验证 `(7 + 2) × 4` 得到 36。 |
-| [做一盏调光灯](http://127.0.0.1:5173/#projects/hardware/1) | 读取旋钮、平滑读数、换算占空比、产生脉冲、点亮虚拟 LED | 从 25% 调到 75%，亮灯时间由 2 拍变成 6 拍，平均功耗由 10 mW 变成 30 mW。 |
+| [给曲库做即时搜索](https://foomword.ai/#projects/programming/1) | 整理输入、等待停顿、筛选曲风、按热度排序、显示歌曲 | 选 LoFi，搜索只发出一次，推荐 Moon 和 Dawn。 |
+| [跳过缺口摘星](https://foomword.ai/#projects/games/1) | 铺设平台、跑出边缘、判断起跳、计算落点、拾取星星 | 离开平台 50 毫秒按跳能摘星，100 毫秒跳过了星星，150 毫秒就会掉下去。 |
+| [做一个音频播放缓冲器](https://foomword.ai/#projects/systems/1) | 接收音频、解码、写入缓冲区、补静音、恢复并调节增益 | 把增益改成 2 倍，观察哪些样本被限制在 16 位有符号整数范围内。 |
+| [推荐下一首歌](https://foomword.ai/#projects/math/1) | 计算偏好、点积、余弦相似度、标准化、输出推荐 | 把第二首歌的向量改成 `[0,10]`，首选从 Orbit 变为 Echo。 |
+| [还原积木里的算式](https://foomword.ai/#projects/decompilation/1) | 读课堂积木、分离数字与运算、画表达式树、写出算式、核对结果 | 第一项选 7，验证 `(7 + 2) × 4` 得到 36。 |
+| [做一盏调光灯](https://foomword.ai/#projects/hardware/1) | 读取旋钮、平滑读数、换算占空比、产生脉冲、点亮虚拟 LED | 从 25% 调到 75%，亮灯时间由 2 拍变成 6 拍，平均功耗由 10 mW 变成 30 mW。 |
+| [CUDA 向量加法](https://foomword.ai/#projects/cuda/1) | 分配内存、传输、划分线程块、计算、回传核对 | 选 6 个元素，8 个线程中有 2 个跳过，结果为 `[3,6,9,12,15,18]`。 |
+| [推理引擎调度两条对话](https://foomword.ai/#projects/inference/1) | 分词、分配预算、分块预填充、解码、计算延迟 | 请求 B 分别输入 2、4、7 个词元，模拟首词元耗时为 6、12、18 ms。 |
+| [预训练：预测下一个词元](https://foomword.ai/#projects/pretraining/1) | 编码、错位标签、因果掩码、交叉熵、困惑度 | 选 `I like tea`，用给定的两个概率 0.5 和 0.25 算出 PPL 约为 2.828。 |
+| [后训练：比较偏好回答](https://foomword.ai/#projects/posttraining/1) | 读入样本、确认偏好、计算策略分差、扣除参考分差、算 DPO 损失 | 首选回答的对数概率从 −2 提到 −1，损失从 0.4741 降到 0.3133。 |
 
-六条路线覆盖 60 个不同词条。当前步骤、已完成的步骤和输入选项保存在浏览器的 `foomword:projects` 中。项目链接可以直达步骤和词条，例如 [第三步的 Coyote Time](http://127.0.0.1:5173/#projects/games/3/coyote-time)。链接不包含个人进度。
+十条路线覆盖 100 个不同词条。当前步骤、已完成的步骤和输入选项保存在浏览器的 `foomword:projects` 中。项目链接可以直达步骤和词条，例如 [第三步的 Coyote Time](https://foomword.ai/#projects/games/3/coyote-time)。链接不包含个人进度。
 
 ## 单词实验
 
 | 入口 | 可以动手验证的效果 |
 | --- | --- |
-| [12 个入门词](http://127.0.0.1:5173/?q=poteto) | 点击 Practice，从当前词组随机抽取五题。答完可逐项回看示例。 |
-| [Coyote Time](http://127.0.0.1:5173/#coyote-time) | 玩家离开平台后分别在 50、100、140 毫秒尝试跳跃。将宽限时间从 100 毫秒调至 150 毫秒，第三次也会成功。 |
-| [Debounce](http://127.0.0.1:5173/#debounce) | 四次按键在延迟 200 毫秒时触发两次搜索，延迟改为 400 毫秒只触发一次。 |
-| [Gradient Descent](http://127.0.0.1:5173/#gradient-descent) | 学习率 0.5 时一步到达最小点，改为 1 后在 −5 和 11 之间振荡。 |
-| [PWM](http://127.0.0.1:5173/#pwm) | 单周期有 8 个时钟节拍。将占空比从 25% 调至 75%，高电平从 2 拍延长至 6 拍。 |
+| [12 个入门词](https://foomword.ai/?q=poteto) | 点击 Practice，从当前词组随机抽取五题。答完可逐项回看示例。 |
+| [Coyote Time](https://foomword.ai/#coyote-time) | 玩家离开平台后分别在 50、100、140 毫秒尝试跳跃。将宽限时间从 100 毫秒调至 150 毫秒，第三次也会成功。 |
+| [Debounce](https://foomword.ai/#debounce) | 四次按键在延迟 200 毫秒时触发两次搜索，延迟改为 400 毫秒只触发一次。 |
+| [Gradient Descent](https://foomword.ai/#gradient-descent) | 学习率 0.5 时一步到达最小点，改为 1 后在 −5 和 11 之间振荡。 |
+| [PWM](https://foomword.ai/#pwm) | 单周期有 8 个时钟节拍。将占空比从 25% 调至 75%，高电平从 2 拍延长至 6 拍。 |
 
 ## 收录与验证范围
 
-首版按概念的代表性、可操作性和相互关联选取传统编程、底层开发、游戏开发、数学、反编译、硬件开发各 50 词，共 300 词。词库包含 93 个图解，13 个词提供三档参数，共有 326 组可运行的输入与预期输出。选词没有使用行业词频统计或训练分类器。
+传统编程 74 词、底层开发 59 词、游戏开发 62 词、数学 63 词、反编译 52 词、硬件开发 57 词、CUDA 开发 25 词、大模型推理引擎 26 词、预训练和后训练各 25 词。共 468 词，其中 284 个核心词。词库包含 124 个图解，13 个词提供三档参数，共有 494 组可运行的输入与预期输出。核心词优先选取完成各阶段必需的概念，不是行业词频排名。
 
-提示词可指定 JavaScript、Python、TypeScript、C、C++、C#、Rust、Go、Java、Swift、Kotlin、PHP、Ruby、Lua、GDScript、R、Julia 或 Dart。切换目标语言会重写提示词，可复制到自己的编程助手。网页只在浏览器中运行随站点提供的 JavaScript 示例，不调用外部模型，也不执行用户输入。测试通过表示这组输入的实际输出与示例指定的预期值一致。
+工作提示词写真实需求、约束和验收标准。站内用例只验证其中一个可重复的行为。例如 [Debounce](https://foomword.ai/#words/debounce) 的提示词要求处理旧请求晚返回的情况，而本地示例只验证连续输入时的搜索时机。
+
+CUDA 和大模型项目是浏览器中的教学模拟。延迟、词元概率和策略分数来自示例设定，不是 GPU 跑分、实际推理或训练结果。延伸阅读：[CUDA 编程模型](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html) · [vLLM 指标](https://docs.vllm.ai/en/stable/design/metrics/) · [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) · [TRL DPO](https://huggingface.co/docs/trl/en/dpo_trainer)。
+
+提示词可指定 JavaScript、Python、TypeScript、C、C++、CUDA C++、C#、Rust、Go、Java、Swift、Kotlin、PHP、Ruby、Lua、GDScript、R、Julia 或 Dart。切换目标语言会重写提示词，可复制到自己的编程助手。网页只在浏览器中运行随站点提供的 JavaScript 示例，不调用外部模型，也不执行用户输入。测试通过表示这组输入的实际输出与示例指定的预期值一致。
 
 硬件时序、系统调度、网络、游戏物理等用简化模型演示。反编译使用教学指令、表达式和中间表示。验证范围不含实体设备、原生运行时、商业游戏引擎或外部模型生成的代码。
 
@@ -96,13 +106,13 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 - `npm test` 用和网站相同的 Vite 插件加载词条，检查唯一标识、关联词、搜索、翻译与英文回退、提示词、图表和输出。页面展示的 JavaScript 源码也会在 Node.js 中独立运行，对照预期值。
 - 标准流程测试逐领域核对每个词的位置、六语阶段文案和词条往返链接。文件名决定链接，词条中的 `phase` 决定它属于哪一步。新增词条会自动进入词库和流程。
-- 项目测试另外对照 6 个项目各 3 组输入的 5 步结果，共 90 组。每一步还会检查图解渲染、词条链接、六语文案与 18 种目标语言的累积提示词。
+- 项目测试另外对照 10 个项目各 3 组输入的 5 步结果，共 150 组。每一步还会检查图解渲染、词条链接、六语文案与 19 种目标语言的累积提示词。
 - `npm run build` 依次执行 TypeScript 检查、词库测试和 Vite 构建，产物写入 `dist/`。静态站点以域名根路径为基准。
 - `npm run preview -- --host 127.0.0.1 --port 4173` 在本机预览生产构建。
 
 [GitHub Actions](.github/workflows/ci.yml) 在推送和 Pull Request 时执行 `npm ci` 与 `npm run build`。检查会执行投稿代码，工作流只申请读取仓库内容的权限。维护者应审阅新增的可执行代码。
 
-页脚「参与共创」默认指向 [jingx8885/foomword](https://github.com/jingx8885/foomword)。词条内的「建议修改」会将词名和文件位置带入共创表单。维护分支版本时，可在部署环境或本地 `.env.local` 中设置 `VITE_GITHUB_REPOSITORY=所有者/仓库名` 并启用该仓库的 Issues。显式设置 `VITE_GITHUB_REPOSITORY=` 可以隐藏这两个入口。修改后重启开发服务器或重新构建。
+页头 GitHub 图标和页脚「参与共创」默认指向 [jingx8885/foomword](https://github.com/jingx8885/foomword)。词条内的「建议修改」会将词名和文件位置带入共创表单。维护分支版本时，可在部署环境或本地 `.env.local` 中设置 `VITE_GITHUB_REPOSITORY=所有者/仓库名` 并启用该仓库的 Issues。显式设置 `VITE_GITHUB_REPOSITORY=` 可以隐藏这三个入口。修改后重启开发服务器或重新构建。
 
 ## 许可
 
@@ -112,7 +122,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 视觉素材
 
-星空、飞行角色和项目封面使用内置 `image_gen` 工具生成，压缩成 WebP。站标和领域图标分别位于 `public/foom.svg` 和 `src/Pixel.tsx`。界面使用本地打包的 DM Sans、Jersey 10 和 Lucide 图标。
+四个计算项目的 SVG 封面位于 `src/Projects.tsx`。星空、飞行角色和前六个项目封面使用内置 `image_gen` 工具生成，压缩成 WebP。站标和领域图标分别位于 `public/foom.svg` 和 `src/Pixel.tsx`。界面使用本地打包的 DM Sans、Jersey 10 和 Lucide 图标。
 
 <details>
 <summary>升空主题素材与生成提示词摘要</summary>

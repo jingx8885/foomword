@@ -4,7 +4,8 @@
 
 Foomword 的原创教学内容和原创插画采用 [知识共享署名 4.0 国际许可协议](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。完整条款见 [随附文本](LICENSE-CC-BY-4.0.txt) 和 [官方法律文本](https://creativecommons.org/licenses/by/4.0/legalcode)。
 
-- `content/words/` 中的原创词库编排、释义、翻译、任务和教学示例说明。
+- `content/words/` 中的原创词库编排、释义、翻译、提示词、任务和教学示例说明。
+- `src/Projects.tsx` 中的原创项目封面与 `docs/workflow.jpg` 中的原创视觉内容。
 - `content/flows/` 和 `content/projects/` 中的流程、项目文案、教学数据与翻译。
 - 原创插画，包括 `public/foom.svg`、`src/Pixel.tsx` 中的像素图形、原创教学图解，以及借助生成式工具创作的 `public/sky.webp`、`public/boost.webp`、`public/projects.webp` 和 `public/meadow.webp`。
 
@@ -18,7 +19,7 @@ Foomword 的原创教学内容和原创插画采用 [知识共享署名 4.0 国�
 
 Foomword contributors license the original teaching material and artwork under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See the [full license](LICENSE-CC-BY-4.0.txt).
 
-This covers the original compilation, explanations, translations, tasks, instructional examples and data in `content/words/`, `content/flows/` and `content/projects/`. It also covers the original diagrams, pixel artwork in `src/Pixel.tsx`, `public/foom.svg` and the four AI-assisted WebP illustrations listed above, to the extent the contributors hold licensable rights.
+This covers the original compilation, explanations, translations, prompts, tasks, instructional examples and data in `content/words/`, `content/flows/` and `content/projects/`. It also covers the original diagrams, project covers in `src/Projects.tsx`, original visuals in `docs/workflow.jpg`, pixel artwork in `src/Pixel.tsx`, `public/foom.svg` and the four AI-assisted WebP illustrations listed above, to the extent the contributors hold licensable rights.
 
 When sharing, credit Foomword contributors, retain supplied credits and notices, include a link to the license and the original source when provided, and indicate changes. For example, link the original term title and write “Debounce, Foomword contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), abridged.”
 

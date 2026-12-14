@@ -2,6 +2,7 @@ import type { Phase } from '../types'
 
 export default [
   {
+    core: ['variable', 'equation', 'constraint', 'objective-function', 'probability', 'expected-value'],
     title: ['Define the problem', '界定问题', '問題を定める', 'Define el problema', '문제 정의하기', 'Définir le problème'],
     task: [
       'Name the quantity to predict and list the possible outcomes for a small set of inputs.',
@@ -13,6 +14,7 @@ export default [
     ],
   },
   {
+    core: ['arithmetic-mean', 'median', 'standard-deviation', 'variance', 'z-score', 'normal-distribution'],
     title: ['Explore the data', '观察数据', 'データを調べる', 'Explora los datos', '데이터 살펴보기', 'Explorer les données'],
     task: [
       'Compare the mean and median, then flag observations several standard deviations from the mean.',
@@ -24,6 +26,7 @@ export default [
     ],
   },
   {
+    core: ['vector', 'matrix', 'dot-product', 'vector-normalization', 'cosine-similarity', 'matrix-multiplication'],
     title: ['Represent the inputs', '表示输入', '入力を数値化する', 'Representa las entradas', '입력 표현하기', 'Représenter les entrées'],
     task: [
       'Turn each observation into a vector and use a dot product to compare two normalized vectors.',
@@ -35,6 +38,7 @@ export default [
     ],
   },
   {
+    core: ['training-set', 'loss-function', 'gradient-descent', 'linear-regression', 'nearest-neighbor', 'support-vector'],
     title: ['Fit a model', '拟合模型', 'モデルを当てはめる', 'Ajusta un modelo', '모델 학습하기', 'Ajuster le modèle'],
     task: [
       'Fit a line to the training data and record how the prediction error changes with each update.',
@@ -46,6 +50,7 @@ export default [
     ],
   },
   {
+    core: ['test-set', 'mean-squared-error', 'overfitting', 'cross-validation', 'residual', 'floating-point-tolerance'],
     title: ['Check the predictions', '检验预测', '予測を検証する', 'Comprueba las predicciones', '예측 검증하기', 'Vérifier les prédictions'],
     task: [
       'Calculate the mean squared error on held-out data and list predictions outside the acceptable range.',

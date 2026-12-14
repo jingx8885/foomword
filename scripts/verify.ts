@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { runInNewContext } from 'node:vm'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { fields, locales, targets } from '../src/data/word'
+import { defaultTarget, fields, locales, targets } from '../src/data/word'
 import { byId, catalog, execute, explain, searchWords, starters, words } from '../src/dictionary'
 import { Visualization } from '../src/Visualization'
 import { ProjectGraphic } from '../src/ProjectGraphic'
@@ -10,7 +10,7 @@ import { local, projectPrompt, projects } from '../src/projects/index'
 import { flows, phaseIndex, phaseWords } from '../src/flows'
 import { flowLink, readRoute, stageLink, viewLink } from '../src/routes'
 import { variant } from '../src/trials'
-import { promptFor } from '../src/i18n'
+import { promptFor, testCaseFor } from '../src/i18n'
 
 function checkText(value: string, context: string) {
   assert.ok(typeof value === 'string' && value.trim(), `Missing ${context}`)
@@ -20,14 +20,18 @@ function checkText(value: string, context: string) {
 assert.equal(words.length, byId.size, 'Every word must have a unique URL')
 assert.equal(new Set(searchWords(words, '土豆姐', 'zh')).size, 12)
 assert.deepEqual(searchWords(words, '@poteto', 'en'), starters)
+assert.equal(defaultTarget('cuda'), 'CUDA C++')
+for (const field of ['inference', 'pretraining', 'posttraining'] as const) assert.equal(defaultTarget(field), 'Python')
 for (const target of targets) {
   const matches = searchWords(words, target, 'en')
-  assert.ok(matches.length && matches.every(entry => entry.tags.toLowerCase().split(' ').includes(target.toLowerCase())), target)
+  assert.ok(matches.length && matches.every(entry => target.toLowerCase().split(' ').every(token =>
+    entry.tags.toLowerCase().split(' ').includes(token))), target)
 }
 for (const [query, id] of [
   ['cpp raycasting', 'raycasting'], ['C# raycasting', 'raycasting'], ['A*', 'a-star-search'],
   ["Ohm's Law", 'ohms-law'], ['gradient-descent', 'gradient-descent'], ['Bézier curve', 'bezier-curve'],
   ['Go API', 'api'], ['JS debounce', 'debounce'], ['Ｃ＋＋ raycasting', 'raycasting'],
+  ['CUDA C++ kernel', 'kernel'], ['KV cache', 'kv-cache'], ['DPO', 'dpo'],
 ]) assert.equal(searchWords(words, query, 'en')[0]?.id, id, query)
 let total = 0
 let diagrams = 0
@@ -40,7 +44,13 @@ for (const field of fields) {
       const copy = explain(word, lang)
       checkText(copy.name, `${title} ${lang}.name`)
       checkText(copy.meaning, `${title} ${lang}.meaning`)
+      checkText(copy.prompt, `${title} ${lang}.prompt`)
       checkText(copy.task, `${title} ${lang}.task`)
+      assert.equal(copy.prompt.split('{target}').length, 2, `Use {target} once in ${title} ${lang}.prompt`)
+      assert.notEqual(copy.prompt.replace('{target}', '').trim(), copy.task.trim(), `${title} ${lang} needs a distinct work request`)
+      for (const text of [copy.prompt, copy.task]) {
+        assert.equal(text.includes('{input}'), !!word.trial, `Check {input} in ${title} ${lang}`)
+      }
     }
     checkText(word.tags, `${title} tags`)
     assert.ok(Array.isArray(word.related) && word.related.length, `Missing related words in ${title}`)
@@ -76,6 +86,7 @@ for (const field of fields) {
       if (input !== undefined) {
         for (const lang of locales) {
           assert.notEqual(promptFor(word, lang, 'JavaScript', input), promptFor(word, lang, 'JavaScript'), `${lang} ${title}`)
+          assert.notEqual(testCaseFor(word, lang, input), testCaseFor(word, lang), `${lang} ${title}`)
         }
       }
       total++
@@ -84,13 +95,18 @@ for (const field of fields) {
   console.log(`${field}: ${entries.length} examples and snippets verified`)
 }
 for (const lang of locales) {
+  const prompts = new Set<string>()
   for (const entry of words) {
     const copy = explain(entry, lang)
     assert.equal(entry.name[lang], copy.name)
     assert.ok(searchWords([entry], entry.name[lang], lang).includes(entry))
+    assert.ok(!prompts.has(copy.prompt), `Duplicate work request in ${entry.id} ${lang}`)
+    prompts.add(copy.prompt)
+    assert.doesNotMatch(testCaseFor(entry, lang), /\{(?:input|target)\}|undefined/, entry.id)
     for (const target of targets) {
       const prompt = promptFor(entry, lang, target)
-      assert.ok(prompt.includes(entry.name.en) && prompt.includes(target) && prompt.includes(copy.task))
+      assert.ok(prompt.includes(target), `${entry.id} ${target}`)
+      assert.doesNotMatch(prompt, /\{(?:input|target)\}|undefined/, `${entry.id} ${lang} ${target}`)
       if (!entry[lang]) assert.equal(prompt, promptFor(entry, 'en', target))
     }
   }
@@ -162,13 +178,15 @@ for (const field of fields) {
   const expected = words.filter(entry => entry.field === field).map(entry => entry.id)
   assert.deepEqual(phases.flatMap(phase => phase.terms).sort(), expected.sort(), `Coverage for ${field}`)
   for (const [step, phase] of phases.entries()) {
-    assert.ok(phase.terms.length >= 5)
+    assert.ok(phase.core.length >= 5, `Five core terms required for practice in ${field} step ${step + 1}`)
+    assert.deepEqual(phaseWords(field, step, true).map(entry => entry.id), phase.terms.slice(0, phase.core.length))
     for (const lang of locales) {
       checkText(local(phase.title, lang), `flow ${field} ${step + 1} ${lang} title`)
       checkText(local(phase.task, lang), `flow ${field} ${step + 1} ${lang} task`)
     }
     const link = flowLink(field, step)
     for (const entry of phaseWords(field, step)) {
+      assert.equal(entry.field, field, entry.id)
       assert.equal(phaseIndex(entry), step)
       const route = readRoute(`${link}/${entry.id}`)
       assert.equal(route.flow, field)

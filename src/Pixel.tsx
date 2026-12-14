@@ -85,6 +85,34 @@ const designs = {
     <path fill="#39475b" d="M7 7h6v6H7z" />
     <path fill="#d4fbf6" d="M8 8h2v1H9v1H8z" />
   </>,
+  cuda: <>
+    <path d="M0 3h3v2h16v10h-4v2H6v-2H3v3H1V5H0z" />
+    <path fill="#93dc46" d="M3 6h15v8H3z" />
+    <path fill="#458f4c" d="M3 12h15v2H3z" />
+    <path fill="#ffca53" d="M7 15h2v1H7zm3 0h1v1h-1zm2 0h2v1h-2z" />
+    <path d="M6 7h4v1h1v4h-1v1H6v-1H5V8h1zM13 8h4v1h-4zm0 3h4v1h-4z" />
+    <path fill="#b2edff" d="M7 8h1v1h1v1h1v1H9v1H8v-1H7v-1H6V9h1z" />
+  </>,
+  inference: <>
+    <path d="M2 2h16v2h2v10h-2v2H8v1H6v2H3v-3H2v-2H0V4h2z" />
+    <path fill="#55def5" d="M3 4h14v1h1v8h-2v1H7v1H5v-1H3v-1H2V5h1z" />
+    <path fill="#1289bc" d="M2 11h16v2h-2v1H7v1H5v-1H3v-1H2z" />
+    <path fill="#e8ffff" d="M3 5h10v1H4v2H3z" />
+    <path d="M5 8h2v2H5zm4 0h2v2H9zm4 0h2v2h-2z" />
+  </>,
+  pretraining: <>
+    <path d="M1 2h6v1h3v1h1V3h3V2h5v15h-6v1H7v-1H1z" />
+    <path fill="#b17bec" d="M2 5h7v11H7v-1H2zm9 0h7v10h-5v1h-2z" />
+    <path fill="#f8e9ff" d="M3 3h4v1h2v10H7v-1H3zm8 1h3V3h3v10h-4v1h-2z" />
+    <path fill="#8462dc" d="M4 6h4v1H4zm0 3h3v1H4zm8-3h4v1h-4zm0 3h4v1h-4z" />
+    <path fill="#ff8d5e" d="M13 10h3v7h-1v-1h-1v1h-1z" />
+  </>,
+  posttraining: <>
+    <path d="M4 2h12v2h3v10h-3v2h-2v2H6v-2H4v-2H1V4h3z" />
+    <path fill="#ff78ac" d="M5 4h10v2h2v7h-2v1h-2v2H7v-2H5v-1H3V6h2z" />
+    <path fill="#ce3671" d="M3 10h2v2h2v1h6v-1h2v-2h2v3h-2v1h-2v2H7v-2H5v-1H3z" />
+    <path fill="#fff8dc" d="M5 8h2v1h1v1h1V9h1V8h1V7h1V6h2v2h-1v1h-1v1h-1v1h-1v1H8v-1H7v-1H5z" />
+  </>,
   star: <>
     <path d="M8 1h4v3h1v2h2v1h4v4h-3v1h-2v1h-1v2h-1v3H8v-3H7v-2H6v-1H4v-1H1V7h4V6h2V4h1z" />
     <path fill="#ffc126" d="M9 2h2v3h1v2h2v1h4v2h-3v1h-2v1h-1v2h-1v3H9v-3H8v-2H7v-1H5v-1H2V8h4V7h2V5h1z" />

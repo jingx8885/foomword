@@ -7,8 +7,14 @@ import systems from '../../content/projects/systems'
 import math from '../../content/projects/math'
 import decompilation from '../../content/projects/decompilation'
 import hardware from '../../content/projects/hardware'
+import cuda from '../../content/projects/cuda'
+import inference from '../../content/projects/inference'
+import pretraining from '../../content/projects/pretraining'
+import posttraining from '../../content/projects/posttraining'
 
-export const projects: Record<Field, Project> = { programming, games, systems, math, decompilation, hardware }
+export const projects: Record<Field, Project> = {
+  programming, games, systems, math, decompilation, hardware, cuda, inference, pretraining, posttraining,
+}
 
 export type Progress = Partial<Record<Field, { completed: number[], step: number, input: number }>>
 
@@ -22,19 +28,19 @@ export function local(copy: Copy, lang: Language, input = '') {
 
 export function projectPrompt(project: Project, lang: Language, target: string, input: string, step: number) {
   const instruction: Copy = [
-    `Build a runnable simulation in ${target}. Print each stage’s result and explain how its two concepts work together.`,
-    `用 ${target} 写一个可运行的模拟，输出每一步的结果，说明两个术语在这一步如何配合。`,
-    `${target} で実行可能なシミュレーションを作り、各段階の結果を出力し、2 つの用語の関係を説明してください。`,
-    `Crea una simulación ejecutable en ${target}. Muestra cada resultado y explica cómo se combinan los dos conceptos en cada paso.`,
-    `${target}로 실행할 수 있는 시뮬레이션을 만들어 각 단계의 결과를 출력하고 두 개념이 어떻게 연결되는지 설명해 주세요.`,
-    `Écris une simulation exécutable en ${target}. Affiche chaque résultat et explique le lien entre les deux notions à chaque étape.`,
+    `Build a reproducible simulator in ${target}. Take the input as a parameter and test each intermediate result against the examples. Report the first mismatch.`,
+    `用 ${target} 写个能复现这条流程的模拟器。输入做成参数，按给出的样例逐步写断言，出错时告诉我最先在哪一步出现偏差。`,
+    `${target} で再現可能なシミュレーターを作ってください。入力を引数にし、各段階の結果を例と照合して最初の不一致を報告してください。`,
+    `Crea un simulador reproducible en ${target}. Recibe la entrada como parámetro, comprueba cada paso con los ejemplos e indica la primera discrepancia.`,
+    `${target}로 재현 가능한 시뮬레이터를 만들어 주세요. 입력은 인자로 받고 예시와 각 단계의 결과를 비교해 처음 어긋난 단계를 알려 주세요.`,
+    `Écris un simulateur reproductible en ${target}. Passe l’entrée en paramètre, teste chaque étape avec les exemples et signale le premier écart.`,
   ]
   const expected = project.cases.find(item => item.label === input)!.expected
   const stages = project.steps.slice(0, step + 1).map((stage, index) => {
     const terms = stage.terms.map(([id]) => byId.get(id)!.name.en).join(' + ')
     return `${index + 1}. ${terms} — ${local(stage.task, lang, input)}\n   ${input} → ${expected[index]}`
   })
-  return [local(project.title, lang), local(instruction, lang), ...stages].join('\n')
+  return [local(project.title, lang), local(project.goal, lang), local(instruction, lang), ...stages].join('\n')
 }
 
 export function projectDestination(field: Field, progress: Progress) {

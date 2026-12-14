@@ -2,6 +2,7 @@ import type { Phase } from '../types'
 
 export default [
   {
+    core: ['core-loop', 'game-loop', 'win-condition', 'state-machine', 'tilemap', 'delta-time'],
     title: ['Prototype the loop', '搭建玩法原型', '遊びの原型を作る', 'Crea el prototipo', '게임 원형 만들기', 'Créer un prototype'],
     task: [
       'Define the win condition and build a small level you can start, finish and restart.',
@@ -13,6 +14,7 @@ export default [
     ],
   },
   {
+    core: ['input-mapping', 'character-controller', 'collision-detection', 'camera-follow', 'rigid-body', 'hitbox'],
     title: ['Build player controls', '实现角色操控', '操作を組み込む', 'Implementa los controles', '캐릭터 조작 구현하기', 'Créer les commandes'],
     task: [
       'Connect input to movement and check that walls stop the player while the camera follows.',
@@ -24,6 +26,7 @@ export default [
     ],
   },
   {
+    core: ['pathfinding', 'animation-state-machine', 'sprite-animation', 'keyframe', 'navmesh', 'behavior-tree'],
     title: ['Animate character behavior', '编排行为动画', '行動と動きをつなぐ', 'Anima a los personajes', '행동과 애니메이션 연결하기', 'Animer les personnages'],
     task: [
       'Guide a character around obstacles and switch from walking to idle animation at the destination.',
@@ -35,6 +38,7 @@ export default [
     ],
   },
   {
+    core: ['visual-feedback', 'particle-system', 'sound-effect', 'screen-shake', 'hitstop', 'shader'],
     title: ['Polish visual feedback', '打磨画面反馈', '視覚効果を磨く', 'Ajusta los efectos', '시각 효과 다듬기', 'Affiner les effets'],
     task: [
       'Add a brief pause and particles on collision so players can see exactly when contact occurs.',
@@ -46,6 +50,7 @@ export default [
     ],
   },
   {
+    core: ['frame-rate', 'frame-budget', 'game-build', 'playtesting', 'draw-call', 'object-pooling'],
     title: ['Test the build', '验证发布版本', 'リリース版を検証する', 'Prueba la versión', '출시 버전 검증하기', 'Tester la version'],
     task: [
       'Play through the busiest scene on the target device and check frame rate and controls before release.',

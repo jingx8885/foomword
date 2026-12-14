@@ -1,6 +1,6 @@
 import type { Field, Language } from '../src/data/word'
 
-type Translation = { name: string, meaning: string, task: string }
+type Translation = { name: string, meaning: string, prompt: string, task: string }
 
 export type WordDefinition = {
   phase: 1 | 2 | 3 | 4 | 5
@@ -21,7 +21,7 @@ export type WordDefinition = {
 export type Copy = [en: string, zh: string, ja: string, es: string, ko: string, fr: string]
 type Term = [id: string, use: Copy]
 
-export type Phase = { title: Copy, task: Copy }
+export type Phase = { title: Copy, task: Copy, core: string[] }
 
 export type Project = {
   field: Field
@@ -29,6 +29,6 @@ export type Project = {
   goal: Copy
   control: Copy
   cases: { label: string, expected: string[] }[]
-  steps: (Phase & { terms: [Term, Term] })[]
+  steps: { title: Copy, task: Copy, terms: [Term, Term] }[]
   run: (input: string) => string[]
 }

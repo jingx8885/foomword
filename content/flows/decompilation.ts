@@ -2,6 +2,7 @@ import type { Phase } from '../types'
 
 export default [
   {
+    core: ['bytecode', 'opcode', 'operand', 'disassembly', 'stack-machine'],
     title: ['Read the blocks', '读懂积木', 'ブロックを読む', 'Lee los bloques', '블록 읽기', 'Lire les blocs'],
     task: [
       'Label the numbers and operations on the classroom blocks, then calculate a reference result by hand.',
@@ -13,6 +14,7 @@ export default [
     ],
   },
   {
+    core: ['expression-tree', 'abstract-syntax-tree', 'intermediate-representation', 'infix-notation', 'symbol-table', 'three-address-code'],
     title: ['Draw the expression', '画出算式树', '式を木にする', 'Dibuja la expresión', '수식 트리 그리기', 'Dessiner l’expression'],
     task: [
       'Place each operation above its inputs to draw a tree showing which calculation comes first.',
@@ -24,6 +26,7 @@ export default [
     ],
   },
   {
+    core: ['basic-block', 'conditional-branch', 'control-flow-graph', 'call-graph', 'short-circuit-evaluation'],
     title: ['Map the branches', '标出分支', '分岐を図にする', 'Traza las ramas', '분기 그리기', 'Tracer les branches'],
     task: [
       'Add a condition block and trace both possible paths to the point where they rejoin.',
@@ -35,6 +38,7 @@ export default [
     ],
   },
   {
+    core: ['local-variable', 'data-flow-analysis', 'type-recovery', 'function-signature', 'def-use-chain'],
     title: ['Trace the values', '追踪中间值', '値をたどる', 'Sigue los valores', '중간값 추적하기', 'Suivre les valeurs'],
     task: [
       'Name each intermediate result and mark which value reaches the next operation from each branch.',
@@ -46,6 +50,7 @@ export default [
     ],
   },
   {
+    core: ['pseudocode', 'decompilation', 'equivalence-check', 'constant-folding', 'dead-code-elimination'],
     title: ['Simplify and verify', '化简并核对', '簡略化して確かめる', 'Simplifica y comprueba', '단순화하고 검증하기', 'Simplifier et vérifier'],
     task: [
       'Write the simplified calculation as pseudocode and check both branches against the original blocks by hand.',

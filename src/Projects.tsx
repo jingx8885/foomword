@@ -1,6 +1,6 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleCheck, Gamepad2, Play, Rocket, Trophy } from 'lucide-react'
-import { fields, targets } from './data/word'
+import { defaultTarget, fields, isComputeLab, targets, type Field } from './data/word'
 import { byId, type Word } from './dictionary'
 import { useLanguage } from './i18n'
 import { Pixel } from './Pixel'
@@ -11,6 +11,28 @@ import type { Project } from '../content/types'
 import { CopyButton, Select, useStored } from './ui'
 
 type Navigation = { progress: Progress, go: (url: string) => void }
+
+function OrbitArt({ field }: { field: Field }) {
+  const motifs = {
+    cuda: ['#275744', '#9bf25b', 'A + B'],
+    inference: ['#154388', '#5cecff', '7 8 0'],
+    pretraining: ['#39237c', '#bb9bff', 'A B ?'],
+    posttraining: ['#732054', '#ff9ec7', 'A > B'],
+  }
+  if (!(field in motifs)) return null
+  const [sky, light, caption] = motifs[field as keyof typeof motifs]
+  return <svg className="orbit-art" viewBox="0 0 360 160" shapeRendering="crispEdges" aria-hidden="true">
+    <rect width="360" height="160" fill={sky} />
+    {Array.from({ length: 45 }, (_, index) => <rect key={index} x={(index * 73) % 360} y={(index * index * 11) % 150}
+      width={index % 3 + 1} height={index % 3 + 1} fill={index % 3 ? light : '#fff'} />)}
+    <path fill={light} opacity=".45" d="M0 108h22V96h22V77h19v14h14v18h21v8h40v20h67v-17h40v-20h20V86h25V61h18v20h21v11h31v68H0z" />
+    <path fill="#131c45" d="M0 125h27v-13h32v15h17v7h46v9h100v-11h34v-20h36V97h27v22h41v41H0z" />
+    <path stroke={light} strokeWidth="3" fill="none" d="M0 147h63v-10h33v-17h28M360 135h-39v13h-55v-28h-30" />
+    <g transform="translate(132,27)"><Pixel type={field} size={96} /></g>
+    <g transform="translate(289,20)"><Pixel type="star" size={28} /></g>
+    <text x="180" y="140" textAnchor="middle" fontSize="28" fontFamily="var(--pixel)" fill="white">{caption}</text>
+  </svg>
+}
 
 export function ProjectList({ progress, go }: Navigation) {
   const { label, lang } = useLanguage()
@@ -32,7 +54,7 @@ export function ProjectList({ progress, go }: Navigation) {
         const finished = completed === project.steps.length
         const destination = projectDestination(field, progress)
         return <button key={field} className={`project-card ${field}`} onClick={() => go(stageLink(field, destination))}>
-          <span className="project-art"><span className="tag"><Pixel type={field} size={18} />{label(field)}</span></span>
+          <span className="project-art"><OrbitArt field={field} /><span className="tag"><Pixel type={field} size={18} />{label(field)}</span></span>
           <strong>{local(project.title, lang)}</strong>
           <span className="project-goal">{local(project.goal, lang)}</span>
           <span className="project-meta">
@@ -65,7 +87,8 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
   const stage = steps[active]
   const finishing = full ? active === steps.length - 1 : completed.length === steps.length - 1 && !completed.includes(active)
   const [runs, setRuns] = useState(0)
-  const [target, setTarget] = useStored('target', targets[0])
+  const [preference, setTarget] = useStored('target', '')
+  const target = preference || defaultTarget(field)
   const output = project.run(input).slice(0, active + 1)
   const passed = output.every((result, index) => result === currentCase.expected[index]) && output.length === active + 1
   const prompt = projectPrompt(project, lang, target, input, active)
@@ -142,6 +165,7 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
             <h3>{label('simulation')}</h3>
             <button onClick={() => setRuns(value => value + 1)}><Play size={14} fill="currentColor" />{label('run')}</button>
           </div>
+          {isComputeLab(field) && <p className="model-note">{label('modelNote')}</p>}
           <div className="console">
             <div className="trials"><span>{local(project.control, lang)}</span>
               {cases.map((item, index) => <button key={item.label} aria-pressed={input === item.label}

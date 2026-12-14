@@ -38,6 +38,7 @@ export default {
   en: {
     name: ${JSON.stringify(name)},
     meaning: 'TODO',
+    prompt: 'TODO {target}',
     task: 'TODO',
   },
   tags: 'JavaScript',
@@ -53,8 +54,9 @@ export default {
   writeFileSync(path, source, { flag: 'wx' })
   console.log(`已创建 / Created  ${path}
 词条链接 / Word link  #words/${slug}
-测试会检查 TODO，请填写 en.meaning（释义）、en.task（提示词任务）和 related（相关词条的已有标识）。
-Tests reject TODO in en.meaning, en.task and related. Use existing word IDs in related.
+请把 en.prompt 写成工作中的请求，保留 {target}。en.task 只描述本地示例验证的输入和行为。
+Write a real work request in en.prompt with {target}. Describe the local test case in en.task.
+补全释义，填写关联词 ID，替换所有 TODO。 / Add a definition and related IDs. Replace all TODOs.
 按词义调整 tags、demo 和 expected 后运行 npm test。其他语言可稍后补充。
 Adapt tags, demo and expected to the term, then run npm test. Translations can follow later.`)
 }

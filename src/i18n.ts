@@ -14,8 +14,9 @@ const messages = {
     '분야를 고르고 각 단계에서 쓰이는 용어를 익혀 보세요.',
     'Choisis un domaine et découvre les termes de chaque étape.',
   ],
-  phaseWords: ['Words in this step', '本阶段词条', 'この段階の用語', 'Términos de la etapa', '이 단계의 용어', 'Termes de cette étape'],
-  moreTerms: ['More in this step', '这一步还会遇到', 'この段階の関連用語', 'Otros términos de la etapa', '이 단계의 다른 용어', 'Autres termes de cette étape'],
+  phaseWords: ['Core terms in this step', '本阶段核心词', 'この段階の基本用語', 'Términos clave de la etapa', '이 단계의 핵심 용어', 'Termes clés de cette étape'],
+  coreTerms: ['Core terms', '核心词', '基本用語', 'Términos clave', '핵심 용어', 'Termes clés'],
+  moreTerms: ['Further reading', '进阶与扩展词', '応用・関連用語', 'Para profundizar', '심화 및 관련 용어', 'Pour aller plus loin'],
   practiceStep: ['Practice this step', '练习本阶段', 'この段階を練習', 'Practicar esta etapa', '이 단계 연습', 'Réviser cette étape'],
   applyProject: ['Try the project', '进入对应项目', '実践してみる', 'Probar el proyecto', '프로젝트 해 보기', 'Essayer le projet'],
   guided: ['Guided projects', '跟着项目学', '実践プロジェクト', 'Proyectos guiados', '단계별 프로젝트', 'Projets guidés'],
@@ -38,6 +39,14 @@ const messages = {
   reviewStage: ['Review', '回顾', '復習', 'Repasar', '복습', 'Revoir'],
   currentTerms: ['Words in this step', '这一步会用到', 'このステップの用語', 'Términos de este paso', '이 단계의 단어', 'Les mots de cette étape'],
   simulation: ['Live simulation', '实时模拟', 'シミュレーション', 'Simulación', '실시간 시뮬레이션', 'Simulation'],
+  modelNote: [
+    'Browser simulation with sample data. No GPU benchmark or model run.',
+    '浏览器用样例数据模拟计算，未实际调用 GPU 或运行大模型。',
+    'サンプルデータによるブラウザ内の模擬計算です。GPU 計測やモデル実行は行いません。',
+    'Simulación en el navegador con datos de ejemplo. No se mide la GPU ni se ejecuta un modelo.',
+    '브라우저의 예시 데이터로 모의 계산해요. GPU 벤치마크나 실제 모델 실행은 하지 않아요.',
+    'Simulation dans le navigateur sur des exemples, sans mesure GPU ni exécution de modèle.',
+  ],
   projectPrompt: ['Prompt through this step', '复制到这一步的完整提示词', 'ここまでのプロンプト', 'Prompt hasta este paso', '현재 단계까지의 프롬프트', 'Prompt jusqu’ici'],
   recap: ['Your project in 5 steps', '五步成果回顾', '5 ステップのまとめ', 'Tu proyecto en 5 pasos', '5단계 요약', 'Ton projet en 5 étapes'],
   projectPractice: ['Practice these words', '练习项目用词', 'この用語を練習', 'Practicar estos términos', '프로젝트 단어 연습', 'Réviser ces termes'],
@@ -62,6 +71,10 @@ const messages = {
   decompilation: ['Decompilation', '反编译', '逆コンパイル', 'Descompilación', '디컴파일', 'Décompilation'],
   math: ['Math', '数学', '数学', 'Matemáticas', '수학', 'Maths'],
   hardware: ['Hardware', '硬件开发', 'ハードウェア', 'Hardware', '하드웨어', 'Matériel'],
+  cuda: ['CUDA Dev', 'CUDA 开发', 'CUDA 開発', 'Desarrollo CUDA', 'CUDA 개발', 'Dév. CUDA'],
+  inference: ['LLM Inference Engine', '大模型推理引擎', 'LLM 推論エンジン', 'Motor de inferencia LLM', 'LLM 추론 엔진', 'Moteur d’inférence LLM'],
+  pretraining: ['LLM Pretraining', '大模型预训练', 'LLM 事前学習', 'Preentrenamiento LLM', 'LLM 사전 학습', 'Préentraînement LLM'],
+  posttraining: ['LLM Post-training', '大模型后训练', 'LLM 事後学習', 'Posentrenamiento LLM', 'LLM 사후 학습', 'Post-entraînement LLM'],
   subject: ['Field', '领域', '分野', 'Área', '분야', 'Domaine'],
   allWords: ['All words', '全部词条', 'すべての用語', 'Todos los términos', '전체 용어', 'Tous les termes'],
   savedWords: ['Saved words', '我的收藏', '保存した用語', 'Términos guardados', '저장한 용어', 'Mes favoris'],
@@ -88,9 +101,9 @@ const messages = {
   copy: ['Copy', '复制', 'コピー', 'Copiar', '복사', 'Copier'],
   copied: ['Copied!', '已复制', 'コピー済み', '¡Copiado!', '복사 완료', 'Copié !'],
   copyManually: ['Select the text to copy it.', '请选中文字手动复制。', 'テキストを選んでコピーしてください。', 'Selecciona el texto para copiarlo.', '텍스트를 선택해 복사하세요.', 'Sélectionnez le texte à copier.'],
-  prompt: ['Try this prompt', '试试这条提示词', 'プロンプト例', 'Prueba este prompt', '프롬프트 예시', 'Essayez ce prompt'],
+  prompt: ['A prompt for work', '工作中这样问', '実務での頼み方', 'Cómo pedirlo en el trabajo', '실무에서는 이렇게 요청해요', 'En situation de travail'],
   target: ['Prompt language', '提示词的目标编程语言', 'コードの言語', 'Lenguaje del ejemplo solicitado', '프롬프트 대상 언어', 'Langage demandé'],
-  demo: ['Live example', '运行示例', '実行例', 'Ejemplo en vivo', '실행 예제', 'Exemple interactif'],
+  demo: ['Test case', '本地验证用例', '検証用のケース', 'Caso de prueba', '검증 예시', 'Cas de test'],
   tested: ['Test passed', '测试通过', 'テスト合格', 'Prueba superada', '테스트 통과', 'Test réussi'],
   failed: ['Test failed', '测试未通过', 'テスト失敗', 'Prueba fallida', '테스트 실패', 'Échec du test'],
   expected: ['Expected', '预期输出', '期待値', 'Esperado', '예상 출력', 'Résultat attendu'],
@@ -139,18 +152,10 @@ export function useLanguage() {
 }
 
 export function promptFor(entry: Word, lang: Language, target: string, input?: number) {
-  if (!entry[lang]) lang = 'en'
-  const title = entry.name.en
-  const original = explain(entry, lang).task
-  const trial = entry.trial
-  const task = trial && input !== undefined ? original.replace(String(trial.initial), String(input)) : original
-  const stop = /[?!。！？.]$/.test(task) ? '' : '.'
-  return {
-    en: `Show me how ${title} works in ${target}. ${task}${stop} Write a minimal runnable example, print the result and explain why it happens.`,
-    zh: `请用 ${target} 演示 ${entry.name.zh}（${title}）。${task}。给出可直接运行的最小示例，打印结果并解释原因。`,
-    ja: `${target} で ${entry.name.ja}（${title}）を実演してください。課題は「${task}」。実行できる最小限のコードを書き、結果を表示して理由を説明してください。`,
-    es: `Demuestra cómo funciona «${title}» en ${target}. ${task}${stop} Escribe un ejemplo mínimo ejecutable, muestra el resultado y explica por qué se obtiene.`,
-    ko: `${target}로 ${entry.name.ko}(${title}) 개념을 보여 주세요. 과제는 “${task}”입니다. 실행 가능한 최소 예제를 작성하고 결과를 출력해 이유를 설명해 주세요.`,
-    fr: `Montre le principe de « ${title} » en ${target}. ${task}${stop} Propose un exemple minimal exécutable, affiche le résultat et explique-le.`,
-  }[lang]
+  const copy = explain(entry, lang)
+  return copy.prompt.replaceAll('{target}', target).replaceAll('{input}', String(input ?? entry.trial?.initial))
+}
+
+export function testCaseFor(entry: Word, lang: Language, input?: number) {
+  return explain(entry, lang).task.replaceAll('{input}', String(input ?? entry.trial?.initial))
 }

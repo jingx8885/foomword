@@ -20,7 +20,8 @@ export function Workflow({ field, step, learned, progress, go, open, practice }:
   const phases = flows[field]
   const stage = phases[step]
   const terms = phaseWords(field, step)
-  const ids = phases.flatMap(phase => phase.terms)
+  const ids = phases.flatMap(phase => phase.core)
+  const advanced = terms.slice(stage.core.length)
   const completed = ids.filter(id => learned.includes(id)).length
   const projectTitle = local(projects[field].title, lang)
   function selectPhase(position: number) {
@@ -44,17 +45,17 @@ export function Workflow({ field, step, learned, progress, go, open, practice }:
       <div className="flow-heading">
         <h2 id="flow-title"><Pixel type="star" size={32} />{label('workflowTitle').replace('{field}', label(field))}</h2>
         <div className="flow-progress">
-          <span>{label('learned')} <b>{completed} / {ids.length}</b></span>
+          <span>{label('coreTerms')} <b>{completed} / {ids.length}</b></span>
           <progress value={completed} max={ids.length} aria-label={label('learned')} />
         </div>
       </div>
       <ol className="flow-track">
         {phases.map((phase, index) => <li key={index}>
           <button onClick={() => selectPhase(index)} aria-current={step === index ? 'step' : undefined}>
-            <span>{phase.terms.every(id => learned.includes(id)) ? <Check size={17} /> : `0${index + 1}`}</span>
+            <span>{phase.core.every(id => learned.includes(id)) ? <Check size={17} /> : `0${index + 1}`}</span>
             <Pixel type={icons[index]} size={42} />
             <strong>{local(phase.title, lang)}</strong>
-            <small>{phase.terms.filter(id => learned.includes(id)).length} / {phase.terms.length}</small>
+            <small>{phase.core.filter(id => learned.includes(id)).length} / {phase.core.length}</small>
           </button>
           {index !== phases.length - 1 && <ArrowRight size={21} />}
         </li>)}
@@ -72,13 +73,21 @@ export function Workflow({ field, step, learned, progress, go, open, practice }:
             <span>{explain(entry, lang).meaning}</span>
           </button>)}
         </div>
-        <h4>{label('moreTerms')}</h4>
         <div className="additional-terms">
-          {terms.slice(3).map(entry => <button key={entry.id} onClick={() => open(entry)}>
+          {terms.slice(3, stage.core.length).map(entry => <button key={entry.id} onClick={() => open(entry)}>
             {learned.includes(entry.id) && <Check size={15} />}{entry.name.en}
             {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
           </button>)}
         </div>
+        {advanced.length > 0 && <details className="advanced-terms">
+          <summary>{label('moreTerms')} · {advanced.length}</summary>
+          <div className="additional-terms">
+            {advanced.map(entry => <button key={entry.id} onClick={() => open(entry)}>
+              {learned.includes(entry.id) && <Check size={15} />}{entry.name.en}
+              {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
+            </button>)}
+          </div>
+        </details>}
         <div className="phase-nav">
           {step > 0 && <button onClick={() => selectPhase(step - 1)}><ArrowLeft size={16} />{label('prevStage')}</button>}
           <button className={step === phases.length - 1 ? 'solid' : 'try-project'} title={projectTitle}

@@ -2,6 +2,7 @@ import type { Phase } from '../types'
 
 export default [
   {
+    core: ['byte', 'data-type', 'struct', 'pointer', 'memory-alignment', 'endianness'],
     title: ['Define data layout', '设计数据布局', 'データ配置を決める', 'Diseñar los datos', '데이터 배치 설계', 'Organiser les données'],
     task: [
       'Draw a record and mark each field’s byte offset, byte order and range of values.',
@@ -13,6 +14,7 @@ export default [
     ],
   },
   {
+    core: ['memory-allocation', 'stack', 'heap', 'ownership', 'borrowing', 'reference-counting'],
     title: ['Plan memory ownership', '明确内存归属', 'メモリの所有者を決める', 'Asignar la memoria', '메모리 소유권 지정', 'Gérer la mémoire'],
     task: [
       'Sketch a timeline showing who allocates, borrows and releases each block of memory.',
@@ -24,6 +26,7 @@ export default [
     ],
   },
   {
+    core: ['buffer', 'file-descriptor', 'system-call', 'ring-buffer', 'non-blocking-i-o', 'pipe'],
     title: ['Connect inputs and outputs', '打通数据读写', '入出力をつなぐ', 'Conectar entradas y salidas', '입출력 연결', 'Relier entrées et sorties'],
     task: [
       'Send sample records through a buffer and compare the byte counts and record order at both ends.',
@@ -35,6 +38,7 @@ export default [
     ],
   },
   {
+    core: ['process', 'thread', 'mutex', 'race-condition', 'deadlock', 'semaphore', 'atomic-operation'],
     title: ['Coordinate concurrent work', '协调并发任务', '並行処理を調整する', 'Coordinar tareas simultáneas', '동시 작업 조율', 'Coordonner les tâches'],
     task: [
       'Split the work across threads and list which shared data needs exclusive access.',
@@ -46,6 +50,7 @@ export default [
     ],
   },
   {
+    core: ['benchmark', 'throughput', 'latency', 'profiling', 'cache-line', 'lru-cache'],
     title: ['Test under load', '压测与交付', '負荷試験と報告', 'Probar bajo carga', '부하 시험과 보고', 'Tester en charge'],
     task: [
       'Run concurrent workloads and report result accuracy, records processed per second and the longest wait.',

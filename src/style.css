@@ -261,6 +261,10 @@ kbd {
 .math { --tint: #fff0c5; --accent: #83520e }
 .decompilation { --tint: #ffe6d1; --accent: #944200 }
 .hardware { --tint: #d1f6df; --accent: #146442 }
+.cuda { --tint: #dbf7b8; --accent: #3a6017 }
+.inference { --tint: #c9f5ff; --accent: #035c75 }
+.pretraining { --tint: #e7dcff; --accent: #583592 }
+.posttraining { --tint: #ffdfef; --accent: #932458 }
 .catalog { padding-block: 34px 72px }
 .categories { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
 .category {

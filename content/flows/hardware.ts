@@ -2,6 +2,7 @@ import type { Phase } from '../types'
 
 export default [
   {
+    core: ['schematic', 'voltage', 'current', 'ohms-law', 'pcb', 'power-budget'],
     title: ['Plan the circuit', '规划电路', '回路を設計する', 'Planificar el circuito', '회로 설계', 'Concevoir le circuit'],
     task: [
       'Sketch the circuit blocks and list the supply voltage and estimated power draw of each one.',
@@ -13,6 +14,7 @@ export default [
     ],
   },
   {
+    core: ['sampling-rate', 'adc', 'signal-noise', 'bit-depth', 'low-pass-filter', 'button-debouncing'],
     title: ['Capture input signals', '采集输入信号', '入力信号を取り込む', 'Captar señales', '입력 신호 수집', 'Acquérir les signaux'],
     task: [
       'Sample a known test signal and plot the readings before and after filtering to check for noise.',
@@ -24,6 +26,7 @@ export default [
     ],
   },
   {
+    core: ['gpio', 'i2c', 'spi', 'uart', 'interrupt', 'baud-rate'],
     title: ['Connect peripherals', '连接外设', '周辺機器をつなぐ', 'Conectar periféricos', '주변 장치 연결', 'Connecter les périphériques'],
     task: [
       'Choose an interface, send test data and log the bytes sent and received side by side.',
@@ -35,6 +38,7 @@ export default [
     ],
   },
   {
+    core: ['finite-state-machine', 'pwm', 'duty-cycle', 'logic-gate', 'pid-controller', 'dac'],
     title: ['Build control logic', '实现控制逻辑', '制御ロジックを組む', 'Crear la lógica', '제어 로직 구현', 'Programmer la commande'],
     task: [
       'Draw the state transitions and simulate each input to check the corresponding output waveform.',
@@ -46,6 +50,7 @@ export default [
     ],
   },
   {
+    core: ['timing-diagram', 'clock-frequency', 'response-time', 'critical-path', 'setup-time', 'hold-time'],
     title: ['Verify timing', '验收响应时序', 'タイミングを検証する', 'Verificar los tiempos', '타이밍 검증', 'Vérifier les délais'],
     task: [
       'Measure the slowest response under load and submit a test report comparing it with the deadline.',

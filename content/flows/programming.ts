@@ -2,6 +2,7 @@ import type { Phase } from '../types'
 
 export default [
   {
+    core: ['prd', 'user-story', 'acceptance-criteria', 'user-flow', 'mvp', 'wireframe'],
     title: ['Define the feature', '明确功能需求', '機能を決める', 'Define la función', '기능 정의하기', 'Définir la fonctionnalité'],
     task: [
       'Map the user’s path and give your coding assistant one sample input and its expected result.',
@@ -13,6 +14,7 @@ export default [
     ],
   },
   {
+    core: ['data-model', 'database-schema', 'primary-key', 'foreign-key', 'crud', 'validation', 'database-index', 'sql-join'],
     title: ['Model the data', '设计数据结构', 'データを設計する', 'Modela los datos', '데이터 설계하기', 'Modéliser les données'],
     task: [
       'Define the fields, reject invalid values, then save a sample record and read it back.',
@@ -24,6 +26,7 @@ export default [
     ],
   },
   {
+    core: ['function', 'conditional', 'loop', 'assignment', 'array', 'pure-function', 'sorting'],
     title: ['Implement the rules', '实现核心逻辑', '処理を組み立てる', 'Implementa las reglas', '핵심 로직 구현하기', 'Coder les règles'],
     task: [
       'Split the processing rules into functions and trace the sample input through each one.',
@@ -35,6 +38,7 @@ export default [
     ],
   },
   {
+    core: ['component', 'api', 'state-management', 'http-request', 'routing', 'async-await', 'debounce'],
     title: ['Connect the interface', '接通界面', '画面と処理をつなぐ', 'Conecta la interfaz', '화면 연결하기', 'Relier l’interface'],
     task: [
       'Connect the form to the API so users see loading, success and error states.',
@@ -46,6 +50,7 @@ export default [
     ],
   },
   {
+    core: ['unit-test', 'deployment', 'rollback', 'git', 'ci-cd', 'regression-test', 'monitoring', 'error-handling'],
     title: ['Test and release', '测试与发布', 'テストして公開する', 'Prueba y publica', '테스트하고 배포하기', 'Tester et publier'],
     task: [
       'Test empty inputs, timeouts and duplicate submissions, then repeat the original user path before release.',
