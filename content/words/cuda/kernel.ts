@@ -5,45 +5,67 @@ export default {
   en: {
     name: "CUDA Kernel",
     meaning: "A function launched on the GPU runs across many threads.",
-    prompt: "Move our vector add to a {target} CUDA kernel. Give each element one thread, guard the last partial block and compare with the CPU loop for lengths 1, 255 and 257.",
-    task: "A = [1, 2, 3] · B = [4, 5, 6] · threads = 4 · A[i] + B[i]",
+    prompt: "Port our CPU vector addition loop to a GPU kernel in {target}. Use 256 threads per block and one element per thread. Skip out-of-range indices and compare every result with the CPU version for lengths 1, 255 and 257.",
+    task: "Compare GPU simulation with CPU · N = 1, 255, 257 · 256 threads/block · A[i] + B[i]",
   },
   zh: {
     name: "CUDA 核函数",
     meaning: "在 GPU 上启动、由许多线程并行执行的函数。",
-    prompt: "把向量加法搬到 {target} 的 CUDA 核函数里。每个线程算一个元素，末块补越界判断，拿长度 1、255、257 和 CPU 循环逐项对比。",
-    task: "A = [1, 2, 3] · B = [4, 5, 6] · threads = 4 · A[i] + B[i]",
+    prompt: "用 {target} 把现有的向量加法循环改成 GPU 核函数。每块 256 个线程，每个线程算一个元素，索引越界就跳过。用长度 1、255、257 的向量和 CPU 版逐项对比。",
+    task: "模拟 GPU，与 CPU 逐项比较 · N = 1, 255, 257 · 256 threads/block · A[i] + B[i]",
   },
   ja: {
     name: "CUDA カーネル",
     meaning: "GPU の多数のスレッドで実行される関数です。",
-    prompt: "ベクトル加算を {target} の CUDA カーネルに移し、1 要素 1 スレッドで末尾を保護して長さ 1、255、257 を CPU と比較してください。",
-    task: "A = [1, 2, 3] · B = [4, 5, 6] · threads = 4 · A[i] + B[i]",
+    prompt: "ベクトル加算のループを {target} で GPU カーネルに移してください。1 ブロック 256 スレッドで各スレッドが 1 要素を処理し、範囲外の添字はスキップします。長さ 1、255、257 で CPU 版と要素ごとに比較してください。",
+    task: "GPU のシミュレーションと CPU を比較 · N = 1, 255, 257 · 256 threads/block · A[i] + B[i]",
   },
   es: {
     name: "Kernel CUDA",
     meaning: "Función que se ejecuta en muchos hilos de la GPU.",
-    prompt: "Mueve la suma a un kernel CUDA en {target}. Usa un hilo por elemento, protege el último bloque y contrasta tamaños 1, 255 y 257 con la CPU.",
-    task: "A = [1, 2, 3] · B = [4, 5, 6] · threads = 4 · A[i] + B[i]",
+    prompt: "Pasa el bucle de suma de vectores a un kernel de GPU en {target}. Usa 256 hilos por bloque, uno por elemento. Omite los índices fuera de rango y compara cada resultado con la versión de CPU para longitudes 1, 255 y 257.",
+    task: "Compara la simulación GPU con la CPU · N = 1, 255, 257 · 256 threads/block · A[i] + B[i]",
   },
   ko: {
     name: "CUDA 커널",
     meaning: "GPU의 여러 스레드에서 병렬로 실행하는 함수예요.",
-    prompt: "벡터 덧셈을 {target} CUDA 커널로 옮기고 원소당 한 스레드를 쓰세요. 마지막 블록 범위를 검사하고 길이 1, 255, 257을 CPU와 비교해 주세요.",
-    task: "A = [1, 2, 3] · B = [4, 5, 6] · threads = 4 · A[i] + B[i]",
+    prompt: "{target}로 벡터 덧셈 루프를 GPU 커널로 옮겨 주세요. 블록당 스레드 256개를 쓰고 각 스레드가 원소 하나를 처리하되 범위를 벗어난 인덱스는 건너뛰세요. 길이 1, 255, 257에서 CPU 버전과 원소별로 비교해 주세요.",
+    task: "GPU 모의 결과와 CPU 결과 비교 · N = 1, 255, 257 · 256 threads/block · A[i] + B[i]",
   },
   fr: {
     name: "Noyau CUDA",
     meaning: "Fonction exécutée en parallèle par de nombreux threads du GPU.",
-    prompt: "Porte l’addition sur un noyau CUDA en {target}. Utilise un thread par élément, protège le dernier bloc et compare les tailles 1, 255 et 257 au CPU.",
-    task: "A = [1, 2, 3] · B = [4, 5, 6] · threads = 4 · A[i] + B[i]",
+    prompt: "Porte la boucle d’addition de vecteurs sur un noyau GPU en {target}. Utilise 256 threads par bloc, un par élément. Ignore les indices hors limites et compare chaque résultat avec la version CPU pour les longueurs 1, 255 et 257.",
+    task: "Comparer la simulation GPU au CPU · N = 1, 255, 257 · 256 threads/block · A[i] + B[i]",
   },
   tags: "cuda c++ nvidia gpu __global__ gpu function launch vector add 核函数",
   related: ['cuda-thread', 'thread-block', 'grid'],
   demo: () => {
-    const left = [1, 2, 3]
-    const right = [4, 5, 6]
-    return Array.from({ length: 4 }, (_, index) => index).filter(index => index < left.length).map(index => left[index] + right[index])
+    const blockSize = 256
+    return [1, 255, 257].map(length => {
+      const left = Array.from({ length }, (_, index) => index + 1)
+      const right = left.map(value => value * 2)
+      const cpu = left.map((value, index) => value + right[index])
+      const simulated = new Float32Array(length)
+      const blocks = Math.ceil(length / blockSize)
+      let skipped = 0
+      for (let block = 0; block < blocks; block++) {
+        for (let thread = 0; thread < blockSize; thread++) {
+          const index = block * blockSize + thread
+          if (index >= length) {
+            skipped++
+            continue
+          }
+          simulated[index] = left[index] + right[index]
+        }
+      }
+      const matches = cpu.every((value, index) => value === simulated[index])
+      return { length, blocks, skipped, matches }
+    })
   },
-  expected: [5, 7, 9],
+  expected: [
+    { length: 1, blocks: 1, skipped: 255, matches: true },
+    { length: 255, blocks: 1, skipped: 1, matches: true },
+    { length: 257, blocks: 2, skipped: 255, matches: true },
+  ],
 } satisfies WordDefinition
