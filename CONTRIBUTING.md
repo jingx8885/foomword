@@ -15,7 +15,15 @@ npm ci
 npm run new:word -- programming 4 request-cache "Request Cache"
 ```
 
-可选领域 / Available fields `programming` · `games` · `systems` · `math` · `decompilation` · `hardware` · `cuda` · `inference` · `pretraining` · `posttraining`
+可选领域 / Available fields `programming` · `games` · `systems` · `math` · `decompilation` · `hardware` · `cuda` · `inference` · `pretraining` · `posttraining` · `video`
+
+### 视频词条 / Video terms
+
+运行 `npm run new:word -- video 4 crane-up "Crane Up"`。参考 [Push-In](content/words/video/push-in.ts) 的 `VideoDefinition`，按 `en, zh, ja, es, ko, fr` 写 `name`、`meaning` 和 `cue`。短句直接描述看得到的动作、速度和停止位置，不含编程语言。共用场景由 `src/VideoLesson.tsx` 添加。请在 `src/FilmFrame.tsx` 配套实现分镜，在 0、3、6 秒检查取景，并在 `scripts/verify.ts` 测试关键变化。
+
+Run `npm run new:word -- video 4 crane-up "Crane Up"`. Follow [Push-In](content/words/video/push-in.ts) for the six-language `name`, `meaning` and direct video `cue`. The common setting is added by `src/VideoLesson.tsx`. Implement the illustrated preview in `src/FilmFrame.tsx`, inspect frames at 0, 3 and 6 seconds, and test the change in `scripts/verify.ts`. This is a storyboard, not model output.
+
+### 编程词条 / Code terms
 
 每个词只改 `content/words/<field>/<id>.ts`，词库和标准流程会自动收录。参考 [Debounce](content/words/programming/debounce.ts)，在生成的 `content/words/programming/request-cache.ts` 中补齐所有 `TODO`。翻译已有词时，直接编辑原文件即可。
 

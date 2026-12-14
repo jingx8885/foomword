@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Code2, Play, Route } from 'lucide-react'
-import { byId, execute, explain, type Result, type Word } from './dictionary'
+import { byId, execute, explain, type CodeWord, type Result, type Word } from './dictionary'
+import { VideoLesson } from './VideoLesson'
 import { defaultTarget, isComputeLab, locales, targets } from './data/word'
 import { examplePrompt, promptFor, testCaseFor, useLanguage } from './i18n'
 import { CopyButton, Modal, Save, Select, useStored } from './ui'
@@ -9,7 +10,7 @@ import { Visualization } from './Visualization'
 import { effectFor, variant } from './trials'
 import { feedbackLink, repository } from './community'
 
-function Sample({ entry }: { entry: Word }) {
+function Sample({ entry }: { entry: CodeWord }) {
   const { lang, label } = useLanguage()
   const [preference, setTarget] = useStored('target', '')
   const target = preference || defaultTarget(entry.field)
@@ -116,7 +117,7 @@ export function Lesson({ entry, queue, saved, learned, save, mark, open, close, 
     <h2 id="modal-heading">{entry.name.en}</h2>
     {entry.name[lang] !== entry.name.en && <span className="local-name">{entry.name[lang]}</span>}
     <p className="definition">{explain(entry, lang).meaning}</p>
-    <Sample key={entry.id} entry={entry} />
+    {entry.field === 'video' ? <VideoLesson key={entry.id} entry={entry} /> : <Sample key={entry.id} entry={entry} />}
     {workflow && <button className="find-phase" onClick={workflow.show}>
       <Route size={16} />{label('workflows')} · {workflow.title}<ChevronRight size={16} />
     </button>}

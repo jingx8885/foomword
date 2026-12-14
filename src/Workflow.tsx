@@ -7,6 +7,7 @@ import { Pixel } from './Pixel'
 import { local, projectDestination, projects, type Progress } from './projects/index'
 import { flowLink, stageLink } from './routes'
 import { Sky } from './Sky'
+import { FilmFrame } from './FilmFrame'
 
 const icons = ['idea', 'plan', 'build', 'tune', 'finish'] as const
 
@@ -68,6 +69,7 @@ export function Workflow({ field, step, learned, progress, go, open, practice }:
         <p>{local(stage.task, lang)}</p>
         <div className="key-terms">
           {terms.slice(0, 3).map(entry => <button key={entry.id} onClick={() => open(entry)}>
+            {entry.field === 'video' && <FilmFrame shot={entry.id} time={entry.id === 'microexpression' ? 3 : entry.id === 'rack-focus' ? 0 : 4} />}
             <strong>{entry.name.en}{learned.includes(entry.id) ? <Check size={18} /> : <ChevronRight size={18} />}</strong>
             {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
             <span>{explain(entry, lang).meaning}</span>

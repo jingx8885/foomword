@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import { locales, type Language } from './data/word'
-import { explain, type Word } from './dictionary'
+import { explain, type CodeWord } from './dictionary'
 import { variant } from './trials'
 
 const messages = {
@@ -76,6 +76,17 @@ const messages = {
   inference: ['LLM Inference Engine', '大模型推理引擎', 'LLM 推論エンジン', 'Motor de inferencia LLM', 'LLM 추론 엔진', 'Moteur d’inférence LLM'],
   pretraining: ['LLM Pretraining', '大模型预训练', 'LLM 事前学習', 'Preentrenamiento LLM', 'LLM 사전 학습', 'Préentraînement LLM'],
   posttraining: ['LLM Post-training', '大模型后训练', 'LLM 事後学習', 'Posentrenamiento LLM', 'LLM 사후 학습', 'Post-entraînement LLM'],
+  video: ['AI Video', 'AI 视频生成', 'AI 動画生成', 'Vídeo con IA', 'AI 영상 생성', 'Vidéo par IA'],
+  storyboard: ['Shot preview', '分镜预览', '絵コンテ', 'Vista del plano', '장면 미리보기', 'Aperçu du plan'],
+  baseline: ['Neutral shot', '基础镜头', '基本ショット', 'Plano base', '기본 구도', 'Plan de base'],
+  shotPlan: ['Shot plan', '分镜参数', '撮影設計', 'Plan de rodaje', '촬영 설정', 'Réglages du plan'],
+  videoPrompt: ['Video prompt', '视频提示词', '動画プロンプト', 'Prompt de vídeo', '영상 프롬프트', 'Consigne vidéo'],
+  videoNote: ['Illustrated storyboard, not model output.', '交互分镜示意，非模型生成视频。', '図解です。モデルの生成結果ではありません。', 'Guion gráfico ilustrado, no generado por un modelo.', '모델 출력이 아닌 스토리보드입니다.', 'Storyboard illustré, pas une sortie de modèle.'],
+  videoCue: ['Key phrase', '只看关键短句', 'キーフレーズ', 'Frase clave', '핵심 문구', 'Expression clé'],
+  playShot: ['Play', '播放', '再生', 'Reproducir', '재생', 'Lire'],
+  pauseShot: ['Pause', '暂停', '一時停止', 'Pausa', '일시 정지', 'Pause'],
+  peakFrame: ['Peak', '关键帧', '瞬間', 'Pico', '순간', 'Pic'],
+  promptLocale: ['Prompt language', '提示词语言', 'プロンプト言語', 'Idioma del prompt', '프롬프트 언어', 'Langue du prompt'],
   subject: ['Field', '领域', '分野', 'Área', '분야', 'Domaine'],
   allWords: ['All words', '全部词条', 'すべての用語', 'Todos los términos', '전체 용어', 'Tous les termes'],
   savedWords: ['Saved words', '我的收藏', '保存した用語', 'Términos guardados', '저장한 용어', 'Mes favoris'],
@@ -174,16 +185,16 @@ export function useLanguage() {
   }
 }
 
-export function promptFor(entry: Word, lang: Language, target: string, input?: number) {
+export function promptFor(entry: CodeWord, lang: Language, target: string, input?: number) {
   const copy = explain(entry, lang)
   return copy.prompt.replaceAll('{target}', target).replaceAll('{input}', String(input ?? entry.trial?.initial))
 }
 
-export function testCaseFor(entry: Word, lang: Language, input?: number) {
+export function testCaseFor(entry: CodeWord, lang: Language, input?: number) {
   return explain(entry, lang).task.replaceAll('{input}', String(input ?? entry.trial?.initial))
 }
 
-export function examplePrompt(entry: Word, lang: Language, target: string, input?: number) {
+export function examplePrompt(entry: CodeWord, lang: Language, target: string, input?: number) {
   const index = locales.indexOf(entry[lang] ? lang : 'en')
   const { expected } = variant(entry, input)
   return [

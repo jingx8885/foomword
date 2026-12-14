@@ -27,6 +27,25 @@ dialog .local-name { display: block; font-size: 16px }
 .prompt p { font-size: 15px; line-height: 1.55; margin-top: 8px; overflow-wrap: anywhere }
 .prompt small { margin-top: 10px; display: block; color: var(--muted) }
 .lesson .prompt p { white-space: pre-line }
+.video-prompt { margin-top: 16px }
+.reference-still { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); margin-top: 9px; font-size: 14px }
+.film-player { overflow: hidden; border-radius: 12px; background: #10152c; color: white }
+.film-canvas { display: flex; justify-content: center; position: relative; aspect-ratio: 16 / 9; background: #080d22 }
+.film-canvas[data-ratio="9:16"] { aspect-ratio: auto; height: min(50dvh, 410px) }
+.film-canvas[data-ratio="1:1"] { aspect-ratio: 1; max-height: 380px; width: 100% }
+.compare-meaning { margin-top: 10px; font-size: 15px; line-height: 1.5 }
+.film-canvas span { position: absolute; top: 10px; right: 10px; background: #080c23bd; border-radius: 5px; padding: 4px 7px; font: 12px monospace }
+.film-frame { display: block; height: 100%; width: auto; max-width: 100% }
+.film-controls { display: flex; align-items: center; gap: 9px; padding: 4px 12px 5px 6px }
+.film-controls button { width: 36px; height: 36px }
+.film-controls .key-moment { color: var(--yellow); font-size: 12px; width: auto; white-space: nowrap }
+.film-controls input { flex: 1; min-width: 0; height: 30px; cursor: pointer; accent-color: var(--yellow) }
+.film-controls time { font: 12px monospace }
+.film-compare { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px }
+.film-compare button { border-radius: 7px; padding: 7px 12px; font-size: 14px; background: var(--pressed) }
+.film-compare button[aria-pressed=true] { color: #10152c; background: var(--yellow) }
+.video .project-art { overflow: hidden; background: #10152c }
+.project-art .film-frame { width: 100%; height: auto; position: absolute; top: -8% }
 .prompt-mode { display: flex; gap: 3px; padding: 3px; background: var(--card); border: 1px solid var(--faint); border-radius: 9px }
 .prompt-mode button { padding: 7px 10px; border-radius: 6px; font-size: 13px; line-height: 1.3 }
 .prompt-mode button[aria-pressed=true] { background: var(--yellow); color: #121937 }

@@ -1,7 +1,7 @@
-import type { Word } from './dictionary'
+import type { CodeWord } from './dictionary'
 import { locales, type Language } from './data/word'
 
-export function effectFor(entry: Word, lang: Language, output: string, input?: number) {
+export function effectFor(entry: CodeWord, lang: Language, output: string, input?: number) {
   const template = entry.effect?.[locales.indexOf(lang)]
   if (!template) return
   const value = JSON.parse(output)
@@ -15,7 +15,7 @@ export function effectFor(entry: Word, lang: Language, output: string, input?: n
   return template.replace(/\{(\w+)\}/g, (_, key) => String(parts[key]))
 }
 
-export function variant(entry: Word, input?: number) {
+export function variant(entry: CodeWord, input?: number) {
   const trial = entry.trial
   if (!trial || input === undefined || input === trial.initial) return entry
   return {

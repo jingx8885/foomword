@@ -6,6 +6,7 @@ Foomword 的原创教学内容和原创插画采用 [知识共享署名 4.0 国�
 
 - `content/words/` 中的原创词库编排、释义、翻译、提示词、任务和教学示例说明。
 - `src/Projects.tsx` 中的原创项目封面与 `docs/workflow.jpg` 中的原创视觉内容。
+- `src/FilmFrame.tsx` 中的原创分镜美术及导出的 `public/video-character-reference.png`、`public/video-first-frame.png`。
 - `content/flows/` 和 `content/projects/` 中的流程、项目文案、教学数据与翻译。
 - 原创插画，包括 `public/foom.svg`、`src/Pixel.tsx` 中的像素图形、原创教学图解，以及借助生成式工具创作的 `public/sky.webp`、`public/boost.webp`、`public/projects.webp` 和 `public/meadow.webp`。
 
@@ -16,6 +17,8 @@ Foomword 的原创教学内容和原创插画采用 [知识共享署名 4.0 国�
 网站实现、绘图代码、词条的 `demo` 和项目的 `run` 等程序代码采用 [MIT](LICENSE)。本授权仅涵盖贡献者有权许可的部分。第三方字体、图标、引用及依赖保留各自的许可。站点发布包中的 `licenses.txt` 包含相关声明。
 
 ## English
+
+Original storyboard artwork in `src/FilmFrame.tsx` and its exported stills `public/video-character-reference.png` and `public/video-first-frame.png` are included under CC BY 4.0. The rendering code itself is MIT-licensed.
 
 Foomword contributors license the original teaching material and artwork under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). See the [full license](LICENSE-CC-BY-4.0.txt).
 

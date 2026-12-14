@@ -31,6 +31,23 @@ function scaffold(args: string[]) {
 
   const directory = join(root, field)
   const path = join(directory, filename)
+  if (field === 'video') {
+    const template = `import type { VideoDefinition } from '../../types'
+
+export default {
+  phase: ${phase},
+  name: [${JSON.stringify(name)}, 'TODO', 'TODO', 'TODO', 'TODO', 'TODO'],
+  meaning: ['TODO', 'TODO', 'TODO', 'TODO', 'TODO', 'TODO'],
+  cue: ['TODO', 'TODO', 'TODO', 'TODO', 'TODO', 'TODO'],
+  tags: 'TODO',
+  related: ['TODO'],
+} satisfies VideoDefinition
+`
+    mkdirSync(directory, { recursive: true })
+    writeFileSync(path, template, { flag: 'wx' })
+    console.log(`已创建 / Created ${path}\n补齐六语短句和分镜。 / Add six localized cues and a preview in src/FilmFrame.tsx.`)
+    return
+  }
   const source = `import type { WordDefinition } from '../../types'
 
 export default {

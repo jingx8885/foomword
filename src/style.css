@@ -265,6 +265,7 @@ kbd {
 .inference { --tint: #c9f5ff; --accent: #035c75 }
 .pretraining { --tint: #e7dcff; --accent: #583592 }
 .posttraining { --tint: #ffdfef; --accent: #932458 }
+.video { --tint: #ffe1cb; --accent: #9e351d }
 .catalog { padding-block: 34px 72px }
 .categories { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
 .category {

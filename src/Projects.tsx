@@ -1,6 +1,8 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleCheck, Gamepad2, Play, Rocket, Trophy } from 'lucide-react'
-import { defaultTarget, fields, isComputeLab, targets, type Field } from './data/word'
+import { defaultTarget, fields, isComputeLab, languages, locales, targets, type Field } from './data/word'
+import { FilmFrame } from './FilmFrame'
+import { FilmPlayer } from './VideoLesson'
 import { byId, type Word } from './dictionary'
 import { useLanguage } from './i18n'
 import { Pixel } from './Pixel'
@@ -13,6 +15,7 @@ import { CopyButton, Select, useStored } from './ui'
 type Navigation = { progress: Progress, go: (url: string) => void }
 
 function OrbitArt({ field }: { field: Field }) {
+  if (field === 'video') return <FilmFrame shot="project" time={4.5} stage={4} />
   const motifs = {
     cuda: ['#275744', '#9bf25b', 'A + B'],
     inference: ['#154388', '#5cecff', '7 8 0'],
@@ -91,7 +94,9 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
   const target = preference || defaultTarget(field)
   const output = project.run(input).slice(0, active + 1)
   const passed = output.every((result, index) => result === currentCase.expected[index]) && output.length === active + 1
-  const prompt = projectPrompt(project, lang, target, input, active)
+  const video = field === 'video'
+  const [promptLanguage, setPromptLanguage] = useState<typeof lang>()
+  const prompt = projectPrompt(project, video ? promptLanguage ?? lang : lang, target, input, active)
   function record(position: number, done = completed, choice = inputIndex) {
     setProgress(previous => ({ ...previous, [field]: { step: position, completed: done, input: choice } }))
   }
@@ -162,33 +167,36 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
         </div>}
         <div className="simulation">
           <div className="project-row">
-            <h3>{label('simulation')}</h3>
-            <button onClick={() => setRuns(value => value + 1)}><Play size={14} fill="currentColor" />{label('run')}</button>
+            <h3>{label(video ? 'storyboard' : 'simulation')}</h3>
+            {!video && <button onClick={() => setRuns(value => value + 1)}><Play size={14} fill="currentColor" />{label('run')}</button>}
           </div>
           {isComputeLab(field) && <p className="model-note">{label('modelNote')}</p>}
+          {video && <p className="model-note">{label('videoNote')}</p>}
           <div className="console">
             <div className="trials"><span>{local(project.control, lang)}</span>
               {cases.map((item, index) => <button key={item.label} aria-pressed={input === item.label}
                 onClick={() => record(recap ? steps.length : active, completed, index)}>{item.label}</button>)}
             </div>
             <div key={`${active}-${input}-${runs}`} className="stage-graphic">
-              <ProjectGraphic field={field} step={active} input={input} output={output} />
+              {video ? <FilmPlayer shot="project" ratio={input} stage={active} description={local(stage.task, lang, input)} />
+                : <ProjectGraphic field={field} step={active} input={input} output={output} />}
             </div>
             <div className="output" aria-live="polite">
-              <span>{label('actual')}</span><code>{output[active]}</code>
-              <strong className={passed ? 'passed' : 'failed'}>{passed && <CircleCheck size={16} />}{label(passed ? 'tested' : 'failed')}</strong>
+              <span>{label(video ? 'shotPlan' : 'actual')}</span><code>{output[active]}</code>
+              {!video && <strong className={passed ? 'passed' : 'failed'}>{passed && <CircleCheck size={16} />}{label(passed ? 'tested' : 'failed')}</strong>}
             </div>
           </div>
         </div>
-        <details className="stage-prompt" open={recap}>
+        <details className="stage-prompt" open={video || recap}>
           <summary><Rocket size={17} />{label('projectPrompt')}<ChevronRight size={16} /></summary>
           <div className="prompt">
             <div className="lesson-row">
-              <Select title={label('target')} options={targets} value={target} change={setTarget} display={item => item} />
+              {video ? <Select title={label('promptLocale')} options={locales} value={promptLanguage ?? lang} change={setPromptLanguage} display={item => languages[item]} />
+                : <Select title={label('target')} options={targets} value={target} change={setTarget} display={item => item} />}
               <CopyButton text={prompt} key={prompt} />
             </div>
             <p>{prompt}</p>
-            {target !== 'JavaScript' && <small>{label('onlyJS').replace('{lang}', target)}</small>}
+            {!video && target !== 'JavaScript' && <small>{label('onlyJS').replace('{lang}', target)}</small>}
           </div>
         </details>
         <div className="stage-nav">

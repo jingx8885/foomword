@@ -1,6 +1,7 @@
 import type { Field } from './data/word'
 import type { CSSProperties } from 'react'
 import { Pixel } from './Pixel'
+import { FilmFrame } from './FilmFrame'
 
 const blue = '#7ccaff'
 const green = '#60edc0'
@@ -252,6 +253,7 @@ function preference(step: number, input: string, output: string[]) {
 }
 
 export function ProjectGraphic({ field, step, input, output }: { field: Field, step: number, input: string, output: string[] }) {
+  if (field === 'video') return <FilmFrame shot="project" time={5} stage={step} ratio={input} />
   const render = {
     programming: () => search(step, output),
     games: () => platform(step, input, output),

@@ -11,9 +11,10 @@ import cuda from '../../content/projects/cuda'
 import inference from '../../content/projects/inference'
 import pretraining from '../../content/projects/pretraining'
 import posttraining from '../../content/projects/posttraining'
+import video from '../../content/projects/video'
 
 export const projects: Record<Field, Project> = {
-  programming, games, systems, math, decompilation, hardware, cuda, inference, pretraining, posttraining,
+  programming, games, systems, math, decompilation, hardware, cuda, inference, pretraining, posttraining, video,
 }
 
 export type Progress = Partial<Record<Field, { completed: number[], step: number, input: number }>>
@@ -27,6 +28,7 @@ export function local(copy: Copy, lang: Language, input = '') {
 }
 
 export function projectPrompt(project: Project, lang: Language, target: string, input: string, step: number) {
+  if (project.field === 'video') return project.steps.slice(0, step + 1).map(stage => local(stage.task, lang, input)).join('\n')
   const instruction: Copy = [
     `Build a reproducible simulator in ${target}. Take the input as a parameter and test each intermediate result against the examples. Report the first mismatch.`,
     `用 ${target} 写个能复现这条流程的模拟器。输入做成参数，按给出的样例逐步写断言，出错时告诉我最先在哪一步出现偏差。`,

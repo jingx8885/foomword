@@ -23,7 +23,7 @@ export default defineConfig({
       name: 'foomword-examples',
       enforce: 'pre',
       transform(content, id) {
-        if (/\/content\/words\/.+\.ts$/.test(id)) {
+        if (/\/content\/words\/(?!video\/).+\.ts$/.test(id)) {
           return { code: includeExample(content, id), map: null }
         }
       },

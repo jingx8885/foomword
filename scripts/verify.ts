@@ -6,6 +6,8 @@ import { defaultTarget, fields, locales, targets } from '../src/data/word'
 import { byId, catalog, execute, explain, searchWords, starters, words } from '../src/dictionary'
 import { Visualization } from '../src/Visualization'
 import { ProjectGraphic } from '../src/ProjectGraphic'
+import { FilmFrame, shotLayout } from '../src/FilmFrame'
+import { videoPrompt } from '../src/VideoLesson'
 import { local, projectPrompt, projects } from '../src/projects/index'
 import { flows, phaseIndex, phaseWords } from '../src/flows'
 import { flowLink, readRoute, stageLink, viewLink } from '../src/routes'
@@ -32,7 +34,15 @@ for (const [query, id] of [
   ["Ohm's Law", 'ohms-law'], ['gradient-descent', 'gradient-descent'], ['Bézier curve', 'bezier-curve'],
   ['Go API', 'api'], ['JS debounce', 'debounce'], ['Ｃ＋＋ raycasting', 'raycasting'],
   ['CUDA C++ kernel', 'kernel'], ['KV cache', 'kv-cache'], ['DPO', 'dpo'],
+  ['push-in', 'push-in'], ['微表情', 'microexpression'], ['dolly zoom', 'dolly-zoom'], ['过肩镜头', 'over-the-shoulder'],
 ]) assert.equal(searchWords(words, query, 'en')[0]?.id, id, query)
+const pushed = shotLayout('push-in', 6)
+const zoomed = shotLayout('zoom-in', 6)
+assert.equal(pushed.scale, zoomed.scale)
+assert.ok(pushed.farScale < zoomed.farScale && pushed.nearScale > zoomed.nearScale)
+assert.equal(shotLayout('tracking-shot', 0).left, shotLayout('tracking-shot', 6).left)
+assert.notEqual(shotLayout('tracking-shot', 0).nearX, shotLayout('tracking-shot', 6).nearX)
+assert.equal(shotLayout('project', 5, 4).scale, 2 * shotLayout('project', 0, 4).scale)
 let total = 0
 let diagrams = 0
 for (const field of fields) {
@@ -40,8 +50,29 @@ for (const field of fields) {
   for (const word of entries) {
     const title = `content/words/${field}/${word.id}.ts`
     assert.ok(Number.isInteger(word.phase) && word.phase >= 1 && word.phase <= flows[field].length, `Invalid phase in ${title}`)
+    checkText(word.tags, `${title} tags`)
+    assert.ok(Array.isArray(word.related) && word.related.length, `Missing related words in ${title}`)
+    assert.equal(word.related.length, new Set(word.related).size, `Repeated related word in ${title}`)
+    for (const id of word.related) assert.ok(id !== word.id && byId.has(id), `Invalid related word ${id} in ${title}`)
+    if (word.field === 'video') {
+      for (const lang of locales) {
+        checkText(word.name[lang], title)
+        checkText(explain(word, lang).meaning, title)
+        const cue = videoPrompt(word, lang, true)
+        checkText(cue, title)
+        const prompt = videoPrompt(word, lang)
+        assert.ok(prompt.endsWith(cue) && prompt.length > cue.length)
+        assert.doesNotMatch(prompt, /undefined|\{target\}|JavaScript/, title)
+      }
+      for (const time of [0, 3, 6]) {
+        const svg = renderToStaticMarkup(createElement(FilmFrame, { shot: word.id, time }))
+        assert.match(svg, /class="film-frame"/)
+        assert.doesNotMatch(svg, /undefined|NaN|Infinity/, title)
+      }
+      continue
+    }
     for (const lang of locales) {
-      const copy = explain(word, lang)
+      const copy: typeof word.en = explain(word, lang)
       checkText(copy.name, `${title} ${lang}.name`)
       checkText(copy.meaning, `${title} ${lang}.meaning`)
       checkText(copy.prompt, `${title} ${lang}.prompt`)
@@ -52,10 +83,6 @@ for (const field of fields) {
         assert.equal(text.includes('{input}'), !!word.trial, `Check {input} in ${title} ${lang}`)
       }
     }
-    checkText(word.tags, `${title} tags`)
-    assert.ok(Array.isArray(word.related) && word.related.length, `Missing related words in ${title}`)
-    assert.equal(word.related.length, new Set(word.related).size, `Repeated related word in ${title}`)
-    for (const id of word.related) assert.ok(id !== word.id && byId.has(id), `Invalid related word ${id} in ${title}`)
     const trial = word.trial
     if (word.deliverable) {
       assert.equal(word.deliverable.length, locales.length, title)
@@ -111,14 +138,20 @@ for (const field of fields) {
       total++
     }
   }
-  console.log(`${field}: ${entries.length} examples and snippets verified`)
+  console.log(`${field}: ${entries.length} ${field === 'video' ? 'storyboards and cues' : 'examples and snippets'} verified`)
 }
 for (const lang of locales) {
   const prompts = new Set<string>()
   for (const entry of words) {
+    assert.ok(searchWords([entry], entry.name[lang], lang).includes(entry))
+    if (entry.field === 'video') {
+      const cue = videoPrompt(entry, lang, true)
+      assert.ok(!prompts.has(cue), entry.id)
+      prompts.add(cue)
+      continue
+    }
     const copy = explain(entry, lang)
     assert.equal(entry.name[lang], copy.name)
-    assert.ok(searchWords([entry], entry.name[lang], lang).includes(entry))
     assert.ok(!prompts.has(copy.prompt), `Duplicate work request in ${entry.id} ${lang}`)
     prompts.add(copy.prompt)
     assert.doesNotMatch(testCaseFor(entry, lang), /\{(?:input|target)\}|undefined/, entry.id)
@@ -169,6 +202,13 @@ for (const field of fields) {
       assert.match(svg, /<svg\b/, context)
       assert.doesNotMatch(svg, /NaN|Infinity|undefined/, context)
       for (const lang of locales) {
+        if (field === 'video') {
+          const prompt = projectPrompt(project, lang, 'JavaScript', input, step)
+          assert.deepEqual(prompt.split('\n'), project.steps.slice(0, step + 1).map(stage => local(stage.task, lang, input)))
+          assert.ok(prompt.includes(input))
+          assert.doesNotMatch(prompt, /undefined|\{input\}|JavaScript|Python/)
+          continue
+        }
         const requirements = project.steps.slice(0, step + 1).flatMap(stage => [
           local(stage.task, lang, input), ...stage.terms.map(([id]) => byId.get(id)!.name.en),
         ])

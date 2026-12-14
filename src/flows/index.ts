@@ -11,8 +11,9 @@ import cuda from '../../content/flows/cuda'
 import inference from '../../content/flows/inference'
 import pretraining from '../../content/flows/pretraining'
 import posttraining from '../../content/flows/posttraining'
+import video from '../../content/flows/video'
 
-const descriptions = { programming, games, systems, math, decompilation, hardware, cuda, inference, pretraining, posttraining }
+const descriptions = { programming, games, systems, math, decompilation, hardware, cuda, inference, pretraining, posttraining, video }
 export const flows = Object.fromEntries(fields.map(field => [
   field, descriptions[field].map((phase, index) => ({
     ...phase,

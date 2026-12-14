@@ -113,6 +113,11 @@ const designs = {
     <path fill="#ce3671" d="M3 10h2v2h2v1h6v-1h2v-2h2v3h-2v1h-2v2H7v-2H5v-1H3z" />
     <path fill="#fff8dc" d="M5 8h2v1h1v1h1V9h1V8h1V7h1V6h2v2h-1v1h-1v1h-1v1h-1v1H8v-1H7v-1H5z" />
   </>,
+  video: <>
+    <path d="M1 5h3V2h6v2h1V2h6v5h-2v2h2V8h3v10h-3v-1h-2v2H1z" />
+    <path fill="#ff8768" d="M5 3h4v4H5zm7 0h4v4h-4zM3 9h10v8H3zm12 3h2v-2h1v6h-1v-2h-2z" />
+    <path fill="#fff3c8" d="M6 10h1v1h2v1h2v2H9v1H7v1H6z" />
+  </>,
   star: <>
     <path d="M8 1h4v3h1v2h2v1h4v4h-3v1h-2v1h-1v2h-1v3H8v-3H7v-2H6v-1H4v-1H1V7h4V6h2V4h1z" />
     <path fill="#ffc126" d="M9 2h2v3h1v2h2v1h4v2h-3v1h-2v1h-1v2h-1v3H9v-3H8v-2H7v-1H5v-1H2V8h4V7h2V5h1z" />

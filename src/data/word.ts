@@ -11,7 +11,7 @@ export type Language = keyof typeof languages
 export const locales = Object.keys(languages) as Language[]
 export const fields = [
   'programming', 'games', 'systems', 'math', 'decompilation', 'hardware',
-  'cuda', 'inference', 'pretraining', 'posttraining',
+  'cuda', 'inference', 'pretraining', 'posttraining', 'video',
 ] as const
 export type Field = typeof fields[number]
 export const targets = ['JavaScript', 'Python', 'TypeScript', 'C', 'C++', 'CUDA C++', 'C#', 'Rust', 'Go', 'Java', 'Swift', 'Kotlin', 'PHP', 'Ruby', 'Lua', 'GDScript', 'R', 'Julia', 'Dart']

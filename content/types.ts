@@ -21,6 +21,11 @@ export type WordDefinition = {
 } & Partial<Record<Language, Translation>>
 
 export type Copy = [en: string, zh: string, ja: string, es: string, ko: string, fr: string]
+export type VideoDefinition = Pick<WordDefinition, 'phase' | 'tags' | 'related' | 'order' | 'phaseOrder'> & {
+  name: Copy
+  meaning: Copy
+  cue: Copy
+}
 type Term = [id: string, use: Copy]
 
 export type Phase = { title: Copy, task: Copy, core: string[] }
