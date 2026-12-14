@@ -40,6 +40,14 @@ export default {
   },
   tags: "programming parameters arguments return method 函数",
   related: ['conditional', 'loop', 'assignment'],
+  effect: [
+    "Three items cost {0}. Zero items cost {1}.",
+    "买 3 件小计 {0}，数量为零时小计 {1}。",
+    "3 個で {0}、0 個で {1}。",
+    "Tres cuestan {0}, cero cuestan {1}.",
+    "3개는 {0}, 0개는 {1}입니다.",
+    "Trois articles : {0}. Aucun : {1}.",
+  ],
   demo: () => {
     const subtotal = (price: number, count: number) => price * count
     return [subtotal(12,3), subtotal(12,0)]

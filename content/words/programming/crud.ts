@@ -42,6 +42,14 @@ export default {
   },
   tags: "REST SQL ORM Python Java Go PHP Ruby Rails database backend",
   related: ['pagination', 'sql-join', 'database-index', 'transaction'],
+  effect: [
+    "The note changed from {0} to {1}. After deletion, {2} remain.",
+    "内容从 {0} 改为 {1}，删除后剩余 {2} 条。",
+    "{0} から {1} に変更し、削除後は {2} 件。",
+    "De {0} a {1}. Tras borrar quedan {2}.",
+    "{0}에서 {1}로 변경 후 삭제하면 {2}개입니다.",
+    "De {0} à {1}. Après suppression, il en reste {2}.",
+  ],
   demo: () => {
     const notes = new Map()
     notes.set(1, 'Hi')

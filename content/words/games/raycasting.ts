@@ -47,6 +47,14 @@ export default {
     initial: 2,
     alternatives: {"4":1,"6":2},
   },
+  effect: [
+    "From x = {input}, the first wall to the right is {value} units away.",
+    "从 x = {input} 向右看，最近的墙距离起点 {value} 个单位。",
+    "x = {input} から右の最初の壁までの距離は {value}。",
+    "Desde x = {input}, la primera pared a la derecha está a {value} unidades.",
+    "x = {input}에서 오른쪽 첫 벽까지 거리는 {value}입니다.",
+    "Depuis x = {input}, le premier mur à droite est à {value} unités.",
+  ],
   demo: (origin = 2) => {
     const distances = [8, 1, 5].map(wall => wall - origin)
     return Math.min(...distances.filter(distance => distance >= 0))

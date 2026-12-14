@@ -40,6 +40,14 @@ export default {
   },
   tags: "cuda c++ nvidia gpu __global__ gpu function launch vector add 核函数",
   related: ['cuda-thread', 'thread-block', 'grid'],
+  effect: [
+    "For 257 elements the second block has just one active thread. All three simulations match the CPU loop.",
+    "257 个元素需要两个线程块，第二块只有一个线程参与计算。三组模拟结果都与 CPU 循环一致。",
+    "257 要素では 2 ブロック目で動くのは 1 スレッドだけです。3 件とも CPU と一致します。",
+    "Con 257 elementos solo trabaja un hilo del segundo bloque. Los tres casos coinciden con la CPU.",
+    "257개일 때 두 번째 블록에서는 스레드 하나만 일합니다. 세 결과 모두 CPU와 같습니다.",
+    "Pour 257 éléments, un seul thread du second bloc travaille. Les trois résultats correspondent au CPU.",
+  ],
   demo: () => {
     const blockSize = 256
     return [1, 255, 257].map(length => {

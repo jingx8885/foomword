@@ -9,8 +9,8 @@ import { ProjectGraphic } from '../src/ProjectGraphic'
 import { local, projectPrompt, projects } from '../src/projects/index'
 import { flows, phaseIndex, phaseWords } from '../src/flows'
 import { flowLink, readRoute, stageLink, viewLink } from '../src/routes'
-import { variant } from '../src/trials'
-import { promptFor, testCaseFor } from '../src/i18n'
+import { effectFor, variant } from '../src/trials'
+import { examplePrompt, promptFor, testCaseFor } from '../src/i18n'
 
 function checkText(value: string, context: string) {
   assert.ok(typeof value === 'string' && value.trim(), `Missing ${context}`)
@@ -57,6 +57,11 @@ for (const field of fields) {
     assert.equal(word.related.length, new Set(word.related).size, `Repeated related word in ${title}`)
     for (const id of word.related) assert.ok(id !== word.id && byId.has(id), `Invalid related word ${id} in ${title}`)
     const trial = word.trial
+    if (word.deliverable) {
+      assert.equal(word.deliverable.length, locales.length, title)
+      for (const text of word.deliverable) checkText(text, title)
+    }
+    if (word.effect) assert.equal(word.effect.length, locales.length, title)
     if (trial) {
       checkText(trial.variable, `${title} trial.variable`)
       assert.ok(Number.isFinite(trial.initial) && Object.keys(trial.alternatives).length, `Invalid trial in ${title}`)
@@ -76,6 +81,20 @@ for (const field of fields) {
       assert.equal(JSON.stringify(printed), JSON.stringify(sample.expected), `Displayed code: ${title}`)
       const result = await execute(sample)
       assert.ok(result.passed, `${title} ${input}`)
+      for (const lang of locales) {
+        if (word.effect) {
+          const effect = effectFor(word, lang, result.output, input)!
+          checkText(effect, title)
+          assert.doesNotMatch(effect, /undefined|NaN|\{\w+\}|\[object Object\]/, `${title} ${lang}`)
+        }
+        for (const target of targets) {
+          const reproduction = examplePrompt(word, lang, target, input)
+          assert.ok(reproduction.includes(target) && reproduction.includes(word.name.en))
+          assert.ok(reproduction.includes(testCaseFor(word, lang, input)), title)
+          assert.ok(reproduction.includes(`: ${result.output}\n`), `${title} ${lang} ${input}`)
+          assert.doesNotMatch(reproduction, /\{(?:input|target|name)\}|undefined/, title)
+        }
+      }
       const chart = Visualization({ entry: word, output: result.output, input: input ?? trial?.initial })
       if (starters.includes(word) || word.id === 'kernel') assert.ok(chart, `Missing diagram: ${title}`)
       if (chart) {
@@ -155,6 +174,8 @@ for (const field of fields) {
         ])
         for (const target of targets) {
           const prompt = projectPrompt(project, lang, target, input, step)
+          assert.ok(prompt.includes(`${local(project.control, lang)}: ${input}\n`), context)
+          assert.ok(output.every(value => prompt.includes(`: ${value}`)), context)
           assert.ok(prompt.includes(target) && requirements.every(part => prompt.includes(part)), `${context} ${lang} ${target}`)
           assert.doesNotMatch(prompt, /\{input\}|undefined/, context)
         }

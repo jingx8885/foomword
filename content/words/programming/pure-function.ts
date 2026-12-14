@@ -42,6 +42,14 @@ export default {
   },
   tags: "Haskell Scala JavaScript Python functional side effects",
   related: ['closure', 'higher-order-function', 'immutability'],
+  effect: [
+    "Both calls return {0}. The discount does not compound.",
+    "两次都得到 {0}，不会在上一次折扣的基础上再打折。",
+    "2 回とも {0} で二重割引になりません。",
+    "Ambas llamadas dan {0} sin acumular descuentos.",
+    "두 번 모두 {0}이며 중복 할인되지 않습니다.",
+    "Les deux appels donnent {0}, sans cumul.",
+  ],
   demo: () => {
     const discount = (price = 0, percent = 0) => price * (100 - percent) / 100
     return [discount(80, 25), discount(80, 25)]

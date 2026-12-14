@@ -47,6 +47,14 @@ export default {
     initial: 200,
     alternatives: {"50":[50,130,210,550],"400":[900]},
   },
+  effect: [
+    "4 keystrokes → {count} searches. Sent at {value} ms after typing began.",
+    "敲了 4 次键，实际搜索 {count} 次。以第一次按键为起点，发出时刻为 {value} ms。",
+    "4 回の入力で検索は {count} 回。最初の入力から {value} ms に送信。",
+    "4 pulsaciones → {count} búsquedas. Envíos a los {value} ms.",
+    "키 입력 4회 → 검색 {count}회. 첫 입력 후 {value} ms에 전송합니다.",
+    "4 frappes → {count} recherches. Envoi à {value} ms après la première frappe.",
+  ],
   demo: (delay = 200) => {
     const keys = [0, 80, 160, 500]
     return keys.map(time => time + delay)

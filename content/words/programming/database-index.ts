@@ -42,6 +42,14 @@ export default {
   },
   tags: "SQL PostgreSQL MySQL SQLite B-tree hash lookup performance",
   related: ['pagination', 'crud', 'sql-join', 'transaction', 'sorting', 'binary-search'],
+  effect: [
+    "The index maps ID 8 directly to {value}.",
+    "通过索引，编号 8 直接查到 {value}。",
+    "ID 8 の検索結果は {value}。",
+    "El índice devuelve {value} para 8.",
+    "ID 8의 인덱스 결과는 {value}입니다.",
+    "L’index associe 8 à {value}.",
+  ],
   demo: () => {
     const rows = [{ id: 5, name: 'tea' }, { id: 8, name: 'rice' }, { id: 9, name: 'milk' }]
     const index = new Map(rows.map(row => [row.id, row]))

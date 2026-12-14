@@ -47,6 +47,14 @@ export default {
     initial: 100,
     alternatives: {"0":[false,false,false],"150":[true,true,true]},
   },
+  effect: [
+    "With {input} ms of grace, {passed} of 3 late jumps succeed. A jump exactly at the limit counts.",
+    "宽限 {input} ms，3 次延迟起跳中有 {passed} 次成功。刚好卡在截止时刻也算成功。",
+    "猶予 {input} ms で 3 回中 {passed} 回成功。期限ちょうども有効です。",
+    "Con {input} ms de margen se aceptan {passed} de 3 saltos. El límite cuenta.",
+    "유예 {input} ms에서 점프 3회 중 {passed}회 성공합니다. 경계 시점도 포함합니다.",
+    "Avec {input} ms de marge, {passed} sauts sur 3 réussissent. La limite est incluse.",
+  ],
   demo: (grace = 100) => [50, 100, 140].map(elapsed => elapsed <= grace),
   expected: [true, true, false],
 } satisfies WordDefinition

@@ -1,4 +1,19 @@
 import type { Word } from './dictionary'
+import { locales, type Language } from './data/word'
+
+export function effectFor(entry: Word, lang: Language, output: string, input?: number) {
+  const template = entry.effect?.[locales.indexOf(lang)]
+  if (!template) return
+  const value = JSON.parse(output)
+  const parts: Record<string, unknown> = {
+    ...value,
+    value: Array.isArray(value) ? value.join(', ') : value,
+    input: input ?? entry.trial?.initial,
+    count: value?.length,
+    passed: Array.isArray(value) ? value.filter(item => item === true).length : undefined,
+  }
+  return template.replace(/\{(\w+)\}/g, (_, key) => String(parts[key]))
+}
 
 export function variant(entry: Word, input?: number) {
   const trial = entry.trial

@@ -42,6 +42,14 @@ export default {
   },
   tags: "Python JavaScript C++ Java algorithm comparator numeric array",
   related: ['binary-search', 'database-index'],
+  effect: [
+    "Numeric order puts 3 before 12.",
+    "按数值大小比较后，3 排在 12 前面。",
+    "数値順で 3 が 12 より先です。",
+    "3 va antes de 12.",
+    "숫자순으로 3이 12보다 앞섭니다.",
+    "Le tri numérique place 3 avant 12.",
+  ],
   demo: () => [12, 3, 20, 1].sort((left, right) => left - right),
   expected: [1, 3, 12, 20],
 } satisfies WordDefinition

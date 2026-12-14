@@ -47,6 +47,14 @@ export default {
     initial: 10,
     alternatives: {"0":[0,1,0],"99":[99,100,99]},
   },
+  effect: [
+    "Likes jump from {0} to {1} immediately. A failed save restores {2}.",
+    "点击后点赞数立即从 {0} 变成 {1}。保存失败，界面回滚到 {2}。",
+    "いいねはすぐ {0} から {1} に増え、保存失敗で {2} に戻ります。",
+    "Los me gusta pasan de {0} a {1}. Si falla el guardado, vuelven a {2}.",
+    "좋아요가 {0}에서 {1}로 바뀌고 저장 실패 시 {2}로 돌아갑니다.",
+    "Les mentions passent de {0} à {1}. Un échec ramène le total à {2}.",
+  ],
   demo: (saved = 10) => {
     const pending = saved + 1
     const accepted = false

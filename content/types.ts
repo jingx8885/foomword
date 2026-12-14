@@ -11,6 +11,8 @@ export type WordDefinition = {
   related: string[]
   demo: (input?: number) => unknown
   expected: unknown
+  effect?: Copy
+  deliverable?: Copy
   trial?: {
     variable: string
     initial: number

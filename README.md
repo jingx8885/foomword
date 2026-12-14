@@ -94,7 +94,12 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 传统编程 74 词、底层开发 59 词、游戏开发 62 词、数学 63 词、反编译 52 词、硬件开发 57 词、CUDA 开发 25 词、大模型推理引擎 26 词、预训练和后训练各 25 词。共 468 词，其中 284 个核心词。词库包含 124 个图解，13 个词提供三档参数，共有 494 组可运行的输入与预期输出。核心词优先选取完成各阶段必需的概念，不是行业词频排名。
 
-工作提示词写真实需求、约束和验收标准。站内用例只验证其中一个可重复的行为。例如 [Debounce](https://foomword.ai/#words/debounce) 的提示词要求处理旧请求晚返回的情况，而本地示例只验证连续输入时的搜索时机。
+词条有两种提示词，复制按钮只复制当前选中的内容：
+
+- **工作中这样问**：面向真实需求。例：[PRD](https://foomword.ai/#words/prd) 展示自动保存需求的交付样例，和下方检查缺失指标的程序分开。交付样例是编辑撰写的参考，不是在线生成或实测的回答。
+- **复现示例**：把当前语言、输入、预期输出和验证要求组合成独立提示词。试试 [Debounce](https://foomword.ai/#words/debounce)，把等待时间从 200 ms 改成 400 ms，搜索从两次变成一次，预期输出同步变为 `[900]`。
+
+浏览器只运行配套的 JavaScript 示例。「与预期一致」指该示例返回值匹配，不表示整项工作完成。例如防抖只验证触发时机，旧响应回填另见[回归测试](https://foomword.ai/#words/regression-test)。
 
 CUDA 和大模型项目是浏览器中的教学模拟。延迟、词元概率和策略分数来自示例设定，不是 GPU 跑分、实际推理或训练结果。延伸阅读：[CUDA 编程模型](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html) · [vLLM 指标](https://docs.vllm.ai/en/stable/design/metrics/) · [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) · [TRL DPO](https://huggingface.co/docs/trl/en/dpo_trainer)。
 

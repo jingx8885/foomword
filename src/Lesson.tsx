@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Code2, Play, Route } from 'lucide-react'
 import { byId, execute, explain, type Result, type Word } from './dictionary'
-import { defaultTarget, isComputeLab, targets } from './data/word'
-import { promptFor, testCaseFor, useLanguage } from './i18n'
+import { defaultTarget, isComputeLab, locales, targets } from './data/word'
+import { examplePrompt, promptFor, testCaseFor, useLanguage } from './i18n'
 import { CopyButton, Modal, Save, Select, useStored } from './ui'
 import { Pixel } from './Pixel'
 import { Visualization } from './Visualization'
-import { variant } from './trials'
+import { effectFor, variant } from './trials'
 import { feedbackLink, repository } from './community'
 
 function Sample({ entry }: { entry: Word }) {
@@ -17,7 +17,12 @@ function Sample({ entry }: { entry: Word }) {
   const [runs, setRuns] = useState(0)
   const trial = entry.trial
   const [input, setInput] = useState(trial?.initial)
-  const prompt = promptFor(entry, lang, target, input)
+  const [reproduce, setReproduce] = useState(false)
+  const prompt = reproduce ? examplePrompt(entry, lang, target, input) : promptFor(entry, lang, target, input)
+  const effect = result?.passed && effectFor(entry, lang, result.output, input)
+  const longOutput = result?.passed && result.output.length > 40
+  const output = longOutput ? JSON.stringify(JSON.parse(result.output), null, 2) : result?.output
+  const foldOutput = effect && longOutput
   const example = variant(entry, input)
   useEffect(() => {
     let active = true
@@ -28,11 +33,18 @@ function Sample({ entry }: { entry: Word }) {
   return <>
     <section className="prompt">
       <div className="lesson-row">
-        <h3>{label('prompt')}</h3>
+        <div className="prompt-mode" role="group" aria-label={label('promptMode')}>
+          <button aria-pressed={!reproduce} onClick={() => setReproduce(false)}>{label('prompt')}</button>
+          <button aria-pressed={reproduce} onClick={() => setReproduce(true)}>{label('reproduce')}</button>
+        </div>
         <Select title={label('target')} options={targets} value={target} change={setTarget} display={option => option} />
         <CopyButton key={prompt} text={prompt} />
       </div>
       <p>{prompt}</p>
+      {!reproduce && entry.deliverable && <div className="deliverable">
+        <strong>{label('deliverable')}</strong>
+        <p>{entry.deliverable[locales.indexOf(lang)]}</p>
+      </div>}
       {target !== 'JavaScript' && <small>{label('onlyJS').replace('{lang}', target)}</small>}
     </section>
     <section className="live">
@@ -43,7 +55,7 @@ function Sample({ entry }: { entry: Word }) {
           <Play size={14} fill="currentColor" />{label('run')}
         </button>
       </div>
-      <p className="test-case">{testCaseFor(entry, lang, input)}</p>
+      {!reproduce && <p className="test-case">{testCaseFor(entry, lang, input)}</p>}
       {isComputeLab(entry.field) && <p className="model-note">{label('modelNote')}</p>}
       <div className="console" aria-live="polite">
         {trial && <div className="trials" role="group" aria-label={trial.variable}>
@@ -57,16 +69,22 @@ function Sample({ entry }: { entry: Word }) {
         </div>}
         {result && <>
           {result.passed && <Visualization key={`${runs}-${input}`} entry={entry} input={input} output={result.output} />}
+          {effect && <p className="effect">{effect}</p>}
           <div className="output">
-            <span>{label('actual')}</span><code>{result.output}</code>
+            {!foldOutput && <span>{label(effect ? 'raw' : 'actual')}</span>}
             <strong className={result.passed ? 'passed' : 'failed'}>
               {result.passed ? <CircleCheck size={17} /> : <CircleX size={17} />}
-              {label(result.passed ? 'tested' : 'failed')}
+              {label(result.passed ? 'matched' : 'failed')}
             </strong>
+            {foldOutput ? <details className="raw-output">
+              <summary>{label('raw')}<ChevronRight size={16} /></summary>
+              <code>{output}</code>
+            </details> : <code>{output}</code>}
           </div>
           {!result.passed && <p>{label('expected')} <code>{JSON.stringify(example.expected)}</code></p>}
         </>}
       </div>
+      {!reproduce && <p className="sample-scope">{label('scope')}</p>}
       <details>
         <summary><Code2 size={18} />{label('code')}<ChevronRight size={17} /></summary>
         <div className="code-block">

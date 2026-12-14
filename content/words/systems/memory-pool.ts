@@ -47,6 +47,14 @@ export default {
     initial: 2,
     alternatives: {"5":[5,1,5],"9":[9,1,9]},
   },
+  effect: [
+    "Block {0} was returned to the pool. The third allocation reuses block {2}.",
+    "第一个取出的块 {0} 被放回池中。第三次分配又拿到了块 {2}，没有新建。",
+    "ブロック {0} を戻したので、3 回目は {2} を再利用します。",
+    "Se devuelve el bloque {0}. La tercera asignación reutiliza el bloque {2}.",
+    "블록 {0}을 반납해 세 번째 할당에서 {2}을 재사용합니다.",
+    "Le bloc {0} est rendu au pool. La troisième allocation réutilise le bloc {2}.",
+  ],
   demo: (lastBlock = 2) => {
     const free = [0, 1, lastBlock]
     const [first] = free.splice(-1, 1)

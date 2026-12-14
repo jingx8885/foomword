@@ -62,6 +62,10 @@ English (`en`) is required. Add `zh`, `ja`, `es`, `ko` and `fr` in any order. Mi
 
 Write `prompt` as a real request with context, constraints and acceptance criteria. Include `{target}` exactly once. Limit `task` to the behavior tested by `demo`. Here we check the load count, not retry behavior.
 
+「复现示例」自动组合 `task` 和当前参数的 `expected`，因此 `task` 需写明复现所需的输入。可选的 `deliverable` 是工作请求的交付样例（如 [PRD](content/words/programming/prd.ts)），`effect` 是对示例结果的解释（如 [Debounce](content/words/programming/debounce.ts)）。二者按 `en, zh, ja, es, ko, fr` 排列。`effect` 可引用 `{input}`、`{value}`、数组下标 `{0}`、数组长度 `{count}`、布尔数组中真值数量 `{passed}` 或结果对象的字段如 `{cacheMiB}`。不要把演示之外的功能描述为已验证。
+
+“Reproduce example” combines `task` with the selected variant’s `expected`, so specify the inputs. Optional `deliverable` shows an editorial work sample; `effect` interprets a passing example. Both use the order `en, zh, ja, es, ko, fr`. Effects can reference `{input}`, `{value}`, an index like `{0}`, array length `{count}`, number of true entries `{passed}`, or an output field such as `{cacheMiB}`. Do not claim to verify behavior outside the demo.
+
 文件名决定词条 ID，请保留已有 ID，让旧链接与收藏继续有效。`phase` 选用[标准流程](content/flows)中最常用的阶段。可省略 `order` 和 `phaseOrder`，新词默认进入进阶区。若是完成该阶段必需的概念，请将 ID 加入 `content/flows/<field>.ts` 对应阶段的 `core`，并在 PR 中说明原因。每阶段至少五个核心词，前三个展示为重点卡片。
 
 The filename determines the ID. Keep existing IDs stable for links and bookmarks. Choose the most relevant [workflow](content/flows) step for `phase`. Leave `order` and `phaseOrder` out to place new terms after explicitly ordered terms.

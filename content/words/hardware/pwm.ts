@@ -47,6 +47,14 @@ export default {
     initial: 25,
     alternatives: {"50":"1111000011110000","75":"1111110011111100"},
   },
+  effect: [
+    "The LED is on for {input}% of each cycle. Each cycle still lasts 8 ticks.",
+    "每周期亮灯时间占 {input}%，周期长度仍是 8 拍。1 表示亮，0 表示灭。",
+    "点灯時間は {input}%。周期は 8 クロックのままです。",
+    "El LED se enciende el {input}% del ciclo. El periodo sigue siendo de 8 pulsos.",
+    "점등 비율은 {input}%이고 주기는 8틱으로 유지됩니다.",
+    "La LED reste allumée {input}% du temps. Chaque période dure toujours 8 tops.",
+  ],
   demo: (duty = 25) => {
     const period = 8
     const high = period * duty / 100

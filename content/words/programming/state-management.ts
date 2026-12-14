@@ -42,6 +42,14 @@ export default {
   },
   tags: "React Redux Zustand Vue Pinia Swift SwiftUI Dart Flutter Kotlin Compose JavaScript TypeScript frontend reducer",
   related: ['observer-pattern', 'immutability', 'virtual-dom', 'inventory-system', 'entity-component-system'],
+  effect: [
+    "Add twice, remove once: {value} item remains.",
+    "加两件再减一件，购物车还剩 {value} 件。",
+    "2 件追加し 1 件削除、残り {value} 件。",
+    "Tras dos altas y una baja queda {value}.",
+    "두 개 추가 후 하나를 빼면 {value}개입니다.",
+    "Deux ajouts et un retrait : il reste {value} article.",
+  ],
   demo: () => ['add', 'add', 'remove'].reduce((count, action) => action === 'add' ? count + 1 : count - 1, 0),
   expected: 1,
 } satisfies WordDefinition

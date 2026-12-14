@@ -40,6 +40,14 @@ export default {
   },
   tags: "UI React Vue props reusable frontend 组件",
   related: ['api', 'state-management', 'http-request'],
+  effect: [
+    "Save becomes Saving and is disabled while the request is pending.",
+    "按钮从 Save 变为 Saving，等待响应时不能重复点击。",
+    "保存中は Saving となり再クリックできません。",
+    "Save cambia a Saving y se desactiva.",
+    "저장 중 Saving으로 바뀌고 비활성화됩니다.",
+    "Save devient Saving et le bouton est désactivé.",
+  ],
   demo: () => {
     const button = (pending: boolean) => ({ label: pending ? 'Saving' : 'Save', disabled: pending })
     return [button(false), button(true)]

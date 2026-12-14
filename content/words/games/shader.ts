@@ -47,6 +47,14 @@ export default {
     initial: 40,
     alternatives: {"128":[127,135,0],"255":[0,135,0]},
   },
+  effect: [
+    "Inverting red {input} gives {0}. The resulting color is RGB({value}).",
+    "红色通道由 {input} 反转为 {0}，最终颜色是 RGB({value})。",
+    "赤の {input} は反転して {0}。結果は RGB({value})。",
+    "El rojo pasa de {input} a {0}. Resultado: RGB({value}).",
+    "빨강이 {input}에서 {0}로 반전됩니다. 결과는 RGB({value})입니다.",
+    "Le rouge passe de {input} à {0}. Couleur finale : RGB({value}).",
+  ],
   demo: (red = 40) => [red, 120, 255].map(channel => 255 - channel),
   expected: [215, 135, 0],
 } satisfies WordDefinition

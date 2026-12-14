@@ -26,6 +26,20 @@ dialog .local-name { display: block; font-size: 16px }
 .prompt { background: var(--paper); border: 1px solid var(--faint); padding: 13px 18px 16px; border-radius: 12px }
 .prompt p { font-size: 15px; line-height: 1.55; margin-top: 8px; overflow-wrap: anywhere }
 .prompt small { margin-top: 10px; display: block; color: var(--muted) }
+.lesson .prompt p { white-space: pre-line }
+.prompt-mode { display: flex; gap: 3px; padding: 3px; background: var(--card); border: 1px solid var(--faint); border-radius: 9px }
+.prompt-mode button { padding: 7px 10px; border-radius: 6px; font-size: 13px; line-height: 1.3 }
+.prompt-mode button[aria-pressed=true] { background: var(--yellow); color: #121937 }
+.sample-scope { font-size: 13px; line-height: 1.45; margin-top: 9px; color: var(--muted) }
+.effect { color: #fff; font-weight: 700; line-height: 1.55; margin-bottom: 14px; overflow-wrap: anywhere }
+.deliverable { padding: 10px 14px; background: var(--card); border-left: 4px solid var(--yellow); margin-top: 14px; border-radius: 6px }
+.deliverable strong { font-size: 13px; color: var(--muted) }
+.deliverable p { margin-top: 4px; font-size: 14px }
+.live .output code { flex-basis: 100%; min-width: 0; white-space: pre-wrap; color: #ffdf76 }
+.raw-output { order: -1; width: 100%; min-width: 0 }
+.raw-output summary { margin: 0; color: #ccd8f3 }
+.raw-output code { display: block; margin-top: 8px }
+.output:has(.raw-output:not([open])) .raw-output { width: auto }
 .lesson-row { gap: 12px; flex-wrap: wrap }
 .lesson-row h3 { font-weight: 820; font-size: 18px; letter-spacing: -.025em }
 .lesson-row .select { margin-left: auto; font-size: 13px; gap: 4px; padding: 5px 8px; border: 1px solid var(--faint); background: var(--card) }
@@ -105,7 +119,8 @@ details[open] summary svg:last-child { transform: rotate(90deg) }
   .prompt { padding: 12px }
   .lesson-row { gap: 9px }
   .lesson-row h3 { font-size: 16px }
-  .prompt h3 { flex: 1 0 100% }
+  .prompt-mode { width: 100% }
+  .prompt-mode button { flex: 1; padding-inline: 5px }
   .lesson-row .select { margin: 0 auto 0 0 }
   .lesson-bottom { flex-wrap: wrap; gap: 4px }
   .lesson-bottom button { font-size: 13px; gap: 3px }

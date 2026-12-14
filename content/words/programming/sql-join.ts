@@ -42,6 +42,14 @@ export default {
   },
   tags: "SQL PostgreSQL MySQL SQLite inner join database relational",
   related: ['pagination', 'crud', 'database-index', 'transaction'],
+  effect: [
+    "Two orders match: {value}. User 3 is missing, so one order is excluded.",
+    "两笔订单匹配到 {value}。用户 3 不存在，因此还有一笔订单没出现在结果里。",
+    "{value} が一致し、ユーザー 3 の注文は除外。",
+    "Coinciden {value}. Se excluye el pedido del usuario 3.",
+    "{value} 일치, 사용자 3의 주문은 제외됩니다.",
+    "{value} correspondent. La commande du client 3 est exclue.",
+  ],
   demo: () => {
     const users = [{ id: 1, name: 'Ada' }, { id: 2, name: 'Kai' }]
     return [2, 1, 3].flatMap(id => users.filter(user => user.id === id).map(user => user.name))

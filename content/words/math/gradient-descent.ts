@@ -47,6 +47,14 @@ export default {
     initial: 0.25,
     alternatives: {"1":[-5,11,-5],"0.5":[3,3,3]},
   },
+  effect: [
+    "Target x = 3. Starting at 11, the next positions are {0} → {1} → {2}.",
+    "目标是 x = 3。从 11 出发，三步依次走到 {0} → {1} → {2}。",
+    "目標は x = 3。11 から {0} → {1} → {2} と進みます。",
+    "Objetivo x = 3. Desde 11: {0} → {1} → {2}.",
+    "목표는 x = 3입니다. 11에서 {0} → {1} → {2}로 이동합니다.",
+    "Cible : x = 3. En partant de 11 : {0} → {1} → {2}.",
+  ],
   demo: (rate = 0.25) => {
     let position = 11
     return Array.from({ length: 3 }, () => {

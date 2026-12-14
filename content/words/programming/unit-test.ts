@@ -42,6 +42,14 @@ export default {
   },
   tags: "Jest Vitest pytest JUnit Go Python Java JavaScript Ruby RSpec PHP PHPUnit Dart testing TDD assertion",
   related: ['mock', 'dependency-injection', 'polymorphism', 'vacuously-true', 'validation'],
+  effect: [
+    "49 still pays shipping. Both 50 and 51 ship free.",
+    "49 仍收运费，50 和 51 都包邮，临界值算在内。",
+    "49 は有料、50 と 51 は送料無料。",
+    "49 paga envío. 50 y 51 no.",
+    "49는 유료, 50과 51은 무료입니다.",
+    "Port payant à 49, gratuit à 50 et 51.",
+  ],
   demo: () => {
     const shipsFree = (price = 0) => price >= 50
     const expected = [false, true, true]

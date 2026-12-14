@@ -40,6 +40,14 @@ export default {
   },
   tags: "SQL database relationship FK constraint 外键",
   related: ['data-model', 'database-schema', 'primary-key'],
+  effect: [
+    "Author {0} does not exist. The draft has a broken reference.",
+    "作者 {0} 不存在，这条草稿指向了无效编号。",
+    "著者 {0} は存在せず参照が無効です。",
+    "El autor {0} no existe.",
+    "작성자 {0}이 없어 참조가 잘못됐습니다.",
+    "L’auteur {0} n’existe pas.",
+  ],
   demo: () => {
     const authors = new Set([1,2])
     return [1,3,2].filter(author => !authors.has(author))

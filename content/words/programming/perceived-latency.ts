@@ -47,6 +47,14 @@ export default {
     initial: 80,
     alternatives: {"300":[900,300],"900":[900,900]},
   },
+  effect: [
+    "First feedback: {1} ms with a placeholder vs {0} ms without. Completion still takes {0} ms.",
+    "有占位图时第 {1} ms 就能看到反馈，没有则要等到第 {0} ms。请求本身仍耗时 {0} ms。",
+    "仮表示ありで {1} ms、なしで {0} ms。完了はどちらも {0} ms。",
+    "Primera señal: {1} ms con marcador y {0} ms sin él. El total sigue en {0} ms.",
+    "첫 표시: 자리 표시자 사용 시 {1} ms, 미사용 시 {0} ms. 완료 시간은 {0} ms입니다.",
+    "Premier retour en {1} ms avec aperçu, {0} ms sans. Durée totale inchangée : {0} ms.",
+  ],
   demo: (placeholder = 80) => {
     const completed = 900
     return [completed, Math.min(placeholder, completed)]

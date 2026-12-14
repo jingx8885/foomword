@@ -40,6 +40,14 @@ export default {
   },
   tags: "llm python 预训练 大模型 ppl entropy 困惑度",
   related: ['checkpoint', 'validation-loss', 'scaling-law'],
+  effect: [
+    "A mean loss of ln(4) gives a perplexity of {value}, equivalent to choosing uniformly among four options.",
+    "平均损失是 ln(4)，困惑度就是 {value}，相当于每次在四个等可能选项中猜一个。",
+    "平均損失 ln(4) なら困惑度は {value}。等確率の 4 択に相当します。",
+    "Una pérdida media ln(4) da perplejidad {value}, equivalente a cuatro opciones equiprobables.",
+    "평균 손실 ln(4)는 혼란도 {value}로, 같은 확률의 네 선택지에 해당합니다.",
+    "Une perte moyenne de ln(4) donne une perplexité de {value}, soit quatre possibilités équiprobables.",
+  ],
   demo: () => {
     const meanLoss = Math.log(4)
     return Math.exp(meanLoss)

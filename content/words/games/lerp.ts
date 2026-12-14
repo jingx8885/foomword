@@ -47,6 +47,14 @@ export default {
     initial: 25,
     alternatives: {"50":60,"75":80},
   },
+  effect: [
+    "At {input}% of the path from 20 to 100, the platform is at x = {value}.",
+    "从 20 移到 100，走完全程的 {input}% 时，平台位于 x = {value}。",
+    "20 から 100 への経路の {input}% で x = {value}。",
+    "Al {input}% del recorrido de 20 a 100, x = {value}.",
+    "20에서 100까지 경로의 {input}% 지점은 x = {value}입니다.",
+    "À {input}% du trajet de 20 à 100, la plateforme est à x = {value}.",
+  ],
   demo: (percentage = 25) => {
     const start = 20
     const end = 100

@@ -40,6 +40,14 @@ export default {
   },
   tags: "variable let const state initialization 赋值 变量",
   related: ['function', 'conditional', 'loop'],
+  effect: [
+    "The reset overwrites 5 with {value}.",
+    "先加到 5，重置赋值后变成 {value}。",
+    "5 を {value} に上書き。",
+    "El reinicio cambia 5 por {value}.",
+    "5를 {value}으로 덮어씁니다.",
+    "La remise à zéro remplace 5 par {value}.",
+  ],
   demo: () => {
     let count = 2
     count += 3

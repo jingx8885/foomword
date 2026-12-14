@@ -42,6 +42,14 @@ export default {
   },
   tags: "TypeScript JavaScript Python schema Zod Pydantic form input",
   related: ['api', 'middleware', 'serialization', 'regular-expression', 'vacuously-true', 'unit-test'],
+  effect: [
+    "Only {value} are whole numbers within the allowed range.",
+    "只有 {value} 符合要求。小数和越界评分都被排除。",
+    "範囲内の整数は {value} のみです。",
+    "Solo {value} son enteros en el intervalo.",
+    "범위 내 정수는 {value}뿐입니다.",
+    "Seuls {value} sont des entiers dans la plage.",
+  ],
   demo: () => [0, 2, 3.5, 5, 6].filter(rating => Number.isInteger(rating) && rating >= 1 && rating <= 5),
   expected: [2, 5],
 } satisfies WordDefinition

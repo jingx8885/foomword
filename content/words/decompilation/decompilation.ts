@@ -47,6 +47,14 @@ export default {
     initial: 3,
     alternatives: {"7":"return 7 + 5;","8":"return 8 + 5;"},
   },
+  effect: [
+    "The two pushes become operands. ADD combines {input} and 5 in one return statement.",
+    "两次压栈的数变成加法的两个操作数，ADD 和 RET 合并成一条返回语句。",
+    "2 回の PUSH が被演算子になり、{input} と 5 の和を返します。",
+    "Los dos PUSH aportan los operandos. Se devuelve la suma de {input} y 5.",
+    "두 PUSH가 피연산자가 되어 {input}과 5의 합을 반환합니다.",
+    "Les deux PUSH donnent les opérandes. On renvoie la somme de {input} et 5.",
+  ],
   demo: (first = 3) => {
     const stack: string[] = []
     for (const line of [`PUSH ${first}`, 'PUSH 5', 'ADD', 'RET']) {

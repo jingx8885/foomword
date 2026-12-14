@@ -47,6 +47,14 @@ export default {
     initial: 3,
     alternatives: {"1":[0,0,1,2,3],"5":[0,0,5,10,15]},
   },
+  effect: [
+    "The ball freezes for two frames, then reaches {4} px by frame 5.",
+    "球在原地停顿两帧，随后上升，到第 5 帧高度为 {4} px。",
+    "2 フレーム静止後、5 フレーム目に {4} px に到達。",
+    "La pelota se detiene dos fotogramas y llega a {4} px en el quinto.",
+    "공이 두 프레임 정지한 뒤 5번째에 {4} px에 도달합니다.",
+    "La balle reste immobile deux images, puis atteint {4} px à la cinquième.",
+  ],
   demo: (speed = 3) => {
     let height = 0
     let pause = 2

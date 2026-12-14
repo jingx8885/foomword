@@ -40,6 +40,14 @@ export default {
   },
   tags: "database SQL PK unique ID 主键",
   related: ['data-model', 'database-schema', 'foreign-key'],
+  effect: [
+    "ID {0} occurs twice. Resolve the duplicate before importing.",
+    "编号 {0} 出现两次，导入前要先解决冲突。",
+    "ID {0} が重複しています。",
+    "El ID {0} se repite.",
+    "ID {0}이 중복됩니다.",
+    "L’identifiant {0} est en double.",
+  ],
   demo: () => {
     const ids = [12,14,12,18]
     return ids.filter((id,index) => ids.indexOf(id) !== index)

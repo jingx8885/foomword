@@ -40,6 +40,14 @@ export default {
   },
   tags: "if else switch condition branching 条件判断",
   related: ['function', 'loop', 'assignment'],
+  effect: [
+    "At 49 shipping costs {0}. At 50 and above it is free.",
+    "49 元时运费 {0} 元，刚好 50 元就包邮。",
+    "49 では送料 {0}、50 から無料。",
+    "A 49 el envío cuesta {0}. Desde 50 es gratis.",
+    "49는 배송비 {0}, 50부터 무료입니다.",
+    "À 49 le port coûte {0}. Gratuit dès 50.",
+  ],
   demo: () => {
     return [49,50,51].map(total => total >= 50 ? 0 : 5)
   },

@@ -40,6 +40,14 @@ export default {
   },
   tags: "for while iteration break continue 循环",
   related: ['function', 'conditional', 'assignment'],
+  effect: [
+    "Processed {value} rows. The blank line stops the loop before C.",
+    "处理了 {value} 行。遇到空行就停止，C 没被读取。",
+    "{value} 行で停止し、C は読みません。",
+    "Se procesan {value} filas. No se lee C.",
+    "{value}행 처리 후 멈춰 C는 읽지 않습니다.",
+    "{value} lignes traitées. C n’est pas lu.",
+  ],
   demo: () => {
     let processed = 0
     for (const row of ['A', 'B', '', 'C']) {

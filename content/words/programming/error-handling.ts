@@ -42,6 +42,14 @@ export default {
   },
   tags: "JavaScript Python Java C# Swift Dart PHP try catch exception fallback",
   related: ['idempotency', 'exponential-backoff', 'graceful-degradation'],
+  effect: [
+    "Invalid JSON falls back to empty settings. Other errors are rethrown.",
+    "JSON 格式错误时回退到空配置，其他异常仍向上抛出。",
+    "不正な JSON は空設定に戻し、他の例外は再送出。",
+    "JSON inválido devuelve ajustes vacíos. Otros errores se propagan.",
+    "JSON 오류는 빈 설정으로 대체하고 다른 오류는 다시 던집니다.",
+    "Le JSON invalide donne des paramètres vides. Les autres erreurs sont relancées.",
+  ],
   demo: () => {
     try {
       return JSON.parse('{bad}')

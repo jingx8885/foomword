@@ -40,6 +40,22 @@ export default {
   },
   tags: "UX journey navigation wireframe 用户流程",
   related: ['prd', 'user-story', 'acceptance-criteria'],
+  deliverable: [
+    "File → History → Preview.\nCancel → return to the current edit unchanged.\nRestore → snapshot current text → open the selected version as a new revision.",
+    "文件 → 历史版本 → 预览。\n点取消 → 回到原来的编辑位置，内容不变。\n点恢复 → 先给当前稿留快照 → 将选中版本作为新修订打开。",
+    "ファイル → 履歴 → プレビュー。\n取消 → 編集内容を変えずに戻る。\n復元 → 現在の稿を保存 → 選択した版を新しい改訂として開く。",
+    "Archivo → Historial → Vista previa.\nCancelar → volver sin cambios.\nRestaurar → guardar copia actual → abrir la versión elegida como nueva revisión.",
+    "파일 → 기록 → 미리보기.\n취소 → 변경 없이 편집 화면으로.\n복원 → 현재 초안 복사 → 선택한 버전을 새 리비전으로 열기.",
+    "Fichier → Historique → Aperçu.\nAnnuler → retour sans changement.\nRestaurer → copier le texte actuel → ouvrir la version choisie comme nouvelle révision.",
+  ],
+  effect: [
+    "The happy path goes from opening a file to editing the restored draft.",
+    "正常路径：打开文件 → 选版本 → 恢复 → 继续编辑。",
+    "開く → 版を選ぶ → 復元 → 編集。",
+    "Abrir → elegir → restaurar → editar.",
+    "열기 → 선택 → 복원 → 편집.",
+    "Ouvrir → choisir → restaurer → modifier.",
+  ],
   demo: () => {
     const next = { open: 'choose', choose: 'restore', restore: 'edit' }
     return ['open', next.open, next.choose, next.restore]

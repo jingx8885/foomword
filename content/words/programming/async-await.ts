@@ -42,6 +42,14 @@ export default {
   },
   tags: "JavaScript TypeScript Python C# Rust Swift Dart Promise asynchronous concurrency",
   related: ['event-loop', 'non-blocking-i-o', 'streaming'],
+  effect: [
+    "The total is {value} only after the unit price arrives.",
+    "等单价 12 返回，再乘以 3，得到总价 {value}。",
+    "単価を待ってから合計 {value} を計算。",
+    "Al recibir el precio se calcula {value}.",
+    "단가를 받은 뒤 합계 {value}을 계산합니다.",
+    "Le total {value} est calculé après réception du prix.",
+  ],
   demo: async () => {
     const lookup = () => Promise.resolve(12)
     const price = await lookup()

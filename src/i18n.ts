@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
 import { locales, type Language } from './data/word'
 import { explain, type Word } from './dictionary'
+import { variant } from './trials'
 
 const messages = {
   workflows: ['Workflows', '标准流程', '標準フロー', 'Procesos', '표준 흐름', 'Parcours'],
@@ -101,9 +102,31 @@ const messages = {
   copy: ['Copy', '复制', 'コピー', 'Copiar', '복사', 'Copier'],
   copied: ['Copied!', '已复制', 'コピー済み', '¡Copiado!', '복사 완료', 'Copié !'],
   copyManually: ['Select the text to copy it.', '请选中文字手动复制。', 'テキストを選んでコピーしてください。', 'Selecciona el texto para copiarlo.', '텍스트를 선택해 복사하세요.', 'Sélectionnez le texte à copier.'],
-  prompt: ['A prompt for work', '工作中这样问', '実務での頼み方', 'Cómo pedirlo en el trabajo', '실무에서는 이렇게 요청해요', 'En situation de travail'],
+  prompt: ['Work request', '工作中这样问', '実務の依頼', 'En el trabajo', '실무 요청', 'En pratique'],
+  reproduce: ['Reproduce example', '复现示例', '例を再現', 'Reproducir ejemplo', '예제 재현', 'Reproduire l’exemple'],
+  promptMode: ['Choose a prompt', '选择提示词', '依頼の種類', 'Elegir petición', '요청 선택', 'Choisir une consigne'],
+  exampleRequest: [
+    'Write a minimal runnable {target} example of {name}. Compute the result from the inputs, not a hard-coded answer.',
+    '用 {target} 写一个能直接运行的 {name} 最小示例。根据输入计算结果，不要写死答案。',
+    '{target} で {name} の最小実行例を作り、答えを直接書かずに入力から結果を計算してください。',
+    'Crea un ejemplo mínimo ejecutable de {name} en {target}. Calcula el resultado a partir de los datos, sin fijar la respuesta.',
+    '{target}로 {name}의 최소 실행 예제를 작성해 주세요. 정답을 하드코딩하지 말고 입력에서 계산하세요.',
+    'Écris un exemple minimal exécutable de {name} en {target}. Calcule le résultat à partir des entrées sans coder la réponse en dur.',
+  ],
+  delivery: [
+    'Include the code and run command. Check the result against the expected value. If you cannot run it, say so.',
+    '给出代码和运行命令，核对实际结果与预期值。没运行就注明未运行。',
+    'コードと実行コマンドを示し、結果を期待値と比較してください。未実行なら明記してください。',
+    'Incluye el código y el comando. Compara el resultado con el esperado. Si no lo ejecutaste, indícalo.',
+    '코드와 실행 명령어를 제시하고 결과를 예상값과 비교하세요. 실행하지 않았다면 명시하세요.',
+    'Fournis le code et la commande. Compare le résultat à la valeur attendue. Indique si tu n’as pas exécuté le code.',
+  ],
+  scope: ['This checks one example, not the full work request.', '这里只验证下方示例，不代表整项工作已完成。', '以下の例のみを検証します。依頼全体のテストではありません。', 'Solo se verifica este ejemplo, no toda la petición.', '아래 예제만 검증하며 전체 요청을 테스트하지 않습니다.', 'Seul cet exemple est vérifié, pas la demande complète.'],
+  raw: ['Raw output', '原始输出', '生の出力', 'Salida original', '원본 출력', 'Sortie brute'],
+  deliverable: ['Sample deliverable', '交付样例', '成果物の例', 'Ejemplo de entrega', '결과물 예시', 'Exemple de livrable'],
+  matched: ['Matches expected', '与预期一致', '期待値と一致', 'Coincide', '예상값과 일치', 'Conforme'],
   target: ['Prompt language', '提示词的目标编程语言', 'コードの言語', 'Lenguaje del ejemplo solicitado', '프롬프트 대상 언어', 'Langage demandé'],
-  demo: ['Test case', '本地验证用例', '検証用のケース', 'Caso de prueba', '검증 예시', 'Cas de test'],
+  demo: ['Browser example', '浏览器示例', 'ブラウザーでの例', 'Ejemplo local', '브라우저 예제', 'Exemple local'],
   tested: ['Test passed', '测试通过', 'テスト合格', 'Prueba superada', '테스트 통과', 'Test réussi'],
   failed: ['Test failed', '测试未通过', 'テスト失敗', 'Prueba fallida', '테스트 실패', 'Échec du test'],
   expected: ['Expected', '预期输出', '期待値', 'Esperado', '예상 출력', 'Résultat attendu'],
@@ -158,4 +181,15 @@ export function promptFor(entry: Word, lang: Language, target: string, input?: n
 
 export function testCaseFor(entry: Word, lang: Language, input?: number) {
   return explain(entry, lang).task.replaceAll('{input}', String(input ?? entry.trial?.initial))
+}
+
+export function examplePrompt(entry: Word, lang: Language, target: string, input?: number) {
+  const index = locales.indexOf(entry[lang] ? lang : 'en')
+  const { expected } = variant(entry, input)
+  return [
+    messages.exampleRequest[index].replace('{target}', target).replace('{name}', entry.name.en),
+    testCaseFor(entry, lang, input),
+    `${messages.expected[index]}: ${JSON.stringify(expected)}`,
+    messages.delivery[index],
+  ].join('\n')
 }

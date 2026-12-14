@@ -40,6 +40,14 @@ export default {
   },
   tags: "list index filter map collection 数组",
   related: ['function', 'conditional', 'loop'],
+  effect: [
+    "The drafts retain their original positions: {value}.",
+    "两条草稿保留了在原列表里的下标 {value}。",
+    "元の添字 {value} が残ります。",
+    "Se conservan los índices {value}.",
+    "원래 인덱스 {value}를 유지합니다.",
+    "Les indices {value} sont conservés.",
+  ],
   demo: () => {
     return ['draft','published','draft'].map((state,index) => ({ state,index })).filter(row => row.state === 'draft').map(row => row.index)
   },

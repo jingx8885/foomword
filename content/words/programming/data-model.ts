@@ -40,6 +40,14 @@ export default {
   },
   tags: "entity relationship ER diagram entities 数据建模",
   related: ['database-schema', 'primary-key', 'foreign-key'],
+  effect: [
+    "Author 1 owns {0} drafts and author 2 owns {1}.",
+    "作者 1 有 {0} 篇草稿，作者 2 有 {1} 篇。",
+    "著者 1 は {0} 件、著者 2 は {1} 件。",
+    "Autor 1: {0} borradores. Autor 2: {1}.",
+    "작성자 1은 {0}개, 작성자 2는 {1}개입니다.",
+    "Auteur 1 : {0} brouillons. Auteur 2 : {1}.",
+  ],
   demo: () => {
     const owners = [{ id: 1 }, { id: 2 }]
     const drafts = [{ author: 1 }, { author: 2 }, { author: 1 }]

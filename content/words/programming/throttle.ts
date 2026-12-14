@@ -47,6 +47,14 @@ export default {
     initial: 100,
     alternatives: {"40":[0,40,110,160,230],"200":[0,230]},
   },
+  effect: [
+    "5 scroll events → {count} updates. Each accepted event starts a new {input} ms interval.",
+    "5 次滚动触发了 {count} 次更新。每次执行后，接下来的 {input} ms 内不重复执行。",
+    "スクロール 5 回で更新は {count} 回。更新間隔は最低 {input} ms。",
+    "5 eventos → {count} actualizaciones, separadas por al menos {input} ms.",
+    "스크롤 5회에 {count}회 갱신합니다. 최소 간격은 {input} ms입니다.",
+    "5 défilements → {count} mises à jour, espacées d’au moins {input} ms.",
+  ],
   demo: (interval = 100) => {
     let nextAllowed = 0
     return [0, 40, 110, 160, 230].filter(time => {
