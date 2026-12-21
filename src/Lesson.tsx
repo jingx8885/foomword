@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from './analytics'
 import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Code2, Play, Route } from 'lucide-react'
 import { byId, execute, explain, type CodeWord, type Result, type Word } from './dictionary'
 import { VideoLesson } from './VideoLesson'
@@ -39,7 +40,7 @@ function Sample({ entry }: { entry: CodeWord }) {
           <button aria-pressed={reproduce} onClick={() => setReproduce(true)}>{label('reproduce')}</button>
         </div>
         <Select title={label('target')} options={targets} value={target} change={setTarget} display={option => option} />
-        <CopyButton key={prompt} text={prompt} />
+        <CopyButton key={prompt} text={prompt} promptData={{ kind: reproduce ? 'example' : 'lesson' }} />
       </div>
       <p>{prompt}</p>
       {!reproduce && entry.deliverable && <div className="deliverable">
@@ -52,7 +53,7 @@ function Sample({ entry }: { entry: CodeWord }) {
       <div className="lesson-row">
         <h3>{label('demo')}</h3>
         <span className="js">JavaScript</span>
-        <button className="rerun" onClick={() => { setResult(undefined); setRuns(runs + 1) }}>
+        <button className="rerun" onClick={() => { track('demo_run'); setResult(undefined); setRuns(runs + 1) }}>
           <Play size={14} fill="currentColor" />{label('run')}
         </button>
       </div>
@@ -64,6 +65,7 @@ function Sample({ entry }: { entry: CodeWord }) {
           {[trial.initial, ...Object.keys(trial.alternatives).map(Number)].sort((left, right) => left - right).map(number =>
             <button key={number} aria-pressed={number === input} onClick={() => {
               if (input === number) return
+              track('demo_run', { action: 'input' })
               setResult(undefined)
               setInput(number)
             }}>{number}</button>)}
@@ -130,7 +132,10 @@ export function Lesson({ entry, queue, saved, learned, save, mark, open, close, 
       {repository && <a href={feedbackLink(entry)} target="_blank" rel="noopener noreferrer">{label('suggestEdit')} ↗</a>}
     </div>
     <div className="lesson-bottom">
-      <button className="learn" aria-pressed={learned} onClick={mark}><Check size={18} />{label(learned ? 'learned' : 'understood')}</button>
+      <button className="learn" aria-pressed={learned} onClick={() => {
+        if (!learned) track('word_mastered')
+        mark()
+      }}><Check size={18} />{label(learned ? 'learned' : 'understood')}</button>
       {guided ? <button className="next prev" onClick={close}>{label('returnProject')}<ChevronRight size={18} /></button> : queue.length > 1 && <>
         <button className="icon-btn prev" aria-label={label('prev')} title={label('prev')} onClick={() => change(queue[(position + queue.length - 1) % queue.length])}><ChevronLeft size={20} /></button>
         <button className="next" onClick={() => change(queue[(position + 1) % queue.length])}>{label('next')}<ChevronRight size={18} /></button>

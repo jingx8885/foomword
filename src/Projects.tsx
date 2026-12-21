@@ -1,4 +1,5 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
+import { track } from './analytics'
 import { ArrowLeft, ArrowRight, Check, ChevronRight, CircleCheck, Gamepad2, Play, Rocket, Trophy } from 'lucide-react'
 import { defaultTarget, fields, isComputeLab, languages, locales, targets, type Field } from './data/word'
 import { FilmFrame } from './FilmFrame'
@@ -105,6 +106,7 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
     go(stageLink(field, position))
   }
   function advance() {
+    if (finishing && !full) track('project_complete')
     const done = completed.includes(active) ? completed : [...completed, active]
     const missing = steps.findIndex((_, index) => !done.includes(index))
     visit(finishing ? steps.length : active + 1 < steps.length ? active + 1 : missing, done)
@@ -168,7 +170,7 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
         <div className="simulation">
           <div className="project-row">
             <h3>{label(video ? 'storyboard' : 'simulation')}</h3>
-            {!video && <button onClick={() => setRuns(value => value + 1)}><Play size={14} fill="currentColor" />{label('run')}</button>}
+            {!video && <button onClick={() => { track('demo_run'); setRuns(value => value + 1) }}><Play size={14} fill="currentColor" />{label('run')}</button>}
           </div>
           {isComputeLab(field) && <p className="model-note">{label('modelNote')}</p>}
           {video && <p className="model-note">{label('videoNote')}</p>}
@@ -193,7 +195,7 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
             <div className="lesson-row">
               {video ? <Select title={label('promptLocale')} options={locales} value={promptLanguage ?? lang} change={setPromptLanguage} display={item => languages[item]} />
                 : <Select title={label('target')} options={targets} value={target} change={setTarget} display={item => item} />}
-              <CopyButton text={prompt} key={prompt} />
+              <CopyButton text={prompt} key={prompt} promptData={{ kind: 'project', step: active + 1 }} />
             </div>
             <p>{prompt}</p>
             {!video && target !== 'JavaScript' && <small>{label('onlyJS').replace('{lang}', target)}</small>}

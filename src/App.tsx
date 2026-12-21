@@ -17,6 +17,7 @@ import { flows, phaseIndex, phaseWords } from './flows'
 import { Workflow } from './Workflow'
 import { repository } from './community'
 import { Research } from './Research'
+import { track, useAnalytics } from './analytics'
 
 const pageSize = 18
 const subjects = ['all', ...fields] as const
@@ -109,6 +110,7 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
     }
     return matches
   }, [savedPage, savedWords, subject, query, lang, sort, learned])
+  const { beginSearch, finishSearch } = useAnalytics(route, lang, query, visible.length)
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang
@@ -146,6 +148,7 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
   }, [])
 
   function changeQuery(value: string) {
+    beginSearch()
     setQuery(value)
     setLimit(pageSize)
     const address = new URL(location.href)
@@ -171,6 +174,7 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
   }
   const baseHash = viewLink(route)
   function open(entry: Word) {
+    finishSearch()
     setPractice(false)
     const link = baseHash === '#projects' ? `#projects/word/${entry.id}` : `${baseHash}/${entry.id}`
     if (lesson) history.replaceState(history.state, '', link)
@@ -193,7 +197,10 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
   const wordStep = lesson && (section === 'words' || section === 'research') ? phaseIndex(lesson) : -1
   return <>
     <Header section={section} go={go} savedPage={savedPage} showFlow={() => go(lastFlow.current)} practice={() => setPractice(true)}
-      count={savedWords.length} dark={dark} setDark={setDark} setLang={setLang} />
+      count={savedWords.length} dark={dark} setDark={setDark} setLang={next => {
+        track('language_switch', { to: next })
+        setLang(next)
+      }} />
     {flow ? <Workflow field={flow} step={step} go={go} open={open} learned={learned} progress={progress} practice={() => setPractice(true)} />
     : project ? <ProjectPage key={project.field} project={project} step={step} go={go} open={open}
       progress={progress} setProgress={setProgress} practice={() => setPractice(true)} />

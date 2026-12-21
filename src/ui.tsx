@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Bookmark, Check, ChevronDown, Copy, Link, X } from 'lucide-react'
 import type { Word } from './dictionary'
 import { useLanguage } from './i18n'
+import { promptCopied, track } from './analytics'
 
 export function useStored<Value,>(name: string, initial: Value) {
   const key = `foomword:${name}`
@@ -39,12 +40,17 @@ export function Select<Option extends string>({ value, change, title, options, d
 export function Save({ entry, active, toggle }: { entry: Word, active: boolean, toggle: () => void }) {
   const { label } = useLanguage()
   const tip = `${label(active ? 'unsave' : 'save')} ${entry.name.en}`
-  return <button className="save icon-btn" aria-label={tip} title={tip} aria-pressed={active} onClick={toggle}>
+  return <button className="save icon-btn" aria-label={tip} title={tip} aria-pressed={active} onClick={() => {
+    if (!active) track('word_save', { word: entry.id, field: entry.field })
+    toggle()
+  }}>
     <Bookmark fill={active ? 'var(--yellow)' : 'none'} size={22} />
   </button>
 }
 
-export function CopyButton({ text, link = false }: { text: string, link?: boolean }) {
+export function CopyButton({ text, link = false, promptData }: {
+  text: string, link?: boolean, promptData?: Record<string, string | number>,
+}) {
   const { label } = useLanguage()
   const [message, setMessage] = useState<'copied' | 'copyManually' | null>(null)
   useEffect(() => {
@@ -54,9 +60,11 @@ export function CopyButton({ text, link = false }: { text: string, link?: boolea
     }
   }, [message])
   async function copyText() {
+    const report = promptData && promptCopied(promptData)
     try {
       await navigator.clipboard.writeText(text)
       setMessage('copied')
+      report?.()
     } catch {
       setMessage('copyManually')
     }

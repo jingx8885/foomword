@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { analyticsPath, campaign } from '../src/analytics'
 import { runInNewContext } from 'node:vm'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -260,6 +261,12 @@ assert.equal(readRoute('').section, 'flow')
 assert.equal(readRoute('', '?q=poteto').section, 'words')
 assert.equal(readRoute('#words').section, 'words')
 assert.equal(readRoute('#debounce').lesson, byId.get('debounce'))
+for (const link of ['#debounce', '#words/debounce', '#saved/debounce', '#research/debounce', '#flow/programming/1/debounce']) {
+  assert.equal(analyticsPath(readRoute(link, '?q=private')), '/words/debounce')
+}
+assert.equal(analyticsPath(readRoute('#projects/video/3')), '/projects/video/3')
+assert.equal(analyticsPath(readRoute('#words/unknown-data')), '/words')
+assert.equal(campaign('?q=private&utm_source=github&utm_term=private&utm_medium=test%40example.com'), '?utm_source=github')
 assert.equal(readRoute('#saved/debounce').saved, true)
 assert.equal(readRoute('#flow/games/900').step, 4)
 assert.equal(readRoute('#flow/games/1.5').step, 0)

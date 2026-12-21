@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { track } from './analytics'
 import { ArrowRight, Check, Trophy, X } from 'lucide-react'
 import { fields } from './data/word'
 import { words, explain, starters, type Word, type Subject } from './dictionary'
@@ -67,7 +68,10 @@ export function Practice({ saved, initial, close, review, courseWords }: {
       </div>
       {choice && <div aria-live="polite">
         <p>{choice === question.entry ? label('correct') : `${label('answer')} · ${question.entry.name.en}`}</p>
-        <button className="solid wide" onClick={() => setStep(step + 1)}>{label('continue')} <ArrowRight size={18} /></button>
+        <button className="solid wide" onClick={() => {
+          if (step + 1 === round.length) track('practice_complete', { deck })
+          setStep(step + 1)
+        }}>{label('continue')} <ArrowRight size={18} /></button>
       </div>}
     </> : <>
       <div className="score"><Trophy size={36} />{score} / {round.length}</div>

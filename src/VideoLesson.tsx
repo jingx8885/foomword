@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from './analytics'
 import { Download, Pause, Play } from 'lucide-react'
 import type { Copy } from '../content/types'
 import { languages, locales, type Language } from './data/word'
@@ -52,6 +53,7 @@ export function FilmPlayer({ shot, ratio, stage, description }: {
     <div className="film-controls">
       <button aria-label={label(playing ? 'pauseShot' : 'playShot')} onClick={() => {
         if (time === 6) setTime(0)
+        if (!playing) track('demo_run', { action: 'play' })
         setPlaying(!playing)
       }}>{playing ? <Pause size={16} /> : <Play size={16} />}</button>
       <input type="range" min="0" max="6" step="0.01" aria-label={label('storyboard')} value={time}
@@ -100,7 +102,7 @@ export function VideoLesson({ entry }: { entry: VideoWord }) {
           {selected && <button aria-pressed={cueOnly} onClick={() => setCueOnly(true)}>{label('videoCue')}</button>}
         </div>
         <Select title={label('promptLocale')} value={language} options={locales} display={item => languages[item]} change={setLanguage} />
-        <CopyButton key={prompt} text={prompt} />
+        <CopyButton key={prompt} text={prompt} promptData={{ kind: cueOnly && selected ? 'cue' : 'video', language }} />
       </div>
       <p lang={language}>{prompt}</p>
     </section>

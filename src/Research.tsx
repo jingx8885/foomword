@@ -1,5 +1,6 @@
 import { ArrowUpRight, Newspaper } from 'lucide-react'
 import { useState } from 'react'
+import { track } from './analytics'
 import { posts, researchers } from '../content/research'
 import { byId, type Word } from './dictionary'
 import { useLanguage } from './i18n'
@@ -30,7 +31,8 @@ export function Research({ open }: { open: (entry: Word) => void }) {
       {visible.map(({ author, date, source, kind, topic, summary, terms }) => <article key={source}>
         <div className="research-byline">
           <time dateTime={date}>{date} UTC</time>
-          <a href={source} target="_blank" rel="noopener noreferrer">
+          <a href={source} target="_blank" rel="noopener noreferrer"
+            onClick={() => track('research_click', { author, kind, post: source.split('/').at(-1)! })}>
             {label('original')} · {kind === 'X' ? `X · ${topic}` : `${source.split('/')[4]} ${kind} #${source.split('/').at(-1)}`} <ArrowUpRight size={16} />
           </a>
         </div>
