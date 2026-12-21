@@ -4,7 +4,8 @@ import { viewLink, type readRoute } from './routes'
 
 type Route = ReturnType<typeof readRoute>
 type EventName = 'word_open' | 'search' | 'search_empty' | 'demo_run' | 'word_save' | 'word_mastered'
-  | 'project_start' | 'project_complete' | 'practice_complete' | 'prompt_copy' | 'research_click' | 'language_switch'
+  | 'project_start' | 'project_complete' | 'practice_complete' | 'prompt_copy' | 'research_click' | 'research_read'
+  | 'tool_use' | 'tool_share' | 'daily_complete' | 'daily_share' | 'inquiry_click' | 'checkout_click' | 'language_switch'
 type Properties = Record<string, string | number>
 
 const website = import.meta.env.VITE_UMAMI_WEBSITE_ID

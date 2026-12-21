@@ -104,8 +104,17 @@ details[open] summary svg:last-child { transform: rotate(90deg) }
 .code-block pre { overflow: auto; padding-block: 3px; line-height: 1.5; tab-size: 2 }
 .related { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 16px; font-size: 13px }
 .related span { color: var(--muted) }
-.related button { text-decoration: underline; text-underline-offset: 3px }
-.related a { color: var(--muted); margin-left: auto; text-underline-offset: 3px }
+.related .site-link { text-decoration: underline; text-underline-offset: 3px }
+.related a:not(.site-link) { color: var(--muted); margin-left: auto; text-underline-offset: 3px }
+.reading-page { max-width: 810px; padding-block: 28px 54px }
+.reading-crumbs { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 15px; flex-wrap: wrap }
+.reading-crumbs a:hover { text-decoration: underline }
+.reading-lesson { border-radius: 16px; border: 2px solid var(--line); background: var(--card); box-shadow: var(--shadow); padding: clamp(16px, 3vw, 34px); overflow-wrap: anywhere }
+.reading-lesson h1 { margin-top: 14px; font-size: clamp(30px, 4vw, 43px); letter-spacing: -.045em; line-height: 1.1 }
+.reading-lesson .lesson-top { padding: 0 }
+.reading-lesson .local-name { display: block }
+.find-phase + .find-phase { margin-left: 6px }
+.manual-copy { min-width: 0; max-width: 100%; padding: 6px; font: 13px monospace; background: var(--paper); color: var(--ink); border: 1px solid var(--faint) }
 .lesson-bottom { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--faint); gap: 8px }
 .lesson-bottom button { font-size: 15px }
 .learn { padding: 10px 15px; background: var(--pressed); border-radius: 8px }

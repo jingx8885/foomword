@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import { track } from './analytics'
-import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Code2, Play, Route } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, CircleCheck, CircleX, Code2, Play, Route, Wrench } from 'lucide-react'
+import { tools, toolsFor } from '../content/tools'
 import { byId, execute, explain, type CodeWord, type Result, type Word } from './dictionary'
 import { VideoLesson } from './VideoLesson'
 import { defaultTarget, isComputeLab, locales, targets } from './data/word'
 import { examplePrompt, promptFor, testCaseFor, useLanguage } from './i18n'
-import { CopyButton, Modal, Save, Select, useStored } from './ui'
+import { CopyButton, Modal, Save, Select, SiteLink, useStored } from './ui'
+import { local } from './projects/index'
+import { flowLink, toolLink, wordLink } from './routes'
+import { siteUrl } from './metadata'
 import { Pixel } from './Pixel'
 import { Visualization } from './Visualization'
 import { effectFor, variant } from './trials'
@@ -70,6 +74,7 @@ function Sample({ entry }: { entry: CodeWord }) {
               setInput(number)
             }}>{number}</button>)}
         </div>}
+        {!result && <div className="output"><span>{label('expected')}</span><code>{JSON.stringify(example.expected)}</code></div>}
         {result && <>
           {result.passed && <Visualization key={`${runs}-${input}`} entry={entry} input={input} output={result.output} />}
           {effect && <p className="effect">{effect}</p>}
@@ -99,10 +104,10 @@ function Sample({ entry }: { entry: CodeWord }) {
   </>
 }
 
-export function Lesson({ entry, queue, saved, learned, save, mark, open, close, guided, workflow }: {
+export function Lesson({ entry, queue, saved, learned, save, mark, open, close, guided, workflow, standalone }: {
   entry: Word, queue: Word[], saved: boolean, learned: boolean, save: () => void,
   mark: () => void, open: (entry: Word) => void, close: () => void, guided?: boolean,
-  workflow?: { title: string, show: () => void },
+  workflow?: { title: string, show: () => void }, standalone?: boolean,
 }) {
   const { lang, label } = useLanguage()
   const position = queue.indexOf(entry)
@@ -110,24 +115,27 @@ export function Lesson({ entry, queue, saved, learned, save, mark, open, close, 
     open(next)
     document.querySelector('dialog')?.scrollTo(0, 0)
   }
-  return <Modal close={close} className={`lesson ${entry.field}`}>
+  const content = <>
     <div className="lesson-top">
       <span className="tag"><Pixel type={entry.field} size={20} />{label(entry.field)}</span>
-      <CopyButton text={`${location.origin}${location.pathname}#${entry.id}`} link key={entry.id} />
+      <CopyButton text={siteUrl(wordLink(entry.id), lang)} link key={entry.id} />
       <Save entry={entry} active={saved} toggle={save} />
     </div>
-    <h2 id="modal-heading">{entry.name.en}</h2>
+    {standalone ? <h1>{entry.name.en}</h1> : <h2 id="modal-heading">{entry.name.en}</h2>}
     {entry.name[lang] !== entry.name.en && <span className="local-name">{entry.name[lang]}</span>}
     <p className="definition">{explain(entry, lang).meaning}</p>
     {entry.field === 'video' ? <VideoLesson key={entry.id} entry={entry} /> : <Sample key={entry.id} entry={entry} />}
-    {workflow && <button className="find-phase" onClick={workflow.show}>
+    {toolsFor(entry.id).map(id => <SiteLink key={id} className="find-phase" to={toolLink(id)}>
+      <Wrench size={16} />{local(tools[id].title, lang)}<ChevronRight size={16} />
+    </SiteLink>)}
+    {workflow && <SiteLink className="find-phase" to={flowLink(entry.field, entry.phase - 1)} action={workflow.show}>
       <Route size={16} />{label('workflows')} · {workflow.title}<ChevronRight size={16} />
-    </button>}
+    </SiteLink>}
     <div className="related">
       <span>{label('related')}</span>
-      {entry.related.slice(0, 3).map(id => {
+      {entry.related.slice(0, standalone ? undefined : 3).map(id => {
         const item = byId.get(id)
-        return item && <button key={id} onClick={() => change(item)}>{item.name.en}</button>
+        return item && <SiteLink key={id} to={wordLink(id)} action={() => change(item)}>{item.name.en}</SiteLink>
       })}
       {repository && <a href={feedbackLink(entry)} target="_blank" rel="noopener noreferrer">{label('suggestEdit')} ↗</a>}
     </div>
@@ -141,5 +149,13 @@ export function Lesson({ entry, queue, saved, learned, save, mark, open, close, 
         <button className="next" onClick={() => change(queue[(position + 1) % queue.length])}>{label('next')}<ChevronRight size={18} /></button>
       </>}
     </div>
-  </Modal>
+  </>
+  if (standalone) return <main className="wrap reading-page">
+    <div className="reading-crumbs">
+      <SiteLink to="#words">{label('library')}</SiteLink><ChevronRight size={16} />
+      <SiteLink to={flowLink(entry.field, entry.phase - 1)}>{label(entry.field)}</SiteLink>
+    </div>
+    <article className={`lesson reading-lesson ${entry.field}`}>{content}</article>
+  </main>
+  return <Modal close={close} className={`lesson ${entry.field}`}>{content}</Modal>
 }

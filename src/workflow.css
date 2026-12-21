@@ -15,7 +15,8 @@
   gap: 10px 12px;
   margin-top: 23px;
 }
-.flow-fields button {
+.flow-fields a {
+  text-align: center;
   grid-column: span 2;
   overflow-wrap: anywhere;
   background: #ffffff;
@@ -28,13 +29,13 @@
   font-size: 16px;
   transition: background .16s, transform .16s;
 }
-.flow-fields button:nth-child(7), .flow-fields button:nth-child(8) { grid-column: span 3 }
-.flow-fields button:hover { transform: translateY(-2px); background: #ebf6ff }
-.flow-fields button[aria-pressed=true] { background: var(--yellow); color: #11193a }
-.flow-fields button:focus-visible { outline-color: white }
+.flow-fields a:nth-child(7), .flow-fields a:nth-child(8) { grid-column: span 3 }
+.flow-fields a:hover { transform: translateY(-2px); background: #ebf6ff }
+.flow-fields a[aria-current] { background: var(--yellow); color: #11193a }
+.flow-fields a:focus-visible { outline-color: white }
 .exhaust b { white-space: nowrap; font-size: clamp(23px, 3vw, 46px) }
 .flow-overview { padding-block: 30px 62px }
-.flow-heading, .flow-heading h2, .flow-progress, .phase-heading, .phase-heading h3, .phase-nav, .library-banner h2 {
+.flow-heading, .flow-heading h2, .flow-progress, .phase-heading, .phase-heading h3, .phase-nav, .library-banner h1 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -47,7 +48,8 @@
 .flow-track { margin: 22px 0 26px; padding: 0; display: flex; list-style: none; gap: 36px }
 .flow-track li { position: relative; flex: 1; display: flex; min-width: 0 }
 .flow-track li > .lucide { position: absolute; left: calc(100% + 9px); top: calc(50% - 10px); stroke-width: 2.8 }
-.flow-track button {
+.flow-track a {
+  text-align: center;
   flex-direction: column;
   gap: 9px;
   width: 100%;
@@ -60,11 +62,11 @@
   box-shadow: var(--shadow);
   transition: transform .15s;
 }
-.flow-track button:hover, .key-terms button:hover { transform: translateY(-3px) }
-.flow-track button[aria-current] { background: var(--yellow); color: #121937 }
-.flow-track button[aria-current] svg.pixel { animation: wiggle .4s }
-.flow-track button span { position: absolute; top: 8px; left: 11px; font: 400 23px/1 var(--pixel); opacity: .7 }
-.flow-track button small { display: none }
+.flow-track a:hover, .key-terms a:hover { transform: translateY(-3px) }
+.flow-track a[aria-current] { background: var(--yellow); color: #121937 }
+.flow-track a[aria-current] svg.pixel { animation: wiggle .4s }
+.flow-track a span { position: absolute; top: 8px; left: 11px; font: 400 23px/1 var(--pixel); opacity: .7 }
+.flow-track a small { display: none }
 .flow-track strong { font-size: 17px; line-height: 1.15; font-weight: 780; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere }
 .phase-content {
   background: var(--card);
@@ -85,11 +87,11 @@
   letter-spacing: normal;
   white-space: nowrap;
 }
-.phase-heading button, .phase-nav button { font-size: 15px }
+.phase-heading button, .phase-nav :is(button, a) { font-size: 15px }
 .phase-heading button:hover, .phase-nav button:not(.solid):hover { text-decoration: underline; text-underline-offset: 3px }
 .phase-content p { line-height: 1.5; color: var(--muted); margin-block: 9px 18px; font-size: 17px }
 .key-terms { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px }
-.key-terms button {
+.key-terms a {
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
@@ -105,7 +107,7 @@
   color: var(--muted);
   transition: transform .15s;
 }
-.key-terms button:hover, .additional-terms button:hover { border-color: var(--ink) }
+.key-terms a:hover, .additional-terms a:hover { border-color: var(--ink) }
 .key-terms strong { display: flex; justify-content: space-between; align-items: center; font-size: 20px; letter-spacing: -.025em; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere }
 .key-terms small { font-size: 14px; font-weight: 650 }
 .key-terms .film-frame { width: 100%; height: auto; border-radius: 7px; margin-bottom: 6px }
@@ -114,13 +116,13 @@
 .advanced-terms summary:hover { color: var(--ink) }
 .key-terms + .additional-terms, .advanced-terms .additional-terms { margin-top: 13px }
 .additional-terms { display: flex; flex-wrap: wrap; gap: 8px }
-.additional-terms button { border: 1px solid var(--faint); border-radius: 7px; padding: 7px 11px; font-size: 14px; font-weight: 650; flex-wrap: wrap }
+.additional-terms a { border: 1px solid var(--faint); border-radius: 7px; padding: 7px 11px; font-size: 14px; font-weight: 650; flex-wrap: wrap }
 .additional-terms small { font-weight: 500; font-size: 13px; color: var(--muted) }
 .phase-nav { border-top: 1px solid var(--faint); padding-top: 19px; margin-top: 22px; flex-wrap: wrap; gap: 12px 20px }
 .phase-nav .solid { margin-left: auto }
 .library-banner { background: #0a1b90 url(/sky.webp) center 29% / cover; color: white; padding-block: 32px }
 .library-banner .wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; align-items: center }
-.library-banner h2 { font-size: clamp(30px, 3.2vw, 45px); line-height: 1.12; letter-spacing: -.04em; font-weight: 820; grid-row: 1/3 }
+.library-banner h1 { font-size: clamp(30px, 3.2vw, 45px); line-height: 1.12; letter-spacing: -.04em; font-weight: 820; grid-row: 1/3 }
 .library-banner .suggestions { margin-top: 14px; grid-column: 2 }
 .research .library-banner p { line-height: 1.6 }
 .research-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 880px; padding-block: 32px 60px }
@@ -134,41 +136,38 @@
   box-shadow: var(--shadow);
   overflow-wrap: anywhere;
 }
-.research-byline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted) }
-.research-byline a { color: var(--ink); font-weight: 700; text-underline-offset: 4px }
-.research-list h3 { margin-top: 12px; font-size: 22px }
-.research-list h3 small { color: var(--muted); font-size: 15px; font-weight: 500 }
 .research-list p { margin-block: 8px 16px; line-height: 1.65 }
-.research-list button { text-align: left; justify-content: flex-start }
-.research-list button:first-child { background: var(--yellow); color: #121937; border-color: var(--line) }
-.research-list button:first-child small { color: inherit }
+.research-list .additional-terms a { text-align: left; justify-content: flex-start }
+.research-list .additional-terms a:first-child { background: var(--yellow); color: #121937; border-color: var(--line) }
+.research-list .additional-terms a:first-child small { color: inherit }
+.feed-link { color: inherit; display: inline-flex; gap: 6px; align-items: center; margin-left: auto; text-underline-offset: 4px }
 .find-phase { margin-top: 16px; font-size: 14px; border-radius: 7px; padding: 7px 10px; background: var(--tint); color: var(--accent); text-align: left }
 .find-phase:hover { text-decoration: underline; text-underline-offset: 3px }
 
-@media (min-width: 981px) and (max-width: 1280px) {
+@media (min-width: 981px) and (max-width: 1470px) {
   .site-header nav { gap: 12px }
-  .site-header nav button svg { display: none }
+  .site-header nav a svg { display: none }
 }
 @media (max-width: 1180px) {
   .header-row { grid-template-columns: auto 1fr auto; gap: 12px }
   nav { gap: 18px; justify-content: center }
-  nav button { font-size: 14px; gap: 6px }
+  nav .site-link { font-size: 14px; gap: 6px }
   .header-actions { gap: 4px }
   .hero-content { padding-block: 10px 58px }
   .flow-fields { width: 54vw; gap: 10px; margin-top: 21px }
-  .flow-fields button { font-size: 15px; min-height: 44px }
+  .flow-fields a { font-size: 15px; min-height: 44px }
   .flow-track { gap: 28px }
   .flow-track li > .lucide { left: calc(100% + 7px); width: 16px }
   .flow-track strong { font-size: 16px }
 }
 @media (min-width: 981px) and (max-width: 1050px) {
-  .site-header nav button { font-size: 13px }
+  .site-header nav a { font-size: 13px }
 }
 @media (max-width: 1050px) {
   .language { font-size: 14px; gap: 5px }
-  nav button svg { display: none }
-  .flow-fields button { font-size: 14px; gap: 6px }
-  .flow-fields button svg { width: 21px; height: 21px }
+  nav a svg { display: none }
+  .flow-fields a { font-size: 14px; gap: 6px }
+  .flow-fields a svg { width: 21px; height: 21px }
   .header-actions .language { margin-left: 3px }
   .header-actions:after { margin-inline: 2px }
   .flow-heading h2 { font-size: 28px }
@@ -176,45 +175,46 @@
 @media (max-width: 980px) {
   .header-row { height: auto; grid-template-columns: 1fr auto; grid-template-rows: 58px 44px; gap: 0 }
   nav { grid-column: 1/-1; grid-row: 2; height: 100%; justify-content: space-around; gap: 8px }
-  nav button { height: 100% }
-  nav button[aria-current]:after, nav button:hover:after { bottom: 0; height: 4px }
-  nav button svg { display: inline }
+  nav .site-link { height: 100%; text-align: center }
+  nav .site-link[aria-current]:after, nav .site-link:hover:after { bottom: 0; height: 4px }
+  nav a svg { display: inline }
 }
 @media (max-width: 930px) {
   .hero p { font-size: 15px; max-width: 54vw }
   .hero-content { padding-bottom: 50px }
   .flow-fields { gap: 8px; width: 55vw; margin-top: 16px }
-  .flow-fields button { font-size: 13px; min-height: 41px; gap: 4px; padding: 6px 2px }
+  .flow-fields a { font-size: 13px; min-height: 41px; gap: 4px; padding: 6px 2px }
   .flow-track { gap: 13px }
-  .flow-track button { padding-inline: 5px }
+  .flow-track a { padding-inline: 5px }
   .flow-track strong { font-size: 14px }
   .flow-track li > .lucide, .flow-progress progress { display: none }
-  .flow-track button span { font-size: 20px; top: 5px; left: 6px }
-  .key-terms button { padding: 12px; font-size: 14px }
+  .flow-track a span { font-size: 20px; top: 5px; left: 6px }
+  .key-terms a { padding: 12px; font-size: 14px }
   .key-terms strong { font-size: 18px }
   .key-terms { gap: 9px }
   .phase-content { padding: 19px }
   .library-banner .wrap { grid-template-columns: 2fr 3fr }
 }
 @media (min-width: 661px) and (max-width: 790px) {
-  .flow-fields button { flex-direction: column; gap: 2px; font-size: 12px }
+  .flow-fields a { flex-direction: column; gap: 2px; font-size: 12px }
   .flyer { bottom: -4% }
-  .flow-track button span { font-size: 17px }
+  .flow-track a span { font-size: 17px }
 }
 @media (max-width: 660px) {
-  .flow-fields button:nth-child(n) { grid-column: auto }
-  .flow-fields button:last-child:nth-child(odd) { grid-column: 1 / -1; justify-content: center }
+  .flow-fields a:nth-child(n) { grid-column: auto }
+  .flow-fields a:last-child:nth-child(odd) { grid-column: 1 / -1; justify-content: center }
   .header-actions .icon-btn { width: 29px; height: 32px }
   .header-actions .icon-btn svg { width: 19px }
   .header-actions .language { font-size: 13px; gap: 2px }
   .header-actions .language svg:first-child, .header-actions:after { display: none }
   .header-actions { gap: 5px }
-  nav button { font-size: 13px }
+  nav .site-link { font-size: 13px; white-space: normal; line-height: 1.15; overflow-wrap: anywhere }
+  nav .site-link svg { display: none }
   .hero-content { padding-block: 14px 45px }
   .hero p { max-width: 100%; font-size: 15px; margin-top: 14px; line-height: 1.45 }
   .flow-fields { width: 52%; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 22px; gap: 9px }
-  .flow-fields button { min-height: 63px; flex-direction: column; gap: 5px; line-height: 1.12; overflow-wrap: anywhere; font-size: 12px }
-  .flow-fields button svg { width: 24px; height: 24px }
+  .flow-fields a { min-height: 63px; flex-direction: column; gap: 5px; line-height: 1.12; overflow-wrap: anywhere; font-size: 12px }
+  .flow-fields a svg { width: 24px; height: 24px }
   .flyer { width: 59vw; bottom: -4%; right: 0 }
   .flow-overview { padding-block: 23px 42px }
   .flow-heading { flex-wrap: wrap; gap: 7px }
@@ -222,46 +222,44 @@
   .flow-heading svg { width: 24px; height: 24px }
   .flow-progress { font-size: 12px }
   .flow-track { gap: 7px; margin-block: 16px 19px }
-  .flow-track button { padding: 9px 4px; border-radius: 10px; box-shadow: 2px 2px var(--line); min-height: 70px; gap: 5px }
-  .flow-track button span { position: static; font-size: 18px }
-  .flow-track button svg { width: 28px; height: 28px }
+  .flow-track a { padding: 9px 4px; border-radius: 10px; box-shadow: 2px 2px var(--line); min-height: 70px; gap: 5px }
+  .flow-track a span { position: static; font-size: 18px }
+  .flow-track a svg { width: 28px; height: 28px }
   .flow-track strong { font-size: 12px; line-height: 1.25 }
   .phase-heading { flex-wrap: wrap; gap: 7px }
   .phase-heading h3 { font-size: 20px; gap: 7px }
   .phase-heading h3 span { font-size: 12px; padding: 5px 7px }
   .phase-content p { font-size: 15px; margin: 10px 0 14px }
   .phase-content { padding: 15px }
-  .phase-heading button, .phase-nav button { font-size: 13px; gap: 4px }
+  .phase-heading button, .phase-nav :is(button, a) { font-size: 13px; gap: 4px }
   .key-terms { grid-template-columns: minmax(0,1fr) }
-  .key-terms button { display: block }
+  .key-terms a { display: block }
   .key-terms strong { display: inline; font-size: 17px }
   .key-terms strong svg { float: right }
   .key-terms span { display: block; margin-top: 5px }
   .key-terms small { margin-left: 6px; font-size: 13px }
-  .additional-terms button { padding: 6px 8px; font-size: 13px }
+  .additional-terms a { padding: 6px 8px; font-size: 13px }
   .phase-nav { gap: 10px; margin-top: 16px; padding-top: 14px }
   .phase-nav .solid { padding-inline: 12px; min-height: 41px }
   .library-banner { padding-block: 22px 27px }
   .library-banner .wrap { display: block }
-  .library-banner h2 { font-size: 25px; gap: 7px; margin-bottom: 16px }
-  .library-banner h2 svg { width: 24px; height: 24px }
+  .library-banner h1 { font-size: 25px; gap: 7px; margin-bottom: 16px }
+  .library-banner h1 svg { width: 24px; height: 24px }
   .library-banner .suggestions { display: flex; gap: 10px; min-height: 0; flex-wrap: wrap }
 }
 @media (max-width: 540px) {
-  nav button svg { display: none }
-  nav button { white-space: normal; line-height: 1.12 }
   .brand { font-size: 30px; gap: 5px }
   .brand img { width: 30px; height: 30px }
   .flow-fields { width: 100%; margin-top: 18px; gap: 7px }
-  .flow-fields button { flex-direction: row; justify-content: flex-start; font-size: 13px; gap: 7px; min-height: 35px; padding: 4px 8px; border-radius: 7px; box-shadow: 2px 2px #101839; text-align: left }
-  .flow-fields button svg { width: 20px; height: 20px }
+  .flow-fields a { flex-direction: row; justify-content: flex-start; font-size: 13px; gap: 7px; min-height: 35px; padding: 4px 8px; border-radius: 7px; box-shadow: 2px 2px #101839; text-align: left }
+  .flow-fields a svg { width: 20px; height: 20px }
   .hero h1 { font-size: 15.5vw }
   .hero p { max-width: 57%; min-height: 16vw }
   .flyer { width: 40vw; right: 0; top: 1vw; bottom: auto }
   .flow-track { flex-direction: column; gap: 8px }
-  .flow-track button { flex-direction: row; min-height: 42px; padding: 6px 11px; gap: 11px; justify-content: flex-start }
-  .flow-track button small { display: block; margin-left: auto; white-space: nowrap; opacity: .75 }
-  .flow-track button svg { width: 24px; height: 24px }
+  .flow-track a { flex-direction: row; min-height: 42px; padding: 6px 11px; gap: 11px; justify-content: flex-start }
+  .flow-track a small { display: block; margin-left: auto; white-space: nowrap; opacity: .75 }
+  .flow-track a svg { width: 24px; height: 24px }
   .flow-track strong { font-size: 14px; text-align: left }
   .exhaust b { white-space: normal; font-size: 21px }
 }
@@ -272,7 +270,7 @@
   .header-actions .icon-btn { width: 27px }
   .brand { font-size: 26px; gap: 3px }
   .brand img { width: 26px; height: 26px }
-  nav button, :is(:lang(fr), :lang(es), :lang(ja)) nav button { font-size: 11px }
+  nav .site-link, :is(:lang(fr), :lang(es), :lang(ja)) nav .site-link { font-size: 11px }
   nav { gap: 4px }
-  .flow-fields button { font-size: 11px; padding-inline: 6px }
+  .flow-fields a { font-size: 11px; padding-inline: 6px }
 }

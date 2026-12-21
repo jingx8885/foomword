@@ -29,8 +29,14 @@ export function FilmPlayer({ shot, ratio, stage, description }: {
 }) {
   const { label } = useLanguage()
   const brief = shot === 'blink' || shot === 'microexpression'
-  const [playing, setPlaying] = useState(() => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [time, setTime] = useState(playing ? 0 : brief ? 3 : 3.7)
+  const [playing, setPlaying] = useState(false)
+  const [time, setTime] = useState(brief ? 3 : 3.7)
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTime(0)
+      setPlaying(true)
+    }
+  }, [])
   useEffect(() => {
     if (!playing) return
     let previous = performance.now()

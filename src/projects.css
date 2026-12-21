@@ -1,10 +1,10 @@
-.project-row, .project-row h2, .project-meta, .project-meta b, .project-meta span, .journey-top, .stage-nav {
+.project-row, .project-row h1, .project-meta, .project-meta b, .project-meta span, .journey-top, .stage-nav {
   display: flex;
   align-items: center;
   gap: 9px;
 }
 .project-row, .project-meta { justify-content: space-between }
-.project-row h2 { font-size: 32px; letter-spacing: -.045em; gap: 12px; font-weight: 820; line-height: 1.2 }
+.project-row h1 { font-size: 32px; letter-spacing: -.045em; gap: 12px; font-weight: 820; line-height: 1.2 }
 .project-row button { font-size: 15px; padding-block: 6px }
 .project-row button:hover, .journey-top button:hover, .stage-nav button:not(.solid):hover { text-decoration: underline; text-underline-offset: 4px }
 .projects-grid {
@@ -57,15 +57,15 @@
   overflow: hidden;
   padding-block: 38px 44px;
 }
-.projects-page h2, .journey-sky h2 { font-size: clamp(32px, 3.6vw, 53px); font-weight: 850; letter-spacing: -.04em; line-height: 1.1; text-shadow: 0 3px #081768 }
-.projects-page h2 svg { width: 1.06em; height: 1.06em }
+.projects-page h1, .journey-sky h1 { font-size: clamp(32px, 3.6vw, 53px); font-weight: 850; letter-spacing: -.04em; line-height: 1.1; text-shadow: 0 3px #081768 }
+.projects-page h1 svg { width: 1.06em; height: 1.06em }
 .projects-page .project-heading .wrap { position: relative; padding-right: 21% }
 .projects-mascot { position: absolute; right: 4%; top: 51%; width: 230px; transform: translateY(-40%); mask-image: linear-gradient(45deg, transparent 8%, black 27%) }
 .projects-page p, .journey-sky p { font-size: 18px; margin-top: 12px; font-weight: 550; line-height: 1.5; max-width: 780px; text-wrap: pretty }
 .projects-page .projects-grid { margin-top: 34px }
 .journey-sky { padding-block: 24px 32px }
 .journey-sky .wrap { position: relative }
-.journey-sky h2 { font-size: clamp(29px, 3.1vw, 46px); margin-top: 16px; max-width: 69%; text-wrap: balance }
+.journey-sky h1 { font-size: clamp(29px, 3.1vw, 46px); margin-top: 16px; max-width: 69%; text-wrap: balance }
 .journey-sky p { font-size: 17px; max-width: 60%; margin-top: 9px }
 .journey-top { gap: 17px }
 .journey-top button { font-size: 15px }
@@ -78,7 +78,7 @@
 .roadmap ol { list-style: none; padding: 0; margin: 0 }
 .roadmap-head { display: flex; justify-content: space-between; gap: 10px; padding-block: 4px 14px; color: var(--muted); font-size: 15px; font-weight: 700 }
 .roadmap-head span { color: var(--ink) }
-.roadmap button {
+.roadmap :is(button, a) {
   width: 100%;
   text-align: left;
   justify-content: flex-start;
@@ -89,7 +89,7 @@
   border: 2px solid transparent;
   border-radius: 11px;
 }
-.roadmap button span {
+.roadmap :is(button, a) span {
   flex: none;
   width: 31px;
   height: 31px;
@@ -99,10 +99,10 @@
   display: grid;
   place-items: center;
 }
-.roadmap button.checked span { background: #b5f4d4; color: #104d3c }
-.roadmap button[aria-current] { background: var(--yellow); border-color: #121937; color: #121937; box-shadow: 2px 2px 0 #121937 }
-.roadmap button[aria-current]:not(.checked) span { color: white; background: #121937; border-color: #121937 }
-.roadmap button:hover:not([aria-current], :disabled) { background: var(--card) }
+.roadmap a.checked span { background: #b5f4d4; color: #104d3c }
+.roadmap :is(button, a)[aria-current] { background: var(--yellow); border-color: #121937; color: #121937; box-shadow: 2px 2px 0 #121937 }
+.roadmap :is(button, a)[aria-current]:not(.checked) span { color: white; background: #121937; border-color: #121937 }
+.roadmap :is(button, a):hover:not([aria-current], :disabled) { background: var(--card) }
 .roadmap button:disabled { opacity: .52 }
 .stage-panel { background: var(--card); border-radius: 16px; border: 2px solid var(--line); padding: 26px 30px; box-shadow: var(--shadow) }
 .stage-number { color: var(--accent); background: var(--tint); font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 6px; display: inline-block }
@@ -113,7 +113,7 @@
 .prior code, .recap code { color: var(--accent); background: var(--tint); padding: 4px 8px; font-size: 14px; border-radius: 5px; overflow-wrap: anywhere }
 .stage-intro h3, .simulation { margin-top: 22px }
 .stage-terms { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 10px }
-.stage-terms button {
+.stage-terms a {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -125,7 +125,7 @@
   background: var(--paper);
   border: 1px solid var(--faint);
 }
-.stage-terms button:hover { border-color: var(--ink) }
+.stage-terms a:hover { border-color: var(--ink) }
 .stage-terms strong { display: flex; align-items: center; justify-content: space-between; font-size: 19px; letter-spacing: -.025em }
 .stage-terms span { color: var(--muted); font-size: 15px; font-weight: 500; line-height: 1.45; text-wrap: pretty }
 .simulation .console { background: #131d42; margin-top: 8px }
@@ -165,7 +165,7 @@
   .projects-mascot { width: 22vw; right: 0 }
 }
 @media (max-width: 930px) {
-  .project-row h2 { font-size: 27px }
+  .project-row h1 { font-size: 27px }
   .project-meta { font-size: 13px }
   .projects-page .projects-grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .journey-body { display: block; padding-top: 18px }
@@ -173,42 +173,42 @@
   .roadmap-head { padding-bottom: 8px; font-size: 14px }
   .roadmap ol { display: flex; gap: 6px; justify-content: space-between }
   .roadmap li { flex: 1 }
-  .roadmap button { justify-content: center; min-height: 46px; padding: 4px }
-  .roadmap button strong { display: none }
+  .roadmap :is(button, a) { justify-content: center; min-height: 46px; padding: 4px }
+  .roadmap :is(button, a) strong { display: none }
 }
 @media (max-width: 800px) {
   .project-card > strong { margin-block: 14px 10px }
   .project-meta { margin-bottom: 14px }
 }
 @media (max-width: 660px) {
-  .project-row h2 { font-size: 23px; gap: 6px }
-  .project-row h2 svg { width: 24px; height: 24px }
+  .project-row h1 { font-size: 23px; gap: 6px }
+  .project-row h1 svg { width: 24px; height: 24px }
   .project-row button { font-size: 13px; gap: 4px; text-align: right; padding: 4px 0 }
   .projects-page .project-heading, .journey-sky { padding-block: 20px 24px }
   .projects-page .project-heading .wrap { padding-right: 0 }
   .projects-mascot { display: none }
-  .projects-page .project-row h2, .journey-sky h2 { font-size: 27px }
+  .projects-page .project-row h1, .journey-sky h1 { font-size: 27px }
   .projects-page p, .journey-sky p { max-width: none; font-size: 15px; margin-top: 9px }
   .projects-page .projects-grid { grid-template-columns: minmax(0,1fr); margin-top: 22px; gap: 20px }
   .projects-page { padding-bottom: 38px }
   .journey-top { gap: 9px }
   .journey-top button { font-size: 13px; gap: 4px }
   .journey-top .tag { display: none }
-  .journey-sky h2 { max-width: none; margin-top: 22px }
+  .journey-sky h1 { max-width: none; margin-top: 22px }
   .flight-path { top: 10px; width: 28%; transform: rotate(-7deg) }
   .flight-path img { width: 60px }
   .flight-path svg { width: 23px; height: 23px; top: -12px }
   .journey-body { padding-block: 12px 38px }
   .roadmap { margin-bottom: 12px }
-  .roadmap button { border-radius: 9px; min-height: 41px }
-  .roadmap button span { width: 27px; height: 27px; font-size: 14px }
+  .roadmap :is(button, a) { border-radius: 9px; min-height: 41px }
+  .roadmap :is(button, a) span { width: 27px; height: 27px; font-size: 14px }
   .stage-panel { padding: 16px; border-radius: 12px }
   .stage-panel h2 { font-size: 23px }
   .stage-panel h3 { font-size: 16px }
   .stage-intro p, .recap p { font-size: 15px }
   .stage-intro h3, .simulation { margin-top: 16px }
   .stage-terms { grid-template-columns: minmax(0,1fr); gap: 8px }
-  .stage-terms button { padding: 11px; display: block }
+  .stage-terms a { padding: 11px; display: block }
   .stage-terms strong { display: inline; font-size: 17px }
   .stage-terms strong svg { float: right; margin-top: 3px }
   .stage-terms small { margin-left: 5px }

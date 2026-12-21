@@ -21,13 +21,13 @@ export function Sky({ words }: { words: string[] }) {
         <i key={index} style={{ left: `${(index * 23 + 5) % 110}%`, animationDelay: `${index * -.73}s` }} />)}
       </div>
     </div>
-    <button className="flyer" type="button" aria-label={label('flight')} title={label('flight')} onClick={() => setLaunch(value => value + 1)}>
+    <div className="sky-flight"><button className="flyer" type="button" aria-label={label('flight')} title={label('flight')} onClick={() => setLaunch(value => value + 1)}>
       <span key={launch} className={launch ? 'relaunch' : 'arrival'}>
         <img src="/boost.webp" alt="" fetchPriority="high" />
       </span>
       {launch > 0 && <span className="exhaust" aria-hidden="true" key={`words-${launch}`}>
         {words.map(word => <b key={word}>{word}</b>)}
       </span>}
-    </button>
+    </button></div>
   </>
 }

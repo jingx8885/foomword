@@ -1,6 +1,11 @@
 import type { Copy } from './types'
 
 export const researchers = {
+  baichui2: 'baichui2',
+  sujuyu: 'sujuyu',
+  'markstuart-oai': 'markstuart-oai',
+  'Ranga-Prasath-22': 'Ranga-Prasath-22',
+  ShayChen817: 'ShayChen817',
   poteto: 'Lauren Tan',
   trq212: 'Thariq',
   'jbeckwith-oai': 'Justin Beckwith',
@@ -13,7 +18,8 @@ export const researchers = {
   Pb314314: 'Bo Pang',
 }
 
-type Post = {
+export type Post = {
+  id: string
   author: keyof typeof researchers
   date: string
   source: string
@@ -25,6 +31,55 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    id: 'vllm-kv-offload-76091',
+    author: 'baichui2',
+    date: '2026-12-21',
+    source: 'https://github.com/vllm-project/vllm/pull/76091',
+    kind: 'PR',
+    summary: [
+      'When vLLM pauses a request, copying its cache to the CPU can stall the next GPU step. This proposal waits only for blocks that need immediate reuse and copies the rest alongside inference.',
+      'vLLM 暂停一条请求时，要把部分缓存从显卡搬到主机。整批拷贝可能拖住下一轮计算。这份改动建议只等马上要复用的块，其余数据在推理时并行传输。',
+      'vLLM がリクエストを中断すると、CPU へのキャッシュ退避で GPU が止まることがあります。直後に再利用するブロックだけを待ち、残りは推論と並行して転送する提案です。',
+      'Al pausar una petición, vLLM puede detener la GPU mientras copia la caché a la CPU. La propuesta espera solo los bloques de uso inmediato y transfiere el resto durante la inferencia.',
+      'vLLM이 요청을 선점할 때 CPU로 캐시를 복사하느라 GPU가 멈출 수 있습니다. 곧 재사용할 블록만 기다리고 나머지는 추론과 동시에 전송하는 제안입니다.',
+      'Quand vLLM suspend une requête, la copie du cache vers le CPU peut bloquer le GPU. La proposition attend les seuls blocs à réutiliser immédiatement et transfère le reste pendant l’inférence.',
+    ],
+    terms: ['preemption', 'kv-cache', 'p99-latency', 'cuda-stream', 'memory-copy'],
+  },
+  {
+    id: 'pytorch-cuda-graph-210528',
+    author: 'sujuyu',
+    date: '2026-12-21',
+    source: 'https://github.com/pytorch/pytorch/pull/210528',
+    kind: 'PR',
+    summary: [
+      'A second GPU can end up recording an empty graph when the default capture stream belongs to the first device. The PyTorch draft caches a stream per device for captures without an explicit stream.',
+      '默认捕获流如果还属于第一张显卡，切到第二张卡时就可能录出一张空图。PyTorch 这份草案建议在没有显式指定流时，为每张卡缓存自己的捕获流。',
+      '既定の記録用ストリームが最初の GPU に属すると、別の GPU で空のグラフが記録されることがあります。明示指定のない場合にデバイスごとにストリームを保持する草案です。',
+      'La segunda GPU puede grabar un grafo vacío si el flujo de captura pertenece a la primera. El borrador de PyTorch guarda un flujo por dispositivo si no se indica uno explícito.',
+      '기본 캡처 스트림이 첫 GPU에 속하면 두 번째 GPU에서 빈 그래프가 기록될 수 있습니다. 스트림을 지정하지 않은 경우 장치별로 보관하는 PyTorch 초안입니다.',
+      'Le deuxième GPU peut enregistrer un graphe vide si le flux de capture appartient au premier. Ce brouillon PyTorch conserve un flux par appareil si aucun flux explicite n’est fourni.',
+    ],
+    terms: ['cuda-stream', 'cuda-event', 'synchronization', 'regression-test'],
+  },
+  {
+    id: 'agents-js-tool-validation-3026',
+    author: 'markstuart-oai',
+    date: '2026-12-21',
+    source: 'https://github.com/openai/openai-agents-js/pull/3026',
+    kind: 'PR',
+    summary: [
+      'The Agents JS guide now distinguishes the timeout for discovering MCP tools from the timeout for running one. It also shows how to describe an optional argument and validate it before the handler runs.',
+      'Agents JS 文档把列出 MCP 工具和执行一次工具调用的超时分开讲解，并演示怎样声明可选参数，在进入处理函数前校验它。',
+      'Agents JS の資料は MCP 一覧取得と個別実行のタイムアウトを区別し、省略可能な引数をハンドラーの前に検証する例を追加しました。',
+      'La guía de Agents JS distingue los límites de tiempo para listar herramientas MCP y para ejecutarlas. Incluye un ejemplo de validación de argumentos opcionales antes del manejador.',
+      'Agents JS 문서는 MCP 도구 목록 조회와 실행의 제한 시간을 구분하고 처리 함수 전에 선택적 인수를 검증하는 예를 추가했습니다.',
+      'Le guide Agents JS sépare les délais de découverte et d’exécution des outils MCP. Il montre comment décrire un argument facultatif et le valider avant le traitement.',
+    ],
+    terms: ['tool-calling', 'validation', 'pagination', 'api'],
+  },
+  {
+    id: 'chinchilla-scaling-laws',
     author: 'OriolVinyalsML',
     date: '2026-12-21',
     kind: 'X',
@@ -41,6 +96,7 @@ export const posts: Post[] = [
     terms: ['scaling-law', 'validation-loss'],
   },
   {
+    id: 'shift-left-agent-feedback',
     author: 'poteto',
     date: '2026-12-20',
     kind: 'X',
@@ -57,6 +113,39 @@ export const posts: Post[] = [
     terms: ['shift-left', 'regression-test'],
   },
   {
+    id: 'transformers-min-p-52285',
+    author: 'Ranga-Prasath-22',
+    date: '2026-12-20',
+    source: 'https://github.com/huggingface/transformers/pull/52285',
+    kind: 'PR',
+    summary: [
+      'Two answers were allowed, but one disappeared after softmax rounded its probability to zero. The proposed Min-P change ranks the minimum set by logits before precision is lost.',
+      '约束允许两个答案，其中一个却在 Softmax 后因为概率下溢成零而消失。Transformers 这份改动建议用原始分数排序，先确定至少要保留哪些候选。',
+      '許可された2候補の一方がソフトマックス後のアンダーフローで消えました。Min-P の最低保持枠を元のスコアで決める提案です。',
+      'Se permitían dos respuestas, pero una desapareció al redondearse su probabilidad a cero. El cambio en Min-P ordena por logits para decidir qué candidatos mínimos conservar.',
+      '허용된 두 답 중 하나가 소프트맥스 후 확률이 0이 되며 사라졌습니다. Min-P에서 최소 후보를 원래 로짓 순서로 보존하자는 제안입니다.',
+      'Deux réponses étaient permises, mais une probabilité est tombée à zéro après softmax. La proposition Min-P utilise les logits pour choisir le minimum de candidats à conserver.',
+    ],
+    terms: ['softmax', 'logits', 'temperature', 'top-p', 'floating-point-tolerance'],
+  },
+  {
+    id: 'claude-session-workers-1696',
+    author: 'ShayChen817',
+    date: '2026-12-20',
+    source: 'https://github.com/anthropics/claude-agent-sdk-python/pull/1696',
+    kind: 'PR',
+    summary: [
+      'A limit of 16 simultaneous reads can still leave 9,984 tasks waiting in a list of 10,000 sessions. This Claude Agent SDK proposal shares one iterator across a small pool of workers.',
+      '一次只读 16 条记录，仍可能为一万条会话创建 9984 个等待任务。Claude Agent SDK 的这份改动让一小组工作协程共用同一个迭代器。',
+      '同時読み込みを16に制限しても、1万件では9,984タスクが待機し得ます。少数のワーカーで1つのイテレーターを共有する提案です。',
+      'Limitar las lecturas a 16 aún puede dejar 9984 tareas esperando en una lista de 10 000 sesiones. Se propone compartir un iterador entre pocos trabajadores.',
+      '동시 읽기를 16개로 제한해도 세션 1만 개 중 9,984개의 작업이 대기할 수 있습니다. 적은 수의 작업자가 반복자 하나를 공유하도록 제안합니다.',
+      'Limiter les lectures à 16 peut encore laisser 9 984 tâches en attente pour 10 000 sessions. La proposition partage un itérateur entre quelques travailleurs.',
+    ],
+    terms: ['async-await', 'semaphore', 'queue', 'memory-allocation'],
+  },
+  {
+    id: 'vllm-mamba-refresh-75906',
     author: 'tdoublep',
     date: '2026-12-20',
     source: 'https://github.com/vllm-project/vllm/pull/75906',
@@ -72,6 +161,7 @@ export const posts: Post[] = [
     terms: ['reasoning-aware-eviction', 'prefix-caching'],
   },
   {
+    id: 'vllm-reasoning-cache-75847',
     author: 'tdoublep',
     date: '2026-12-19',
     source: 'https://github.com/vllm-project/vllm/issues/75847',
@@ -87,6 +177,7 @@ export const posts: Post[] = [
     terms: ['reasoning-aware-eviction', 'chat-template'],
   },
   {
+    id: 'agents-js-approvals-2976',
     author: 'jbeckwith-oai',
     date: '2026-12-19',
     kind: 'PR',
@@ -102,22 +193,24 @@ export const posts: Post[] = [
     terms: ['agent-trust-level', 'tool-calling'],
   },
   {
+    id: 'opus-pretraining-announcement',
     author: 'Sam_McCandlish',
     date: '2026-12-19',
     kind: 'X',
     topic: 'Anthropic',
     source: 'https://x.com/Sam_McCandlish/status/2134118897267728668',
     summary: [
-      'McCandlish describes a plan to restrict LLM pretraining research in a future Opus model. He acknowledges possible false positives and describes a fallback to an earlier Claude model.',
-      'McCandlish 介绍了 Anthropic 计划在后续 Opus 模型中对大模型预训练研究施加的限制。他也提到可能出现误判，并说明了回退到较早 Claude 模型的方案。',
-      'McCandlish は今後の Opus で大規模言語モデルの事前学習研究を制限する計画を紹介しました。誤判定の可能性と以前の Claude に切り替える案にも触れています。',
-      'McCandlish describe planes para restringir la investigación de preentrenamiento de modelos de lenguaje en un futuro Opus. Reconoce posibles falsos positivos y explica el recurso a un Claude anterior.',
-      'McCandlish는 향후 Opus에서 대규모 언어 모델 사전 학습 연구를 제한할 계획을 설명했어요. 오탐 가능성과 이전 Claude 모델로 전환하는 방안도 언급했어요.',
-      'McCandlish présente un projet de restriction des recherches sur le préentraînement des grands modèles de langage dans un futur Opus. Il évoque les faux positifs et le recours à un ancien modèle Claude.',
+      'McCandlish describes a plan to restrict LLM pretraining research in a future Opus model. In the apps, users would see the restriction and the work would fall back to an earlier Claude model.',
+      'McCandlish 介绍了 Anthropic 计划在后续 Opus 模型中对大模型预训练研究施加的限制。按帖中说明，应用会提示用户并自动回退到较早的 Claude 模型。',
+      'McCandlish は今後の Opus で大規模言語モデルの事前学習研究を制限する計画を紹介しました。アプリでは制限を表示して以前の Claude に切り替えるとのことです。',
+      'McCandlish describe planes para restringir la investigación de preentrenamiento de modelos de lenguaje en un futuro Opus. Las aplicaciones avisarían y pasarían automáticamente a un modelo Claude anterior.',
+      'McCandlish는 향후 Opus에서 대규모 언어 모델 사전 학습 연구를 제한할 계획을 설명했어요. 앱에서는 제한을 알리고 이전 Claude 모델로 자동 전환할 예정입니다.',
+      'McCandlish présente un projet de restriction des recherches sur le préentraînement des grands modèles de langage dans un futur Opus. Les applications signaleraient la restriction et passeraient à un modèle Claude antérieur.',
     ],
     terms: ['graceful-degradation', 'scaling-law'],
   },
   {
+    id: 'vllm-cache-roadmap-75715',
     author: 'LucasWilkinson',
     date: '2026-12-18',
     source: 'https://github.com/vllm-project/vllm/issues/75715',
@@ -133,6 +226,7 @@ export const posts: Post[] = [
     terms: ['prefix-snapshot', 'ttft'],
   },
   {
+    id: 'gemini-cli-folder-trust-30917',
     author: 'luisfelipe-alt',
     date: '2026-12-18',
     kind: 'PR',
@@ -148,6 +242,7 @@ export const posts: Post[] = [
     terms: ['agent-trust-level', 'validation'],
   },
   {
+    id: 'vllm-snapshots-74749',
     author: 'Pb314314',
     date: '2026-12-15',
     source: 'https://github.com/vllm-project/vllm/pull/74749',
@@ -163,6 +258,7 @@ export const posts: Post[] = [
     terms: ['prefix-snapshot', 'kv-cache'],
   },
   {
+    id: 'vllm-routing-74727',
     author: 'Pb314314',
     date: '2026-12-15',
     source: 'https://github.com/vllm-project/vllm/issues/74727',
@@ -178,6 +274,7 @@ export const posts: Post[] = [
     terms: ['prefix-snapshot', 'prefix-caching'],
   },
   {
+    id: 'claude-permission-mode-1648',
     author: 'qing-ant',
     date: '2026-12-14',
     kind: 'PR',
@@ -193,34 +290,36 @@ export const posts: Post[] = [
     terms: ['agent-trust-level', 'async-await'],
   },
   {
+    id: 'spec-interview-prototype',
     author: 'trq212',
     date: '2026-12-13',
     kind: 'X',
-    topic: 'OpenAI',
+    topic: 'Prototyping',
     source: 'https://x.com/trq212/status/2132202069406994826',
     summary: [
-      'For a complex project, Thariq suggests having the model interview you about the spec. Iterate on interactive HTML mockups of the main flows before handing the agent smaller implementation tasks.',
-      'Thariq 建议做复杂项目时先让模型反过来采访你，问清需求。用交互式 HTML 原型反复验证主流程，再拆成小任务交给智能体实现。',
-      'Thariq は複雑な案件ではモデルから仕様の聞き取りを受け、操作できる HTML 試作で主要な流れを確認してから、小分けにして実装を任せるよう勧めています。',
-      'Thariq propone que el modelo te entreviste sobre los requisitos. Prueba los flujos principales en prototipos HTML interactivos y luego divide la implementación en tareas pequeñas.',
-      'Thariq는 복잡한 프로젝트의 요구 사항을 모델이 먼저 질문하게 하라고 권해요. HTML 시제품으로 주요 흐름을 확인한 뒤 구현을 작은 작업으로 나눠 맡겨요.',
-      'Thariq propose de laisser le modèle poser des questions sur le cahier des charges. Teste les parcours clés sur des maquettes HTML interactives avant de découper la réalisation en petites tâches.',
+      'For complex projects, Thariq suggests writing a detailed spec, having the model interview you and refining interactive HTML mockups of the main flows.',
+      'Thariq 建议做复杂项目时，先写一份详细需求，再让模型反过来采访你。接着用可交互的 HTML 原型反复验证主流程和设计。',
+      'Thariq は複雑な案件では詳細な仕様を書き、モデルから聞き取りを受け、操作できる HTML 試作で主要な流れを確認するよう勧めています。',
+      'Thariq propone detallar los requisitos, dejar que el modelo te entreviste y refinar los flujos principales en prototipos HTML interactivos.',
+      'Thariq는 복잡한 프로젝트에서는 요구 사항을 자세히 쓰고 모델이 질문하게 한 뒤, HTML 시제품으로 주요 흐름을 확인하자고 제안해요.',
+      'Thariq propose de détailler le cahier des charges et de laisser le modèle poser des questions. Il affine les parcours clés sur des maquettes HTML interactives.',
     ],
     terms: ['prd', 'wireframe', 'user-flow'],
   },
   {
+    id: 'agent-trust-boundaries',
     author: 'poteto',
     date: '2026-10-16',
     kind: 'X',
     topic: 'Agent Trust',
     source: 'https://x.com/poteto/status/2111133080526495985',
     summary: [
-      'Tan prioritizes clear code boundaries and automated checks, with written guidance and human review for judgment calls. The three permission levels in the linked example are Foomword’s teaching model.',
-      '土豆姐建议，先让代码边界和自动检查挡住常见错误，再用文字说明和人工评审处理需要判断的情况。下方词条中的三档权限是 Foomword 设计的教学示例。',
-      'Tan はコードの境界と自動検査を優先し、判断が必要な点を文書と人のレビューで補うよう勧めています。用語の例にある 3 段階の権限は Foomword の教材です。',
-      'Tan prioriza límites claros en el código y controles automáticos. Reserva las guías y la revisión humana para lo que requiere criterio. Los tres niveles del ejemplo son un recurso didáctico de Foomword.',
-      'Tan은 코드 경계와 자동 검사를 우선하고 판단이 필요한 부분에 지침과 사람의 검토를 활용하자고 제안해요. 예시의 권한 세 단계는 Foomword가 만든 학습용 모델이에요.',
-      'Tan privilégie les limites dans le code et les contrôles automatisés. Les consignes et la revue humaine complètent les points délicats. Les trois niveaux de l’exemple sont un modèle pédagogique de Foomword.',
+      'Tan points out that agents copy existing patterns. Clear boundaries and stronger types give them better examples. The three permission levels in the linked example are Foomword’s teaching model.',
+      '土豆姐提到，智能体会模仿现有代码。清晰的边界、更强的类型约束能给它更好的参照。下方词条中的三档权限是 Foomword 设计的教学示例。',
+      'Tan はエージェントが既存のコードをまねると指摘し、明確な境界と強い型を勧めています。用語の例にある 3 段階の権限は Foomword の教材です。',
+      'Tan señala que los agentes imitan el código existente y recomienda límites claros y tipos más estrictos. Los tres niveles del ejemplo son un recurso didáctico de Foomword.',
+      'Tan은 에이전트가 기존 코드를 모방하므로 명확한 경계와 강한 타입을 권해요. 예시의 권한 세 단계는 Foomword가 만든 학습용 모델이에요.',
+      'Tan souligne que les agents imitent le code existant et recommande des limites claires et un typage renforcé. Les trois niveaux de l’exemple sont un modèle pédagogique de Foomword.',
     ],
     terms: ['agent-trust-level', 'shift-left', 'ci-cd'],
   },

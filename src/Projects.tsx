@@ -9,9 +9,9 @@ import { useLanguage } from './i18n'
 import { Pixel } from './Pixel'
 import { ProjectGraphic } from './ProjectGraphic'
 import { local, projects, projectDestination, projectPrompt, type Progress } from './projects/index'
-import { stageLink } from './routes'
+import { stageLink, wordLink } from './routes'
 import type { Project } from '../content/types'
-import { CopyButton, Select, useStored } from './ui'
+import { CopyButton, Select, SiteLink, useStored } from './ui'
 
 type Navigation = { progress: Progress, go: (url: string) => void }
 
@@ -38,13 +38,13 @@ function OrbitArt({ field }: { field: Field }) {
   </svg>
 }
 
-export function ProjectList({ progress, go }: Navigation) {
+export function ProjectList({ progress }: Pick<Navigation, 'progress'>) {
   const { label, lang } = useLanguage()
   return <section className="project-list">
     <div className="project-heading">
       <div className="wrap">
         <div className="project-row">
-          <h2><Pixel type="star" size={32} />{label('guided')}</h2>
+          <h1><Pixel type="star" size={32} />{label('guided')}</h1>
         </div>
         <p>{label('projectIntro')}</p>
         <img className="projects-mascot" src="/boost.webp" alt="" />
@@ -57,7 +57,7 @@ export function ProjectList({ progress, go }: Navigation) {
         const completed = state?.completed.length ?? 0
         const finished = completed === project.steps.length
         const destination = projectDestination(field, progress)
-        return <button key={field} className={`project-card ${field}`} onClick={() => go(stageLink(field, destination))}>
+        return <SiteLink key={field} className={`project-card ${field}`} to={stageLink(field, destination)}>
           <span className="project-art"><OrbitArt field={field} /><span className="tag"><Pixel type={field} size={18} />{label(field)}</span></span>
           <strong>{local(project.title, lang)}</strong>
           <span className="project-goal">{local(project.goal, lang)}</span>
@@ -66,7 +66,7 @@ export function ProjectList({ progress, go }: Navigation) {
               : completed ? `${completed} / ${project.steps.length}` : label('projectSize')}
             <b>{label(finished ? 'reviewStage' : state ? 'resume' : 'begin')}<ArrowRight size={16} /></b>
           </span>
-        </button>
+        </SiteLink>
       })}
     </div>
   </section>
@@ -118,7 +118,7 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
           <button onClick={() => go('#projects')}><ArrowLeft size={17} />{label('guided')}</button>
           <span className="tag"><Pixel type={field} size={18} />{label(field)}</span>
         </div>
-        <h2>{local(project.title, lang)}</h2>
+        <h1>{local(project.title, lang)}</h1>
         <p>{local(project.goal, lang)}</p>
         <div className="flight-path" aria-hidden="true">
           <div style={{ width: `${(recap ? steps.length : active) / steps.length * 100}%` }}><img src="/boost.webp" alt="" /></div>
@@ -131,11 +131,11 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
         <div className="roadmap-head">{label('projectSize')}<span>{completed.length}/{steps.length}</span></div>
         <ol>
           {steps.map((item, index) => <li key={index}>
-            <button onClick={() => visit(index)} aria-current={!recap && active === index ? 'step' : undefined}
+            <SiteLink to={stageLink(field, index)} action={() => visit(index)} aria-current={!recap && active === index ? 'step' : undefined}
               aria-label={`${index + 1}. ${local(item.title, lang)}`} className={completed.includes(index) ? 'checked' : ''}>
               <span>{completed.includes(index) ? <Check size={17} /> : index + 1}</span>
               <strong>{local(item.title, lang)}</strong>
-            </button>
+            </SiteLink>
           </li>)}
           <li><button disabled={!full} onClick={() => visit(steps.length)} aria-current={recap ? 'step' : undefined}
             aria-label={label('recap')}><span><Trophy size={16} /></span><strong>{label('recap')}</strong></button></li>
@@ -159,11 +159,11 @@ export function ProjectPage({ project, step, go, open, progress, setProgress, pr
           <div className="stage-terms">
             {stage.terms.map(([id, usage]) => {
               const entry = byId.get(id)!
-              return <button key={id} onClick={() => open(entry)}>
+              return <SiteLink key={id} to={wordLink(id)} action={() => open(entry)}>
                 <strong>{entry.name.en} <ChevronRight size={17} /></strong>
                 {lang !== 'en' && entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
                 <span>{local(usage, lang, input)}</span>
-              </button>
+              </SiteLink>
             })}
           </div>
         </div>}

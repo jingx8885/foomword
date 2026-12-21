@@ -4,9 +4,88 @@ import { explain, type CodeWord } from './dictionary'
 import { variant } from './trials'
 
 const messages = {
+  homeTitle: ['Vibe Coding Dictionary & Interactive Tools', 'Vibe Coding 词典与互动工具', 'Vibe Coding 辞典とツール', 'Diccionario de Vibe Coding y herramientas', 'Vibe Coding 사전과 도구', 'Dictionnaire du Vibe Coding et outils'],
+  homeIntro: [
+    'Find the term. Run the example. Take the prompt.',
+    '查术语，运行示例，把提示词带到你的项目里。',
+    '用語を探し、例を動かして、プロンプトを持ち帰ろう。',
+    'Busca un término, prueba el ejemplo y copia el prompt.',
+    '용어를 찾고 예제를 실행한 뒤 프롬프트를 가져가세요.',
+    'Trouve le bon terme, teste l’exemple et copie la consigne.',
+  ],
+  browse: ['Browse all', '查看全部', 'すべて見る', 'Ver todo', '전체 보기', 'Tout voir'],
+  tools: ['Tools', '工具箱', 'ツール', 'Herramientas', '도구', 'Outils'],
+  toolsTitle: ['Interactive tools', '互动工具箱', '体験ツール', 'Herramientas interactivas', '인터랙티브 도구', 'Outils interactifs'],
+  toolsIntro: [
+    'Estimate LLM costs, compare algorithms and preview motion. Adjust the inputs and share a working example.',
+    '估算大模型费用，对比算法，预览镜头与动效。调整参数后，可以分享能直接运行的示例。',
+    'LLM の費用を見積もり、アルゴリズムや動きを比較。入力を調整して実例を共有できます。',
+    'Calcula costes de LLM, compara algoritmos y prueba movimientos. Ajusta y comparte un ejemplo funcional.',
+    'LLM 비용을 추정하고 알고리즘과 움직임을 비교하세요. 입력을 조절하고 실행 예시를 공유할 수 있어요.',
+    'Estime les coûts des LLM, compare des algorithmes et teste des mouvements. Ajuste les entrées et partage un exemple.',
+  ],
+  daily: ['Daily challenge', '每日挑战', '今日の挑戦', 'Reto diario', '오늘의 도전', 'Défi du jour'],
+  dailyIntro: [
+    'Five definitions, five English terms. Everyone gets the same questions each day at 00:00 UTC.',
+    '看释义，选出对应的英文术语。每天五题，全球同题，UTC 零点更新。',
+    '説明から英語の用語を選ぶ5問。毎日 UTC 0時に全員同じ問題に変わります。',
+    'Cinco definiciones y cinco términos en inglés. Las preguntas cambian para todos a las 00:00 UTC.',
+    '뜻에 맞는 영어 용어를 고르는 다섯 문제예요. 전 세계가 매일 UTC 0시에 새 문제를 받아요.',
+    'Cinq définitions, cinq termes anglais. Les questions changent pour tous à minuit UTC.',
+  ],
+  dailyShort: ['5 questions · New every day', '每天 5 题，全球同题', '毎日更新・全5問', '5 preguntas nuevas cada día', '매일 새로운 5문제', '5 nouvelles questions par jour'],
+  streak: ['Day streak', '连续天数', '連続日数', 'Días seguidos', '연속 일수', 'Jours de suite'],
+  shareScore: ['Copy score', '复制成绩', '結果をコピー', 'Copiar resultado', '결과 복사', 'Copier le score'],
+  support: ['Support & partnerships', '支持与合作', '支援・提携', 'Apoyo y colaboraciones', '후원과 협업', 'Soutien et partenariats'],
+  supportIntro: [
+    'Bring Foomword to a workshop or sponsor a learning tool. Explore the teaching kit and try a free activity.',
+    '把 Foomword 带进课堂，或赞助一个互动工具。查看教学包，免费试用一节实操课。',
+    '授業で使える教材やツールへの協賛を紹介します。教材の一部を無料で試せます。',
+    'Lleva Foomword a un taller o patrocina una herramienta. Descubre el kit docente y prueba una actividad gratuita.',
+    'Foomword로 워크숍을 열거나 도구를 후원하세요. 수업 자료와 무료 활동을 확인해 보세요.',
+    'Utilise Foomword en atelier ou soutiens un outil pédagogique. Découvre le kit et teste une activité gratuite.',
+  ],
+  kit: ['Workshop kit', '实操教学包', 'ワークショップ教材', 'Kit de taller', '워크숍 키트', 'Kit d’atelier'],
+  copyLink: ['Copy link', '复制链接', 'リンクをコピー', 'Copiar enlace', '링크 복사', 'Copier le lien'],
+  feed: ['Research feed', '订阅研究动态', '研究フィード', 'Canal de investigación', '연구 소식 구독', 'Flux de recherche'],
+  home: ['Home', '首页', 'ホーム', 'Inicio', '홈', 'Accueil'],
+  glossaryIntro: [
+    'Explore {count} programming, AI, math and game development terms with runnable examples, storyboards and reusable prompts.',
+    '查阅涵盖编程、AI、数学与游戏开发的 {count} 个术语，运行示例、查看分镜，复制可直接使用的提示词。',
+    'プログラミング、AI、数学、ゲーム開発の用語 {count} 件を、実行例や絵コンテ、プロンプトで学べます。',
+    'Explora {count} términos de programación, IA, matemáticas y videojuegos con ejemplos, guiones gráficos y prompts.',
+    '프로그래밍, AI, 수학, 게임 개발 용어 {count}개를 실행 예제, 스토리보드, 프롬프트로 익히세요.',
+    'Explore {count} termes de programmation, d’IA, de maths et de jeux avec des exemples, des storyboards et des consignes.',
+  ],
   workflows: ['Workflows', '标准流程', '標準フロー', 'Procesos', '표준 흐름', 'Parcours'],
   library: ['Dictionary', '纯词库', '用語集', 'Diccionario', '용어집', 'Dictionnaire'],
   research: ['Research', '研究动态', '研究動向', 'Investigación', '연구 소식', 'Recherche'],
+  readMore: ['Read analysis', '阅读全文', '解説を読む', 'Leer análisis', '분석 읽기', 'Lire l’analyse'],
+  morePosts: ['Related research', '继续阅读', '関連する記事', 'Lecturas relacionadas', '관련 글', 'Articles liés'],
+  sourceDetails: ['How it works', '背景与具体做法', '背景と仕組み', 'Contexto y método', '배경과 방법', 'Contexte et méthode'],
+  takeaway: ['What to check', '解读与验证建议', '検証のポイント', 'Qué comprobar', '확인할 사항', 'Points à vérifier'],
+  sourceData: ['Reported by the author', '原作者报告的数据', '著者の報告値', 'Datos del autor', '작성자가 보고한 수치', 'Mesures de l’auteur'],
+  baselineValue: ['Baseline', '基线', '基準', 'Referencia', '기준', 'Référence'],
+  proposedValue: ['With change', '改动后', '変更後', 'Con el cambio', '변경 후', 'Après modification'],
+  searchResearch: ['Search research, author or term', '搜索研究内容、作者或术语', '記事、著者、用語を検索', 'Buscar temas, autores o términos', '연구, 저자, 용어 검색', 'Chercher un sujet, auteur ou terme'],
+  searchAll: ['Search terms, tools or research…', '搜索术语、工具或研究动态…', '用語、ツール、研究を検索…', 'Buscar términos, herramientas o artículos…', '용어, 도구, 연구 검색…', 'Chercher un terme, outil ou article…'],
+  checked: ['Source checked', '来源核对日期', '確認日', 'Fuente consultada', '출처 확인일', 'Source consultée'],
+  commits: ['Commits', '提交记录', 'コミット', 'Commits', '커밋', 'Commits'],
+  changedFiles: ['Files changed', '改动文件', '変更ファイル', 'Archivos modificados', '변경한 파일', 'Fichiers modifiés'],
+  open: ['Open PR', '待合并', '審査中', 'PR abierta', '검토 중', 'PR ouverte'],
+  draft: ['Draft', '草案', '草案', 'Borrador', '초안', 'Brouillon'],
+  merged: ['Merged', '已合并', 'マージ済み', 'Integrada', '병합됨', 'Intégrée'],
+  proposal: ['Proposal', '提案', '提案', 'Propuesta', '제안', 'Proposition'],
+  post: ['Commentary', '作者观点', '見解', 'Opinión', '의견', 'Opinion'],
+  excerpt: ['Partial preview', '部分预览', '一部のみ', 'Vista parcial', '일부 미리보기', 'Aperçu partiel'],
+  editorial: [
+    'Foomword editorial notes. Times refer to the source. A merged change may still be awaiting release.',
+    'Foomword 编辑整理。时间为原帖发布时间，已合并的改动可能仍在等待发版。',
+    'Foomword 編集部の解説です。日時は原文のものです。マージ後も公開待ちの場合があります。',
+    'Análisis de Foomword. La fecha corresponde a la fuente. Un cambio integrado puede estar pendiente de publicación.',
+    'Foomword 편집 글입니다. 날짜는 원문 기준이며 병합된 변경도 배포 전일 수 있어요.',
+    'Notes de Foomword. La date est celle de la source. Une modification intégrée peut encore attendre sa publication.',
+  ],
   researchers: ['Author', '作者', '著者', 'Autor', '작성자', 'Auteur'],
   researchIntro: [
     'Editorial summaries from X and GitHub. Read the original or open a related term to try an example.',
@@ -187,13 +266,16 @@ const messages = {
 
 export const Locale = createContext<Language>('en')
 
-export function useLanguage() {
-  const lang = useContext(Locale)
+export function language(lang: Language) {
   const index = locales.indexOf(lang)
   return {
     lang,
     label: (key: keyof typeof messages) => messages[key][index],
   }
+}
+
+export function useLanguage() {
+  return language(useContext(Locale))
 }
 
 export function promptFor(entry: CodeWord, lang: Language, target: string, input?: number) {

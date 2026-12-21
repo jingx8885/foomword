@@ -1,12 +1,33 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode } from 'react'
 import { Bookmark, Check, ChevronDown, Copy, Link, X } from 'lucide-react'
 import type { Word } from './dictionary'
 import { useLanguage } from './i18n'
 import { promptCopied, track } from './analytics'
+import { pagePath } from './routes'
+
+const subscribe = () => () => {}
+export const useReady = () => useSyncExternalStore(subscribe, () => true, () => false)
+
+export const Navigation = createContext<(link: string) => void>(() => {})
+
+export function SiteLink({ to, action, className = '', ...props }: Omit<ComponentProps<'a'>, 'href' | 'onClick'> & {
+  to: string, action?: () => void,
+}) {
+  const { lang } = useLanguage()
+  const go = useContext(Navigation)
+  return <a {...props} className={`site-link ${className}`} href={pagePath(to, lang)} onClick={event => {
+    if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    if (action) action()
+    else go(to)
+  }} />
+}
 
 export function useStored<Value,>(name: string, initial: Value) {
   const key = `foomword:${name}`
+  const ready = useReady()
   const [value, setValue] = useState<Value>(() => {
+    if (typeof window === 'undefined') return initial
     try {
       const item = localStorage.getItem(key)
       if (item !== null) return JSON.parse(item) ?? initial
@@ -22,7 +43,7 @@ export function useStored<Value,>(name: string, initial: Value) {
       return
     }
   }, [key, value])
-  return [value, setValue] as const
+  return [ready ? value : initial, setValue] as const
 }
 
 export function Select<Option extends string>({ value, change, title, options, display, icon, className = '' }: {
@@ -48,13 +69,13 @@ export function Save({ entry, active, toggle }: { entry: Word, active: boolean, 
   </button>
 }
 
-export function CopyButton({ text, link = false, promptData }: {
-  text: string, link?: boolean, promptData?: Record<string, string | number>,
+export function CopyButton({ text, link = false, caption, promptData, onCopied }: {
+  text: string, link?: boolean, caption?: string, promptData?: Record<string, string | number>, onCopied?: () => void,
 }) {
   const { label } = useLanguage()
   const [message, setMessage] = useState<'copied' | 'copyManually' | null>(null)
   useEffect(() => {
-    if (message) {
+    if (message === 'copied') {
       const timer = window.setTimeout(() => setMessage(null), 2000)
       return () => clearTimeout(timer)
     }
@@ -65,15 +86,18 @@ export function CopyButton({ text, link = false, promptData }: {
       await navigator.clipboard.writeText(text)
       setMessage('copied')
       report?.()
+      onCopied?.()
     } catch {
       setMessage('copyManually')
     }
   }
-  const title = label(message ?? (link ? 'share' : 'copy'))
-  return <button className={link ? 'icon-btn' : 'copy'} aria-label={title} title={title} onClick={copyText}>
+  const title = message ? label(message) : caption ?? label(link ? 'share' : 'copy')
+  return <><button className={link ? 'icon-btn' : 'copy'} aria-label={title} title={title} onClick={copyText}>
     {message === 'copied' ? <Check size={18} /> : link ? <Link size={18} /> : <Copy size={16} />}
     {!link && <span aria-live="polite">{title}</span>}
   </button>
+  {message === 'copyManually' && <input className="manual-copy" readOnly aria-label={title} value={text}
+    onFocus={event => event.currentTarget.select()} />}</>
 }
 
 export function Modal({ children, close, className }: { children: ReactNode, close: () => void, className: string }) {

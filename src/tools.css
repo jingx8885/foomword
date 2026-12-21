@@ -1,0 +1,36 @@
+.tools-page { padding-block: 28px 65px }
+.tool-banner { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); margin-bottom: 25px }
+.tool-banner h1 { display: flex; align-items: center; gap: 10px; margin-bottom: 8px }
+.tool-banner p { line-height: 1.6; max-width: 670px }
+.tools-page > .tool-cards { padding-bottom: 20px }
+.tool-crumb { margin-bottom: 17px }
+.tool-crumb a:hover { text-decoration: underline; text-underline-offset: 4px }
+.tool-shell { max-width: 860px; margin-inline: auto; padding: clamp(18px, 4vw, 38px); background: var(--card); border: 2px solid var(--line); border-radius: 16px; box-shadow: var(--shadow) }
+.tool-shell h1 { margin-top: 13px; font-size: clamp(28px, 4vw, 46px); letter-spacing: -.05em; line-height: 1.1 }
+.tool-intro { margin-top: 13px; color: var(--muted); line-height: 1.7; font-size: 18px }
+.tool-demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 24px; padding: 17px; background: var(--paper); border: 1px solid var(--faint); border-radius: 12px }
+.tool-field { display: grid; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 700 }
+.tool-field input { min-width: 0; border: 1px solid var(--faint); background: var(--card); border-radius: 7px; padding: 9px 10px; color: inherit; font-weight: 600 }
+.tool-result { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 13px 15px; background: var(--yellow); color: #121937; border: 2px solid var(--line); border-radius: 9px }
+.tool-result strong { font-size: 24px; overflow-wrap: anywhere }
+.tool-result span { font-size: 13px; font-weight: 650 }
+.tool-result.over { background: #ffc4b9 }
+.tool-chart { width: 100%; height: auto; margin-top: 15px; color: var(--muted); font-size: 12px }
+.motion-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px }
+.motion-compare > div { overflow: hidden; border-radius: 9px; background: #10152c; color: white }
+.motion-compare svg { display: block; width: 100%; height: auto }
+.motion-compare b { display: block; padding: 8px 10px }
+.tool-slider { display: grid; gap: 7px; margin-top: 15px; color: var(--muted); font-size: 13px; font-weight: 700 }
+.tool-slider input { width: 100%; accent-color: var(--success) }
+.prob-bars { height: 220px; display: flex; align-items: end; justify-content: center; gap: 14px; padding: 15px 5px 0; border-bottom: 1px solid var(--faint); margin-top: 15px }
+.prob-bars > div { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 5px; color: var(--muted); font-variant-numeric: tabular-nums }
+.prob-bars span { width: 29px; background: #91a5d9; border-radius: 5px 5px 0 0 }
+.prob-bars span.kept-k { background: var(--yellow) }
+.tool-copy-actions { display: flex; gap: 12px; align-items: center; margin: 16px 0 26px }
+.tool-shell h2 { margin: 24px 0 8px; font-size: 22px }
+.tool-shell p { line-height: 1.75; color: var(--muted) }
+.tool-shell a { color: inherit; text-underline-offset: 4px }
+.tool-related { display: flex; flex-wrap: wrap; gap: 8px }
+.tool-related a { padding: 7px 10px; border: 1px solid var(--faint); border-radius: 7px; font-weight: 700 }
+.tool-related a:hover { border-color: var(--ink) }
+@media (max-width: 600px) { .tool-demo-grid { grid-template-columns: 1fr } .tool-result { grid-column: auto; flex-wrap: wrap } .tool-banner { margin-inline: -var(--gutter); } }

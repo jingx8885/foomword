@@ -38,7 +38,8 @@ button, input, select { font: inherit; color: inherit }
 button { background: none; padding: 0; border: none; cursor: pointer }
 button, select, summary, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 button:disabled { cursor: default }
-button, .select, .tag, .brand, .example-link {
+.site-link { text-decoration: none; color: inherit }
+button, .site-link, .select, .tag, .brand, .example-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -90,9 +91,9 @@ svg { flex: none; vertical-align: middle }
 @keyframes wiggle { 30% { transform: rotate(-10deg) } 65% { transform: rotate(10deg) } }
 nav, .header-actions { display: flex; align-items: center }
 nav { gap: clamp(14px, 2.15vw, 34px) }
-nav button { font-size: 16px; font-weight: 650; min-height: 40px; position: relative; white-space: nowrap }
+nav .site-link { font-size: 16px; font-weight: 650; min-height: 40px; position: relative; white-space: nowrap }
 nav svg { width: 20px; height: 20px }
-nav button:hover:after, nav button[aria-current]:after {
+nav .site-link:hover:after, nav .site-link[aria-current]:after {
   content: "";
   position: absolute;
   inset: auto 0 -3px;
@@ -126,7 +127,7 @@ nav button:hover:after, nav button[aria-current]:after {
   justify-content: center;
   padding-block: 24px 84px;
 }
-h1 {
+.hero h1 {
   font: 400 min(13vw, 194px)/.78 var(--pixel);
   letter-spacing: -.015em;
   position: relative;
@@ -135,8 +136,8 @@ h1 {
   text-shadow: 0 .035em #75d5ff, 0 .07em #2352c2, 0 .1em #050e52, .035em .1em #050e52;
   margin-top: 26px;
 }
-h1 span { color: #ffe454; text-shadow: 0 .035em #ffaf24, 0 .07em #f05d22, 0 .1em #050e52, .035em .1em #050e52 }
-h1:before {
+.hero h1 span { color: #ffe454; text-shadow: 0 .035em #ffaf24, 0 .07em #f05d22, 0 .1em #050e52, .035em .1em #050e52 }
+.hero h1:before {
   content: "";
   position: absolute;
   top: 22%;

@@ -5,6 +5,9 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { posts, researchers } from '../content/research'
 import { Research } from '../src/Research'
+import { Tools } from '../src/Tools'
+import { Daily } from '../src/Daily'
+import { Support } from '../src/Support'
 import { defaultTarget, fields, locales, targets } from '../src/data/word'
 import { byId, catalog, execute, explain, searchWords, starters, words } from '../src/dictionary'
 import { Visualization } from '../src/Visualization'
@@ -16,6 +19,8 @@ import { flows, phaseIndex, phaseWords } from '../src/flows'
 import { flowLink, readRoute, stageLink, viewLink } from '../src/routes'
 import { effectFor, variant } from '../src/trials'
 import { examplePrompt, promptFor, testCaseFor } from '../src/i18n'
+import { searchResearch } from '../src/researchSearch'
+import { toolIds } from '../content/tools'
 
 function checkText(value: string, context: string) {
   assert.ok(typeof value === 'string' && value.trim(), `Missing ${context}`)
@@ -25,6 +30,9 @@ function checkText(value: string, context: string) {
 assert.equal(words.length, byId.size, 'Every word must have a unique URL')
 assert.equal(new Set(posts.map(post => post.source)).size, posts.length)
 assert.equal(readRoute('#research').section, 'research')
+assert.equal(readRoute('#tools').section, 'tools')
+assert.equal(readRoute('#daily').section, 'daily')
+assert.equal(readRoute('#support').section, 'support')
 const research = renderToStaticMarkup(createElement(Research, { open: () => {} }))
 for (const [index, post] of posts.entries()) {
   if (post.kind === 'X') {
@@ -48,6 +56,12 @@ for (const [index, post] of posts.entries()) {
     assert.ok(route.lesson && route.lesson.id === id && matches.includes(route.lesson), id)
   }
 }
+assert.equal(toolIds.length, 8)
+assert.ok(renderToStaticMarkup(createElement(Tools, { id: toolIds[0] })).includes('tool-shell'))
+assert.ok(renderToStaticMarkup(createElement(Tools, {})).includes('tool-cards'))
+assert.ok(renderToStaticMarkup(createElement(Daily)).includes('daily-page'))
+assert.ok(renderToStaticMarkup(createElement(Support)).includes('support-grid'))
+assert.equal(searchResearch('34.34')[0]?.id, 'vllm-kv-offload-76091')
 const potetoWords = searchWords(words, '土豆姐', 'zh')
 assert.deepEqual(searchWords(words, '@poteto', 'en'), potetoWords)
 assert.equal(starters.length, 12)

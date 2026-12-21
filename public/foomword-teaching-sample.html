@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foomword 实操教学包 · 防抖与节流公开样章</title>
+<meta name="description" content="下载 Foomword 防抖与节流公开教学样章，包含课堂流程、练习任务、验收答案和可复用提示词。">
+<link rel="canonical" href="https://foomword.ai/foomword-teaching-sample.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Foomword">
+<meta property="og:title" content="Foomword 实操教学包 · 防抖与节流公开样章">
+<meta property="og:description" content="下载 Foomword 防抖与节流公开教学样章，包含课堂流程、练习任务、验收答案和可复用提示词。">
+<meta property="og:url" content="https://foomword.ai/foomword-teaching-sample.html">
+<meta property="og:image" content="https://foomword.ai/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Foomword 实操教学包 · 防抖与节流公开样章">
+<meta name="twitter:description" content="下载 Foomword 防抖与节流公开教学样章，包含课堂流程、练习任务、验收答案和可复用提示词。">
+<meta name="twitter:image" content="https://foomword.ai/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Foomword 实操教学包 · 防抖与节流公开样章","description":"下载 Foomword 防抖与节流公开教学样章，包含课堂流程、练习任务、验收答案和可复用提示词。","inLanguage":"zh-Hans","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://foomword.ai/foomword-teaching-sample.html"},"publisher":{"@type":"Organization","name":"Foomword","url":"https://foomword.ai"},"image":"https://foomword.ai/social.png"}</script>
+<style>
+body{font:16px/1.7 system-ui,-apple-system,"PingFang SC",sans-serif;max-width:820px;margin:0 auto;padding:32px 22px;color:#121937;background:#f6f9ff}article{background:#fff;border:2px solid #121937;border-radius:14px;padding:26px;box-shadow:4px 5px 0 #121937}h1{font-size:34px;line-height:1.15}h2{margin-top:28px}li{margin:8px 0}.tip{background:#ffdf60;padding:12px 15px;border-radius:8px}code{background:#eef1f8;padding:2px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<article>
+<p><strong>FOOMWORD · 教师公开样章</strong></p>
+<h1>防抖与节流 · 45 分钟实操课</h1>
+<p>这份样章可以直接用于小班工作坊。完整教学包包含 11 个项目、课堂步骤、练习任务、验收答案、提示词和授权说明。</p>
+<h2>学习目标</h2>
+<ul><li>能说出尾沿防抖和首沿节流的触发时机。</li><li>能用同一串事件输入画出两条时间线。</li><li>能为搜索框和拖拽预览选择合适策略，并写出验收条件。</li></ul>
+<h2>课堂流程</h2>
+<ol><li>让学生打开 Foomword 的“防抖和节流”工具，把等待时间设为 100 ms。</li><li>输入两串间隔分别为 50 ms 和 150 ms 的事件，记录两种策略的触发点。</li><li>把等待时间改为 200 ms，解释为什么两串事件会被防抖合并。</li><li>完成下面的验收任务，再交换结果互评。</li></ol>
+<h2>练习任务</h2>
+<p>为一个搜索框设计事件策略。输入事件为 <code>0, 50, 100, 150, 450</code> ms。要求暂停 200 ms 后只发出一次搜索，请列出防抖触发时间，并说明节流为什么会多发结果。</p>
+<h2>验收答案</h2>
+<p>尾沿防抖会在 350 ms 和 650 ms 触发两次。首沿节流会在 0 ms、200 ms、450 ms 触发，具体边界取决于实现对同时到期事件的排序。答案必须写明边界约定。</p>
+<p class="tip"><strong>教师提示</strong> 让学生先画时间线，再运行工具。把“最后一次输入是否一定被处理”作为追问，能自然引出节流的尾沿实现。</p>
+<h2>延伸</h2>
+<p>进入词条 <a href="/zh/words/debounce/">debounce</a>、<a href="/zh/words/throttle/">throttle</a>，复制提示词，让模型生成一个带测试的 JavaScript 模拟器。要求未运行的测试必须明确标注。</p>
+<p><small>内容授权 CC BY 4.0 · 代码 MIT · Foomword</small></p>
+</article>
+</body>
+</html>

@@ -5,7 +5,8 @@ import { flows, phaseWords } from './flows'
 import { useLanguage } from './i18n'
 import { Pixel } from './Pixel'
 import { local, projectDestination, projects, type Progress } from './projects/index'
-import { flowLink, stageLink } from './routes'
+import { flowLink, stageLink, wordLink } from './routes'
+import { SiteLink } from './ui'
 import { Sky } from './Sky'
 import { FilmFrame } from './FilmFrame'
 
@@ -36,9 +37,10 @@ export function Workflow({ field, step, learned, progress, go, open, practice }:
         <h1 aria-label={`Foomword — ${label('workflows')}`}>FOOM<span>WORD</span></h1>
         <p>{label('workflowIntro')}</p>
         <div className="flow-fields" role="group" aria-label={label('subject')}>
-          {fields.map(option => <button key={option} aria-pressed={field === option} onClick={() => go(flowLink(option, 0), false)}>
+          {fields.map(option => <SiteLink key={option} aria-current={field === option ? 'true' : undefined}
+            to={flowLink(option, 0)} action={() => go(flowLink(option, 0), false)}>
             <Pixel type={option} size={24} />{label(option)}
-          </button>)}
+          </SiteLink>)}
         </div>
       </div>
     </section>
@@ -52,12 +54,12 @@ export function Workflow({ field, step, learned, progress, go, open, practice }:
       </div>
       <ol className="flow-track">
         {phases.map((phase, index) => <li key={index}>
-          <button onClick={() => selectPhase(index)} aria-current={step === index ? 'step' : undefined}>
+          <SiteLink to={flowLink(field, index)} action={() => selectPhase(index)} aria-current={step === index ? 'step' : undefined}>
             <span>{phase.core.every(id => learned.includes(id)) ? <Check size={17} /> : `0${index + 1}`}</span>
             <Pixel type={icons[index]} size={42} />
             <strong>{local(phase.title, lang)}</strong>
             <small>{phase.core.filter(id => learned.includes(id)).length} / {phase.core.length}</small>
-          </button>
+          </SiteLink>
           {index !== phases.length - 1 && <ArrowRight size={21} />}
         </li>)}
       </ol>
@@ -68,34 +70,34 @@ export function Workflow({ field, step, learned, progress, go, open, practice }:
         </div>
         <p>{local(stage.task, lang)}</p>
         <div className="key-terms">
-          {terms.slice(0, 3).map(entry => <button key={entry.id} onClick={() => open(entry)}>
+          {terms.slice(0, 3).map(entry => <SiteLink key={entry.id} to={wordLink(entry.id)} action={() => open(entry)}>
             {entry.field === 'video' && <FilmFrame shot={entry.id} time={entry.id === 'microexpression' ? 3 : entry.id === 'rack-focus' ? 0 : 4} />}
             <strong>{entry.name.en}{learned.includes(entry.id) ? <Check size={18} /> : <ChevronRight size={18} />}</strong>
             {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
             <span>{explain(entry, lang).meaning}</span>
-          </button>)}
+          </SiteLink>)}
         </div>
         <div className="additional-terms">
-          {terms.slice(3, stage.core.length).map(entry => <button key={entry.id} onClick={() => open(entry)}>
+          {terms.slice(3, stage.core.length).map(entry => <SiteLink key={entry.id} to={wordLink(entry.id)} action={() => open(entry)}>
             {learned.includes(entry.id) && <Check size={15} />}{entry.name.en}
             {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
-          </button>)}
+          </SiteLink>)}
         </div>
         {advanced.length > 0 && <details className="advanced-terms">
           <summary>{label('moreTerms')} · {advanced.length}</summary>
           <div className="additional-terms">
-            {advanced.map(entry => <button key={entry.id} onClick={() => open(entry)}>
+            {advanced.map(entry => <SiteLink key={entry.id} to={wordLink(entry.id)} action={() => open(entry)}>
               {learned.includes(entry.id) && <Check size={15} />}{entry.name.en}
               {entry.name[lang] !== entry.name.en && <small>{entry.name[lang]}</small>}
-            </button>)}
+            </SiteLink>)}
           </div>
         </details>}
         <div className="phase-nav">
           {step > 0 && <button onClick={() => selectPhase(step - 1)}><ArrowLeft size={16} />{label('prevStage')}</button>}
-          <button className={step === phases.length - 1 ? 'solid' : 'try-project'} title={projectTitle}
-            onClick={() => go(stageLink(field, projectDestination(field, progress)))}>
+          <SiteLink className={step === phases.length - 1 ? 'solid' : 'try-project'} title={projectTitle}
+            to={stageLink(field, projectDestination(field, progress))}>
             <Rocket size={18} />{label('applyProject')}
-          </button>
+          </SiteLink>
           {step < phases.length - 1 && <button className="solid" onClick={() => selectPhase(step + 1)}>
             {label('nextStage')}<ArrowRight size={17} />
           </button>}

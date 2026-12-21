@@ -9,9 +9,12 @@
   "scripts": {
     "dev": "vite",
     "new:word": "tsx scripts/new-word.ts",
+    "research:fetch": "tsx scripts/fetch-research.ts",
     "test": "tsx scripts/check.ts",
-    "build": "tsc --noEmit && npm test && vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && npm test && vite build && npm run prerender && npm run seo:check",
+    "prerender": "tsx scripts/prerender.ts",
+    "preview": "vite preview",
+    "seo:check": "tsx scripts/seo-check.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
