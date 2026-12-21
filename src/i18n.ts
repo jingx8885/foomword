@@ -6,6 +6,17 @@ import { variant } from './trials'
 const messages = {
   workflows: ['Workflows', '标准流程', '標準フロー', 'Procesos', '표준 흐름', 'Parcours'],
   library: ['Dictionary', '纯词库', '用語集', 'Diccionario', '용어집', 'Dictionnaire'],
+  research: ['Research', '研究动态', '研究動向', 'Investigación', '연구 소식', 'Recherche'],
+  researchers: ['Author', '作者', '著者', 'Autor', '작성자', 'Auteur'],
+  researchIntro: [
+    'Editorial summaries from X and GitHub. Read the original or open a related term to try an example.',
+    '这里摘编了研究员和工程师在 X 与 GitHub 上的发言。点原帖查看上下文，点词条运行教学示例。',
+    'X と GitHub の投稿を要約しました。原文で背景を確認し、用語を選んで例を試せます。',
+    'Resúmenes de publicaciones en X y GitHub. Lee el original o abre un término para probar un ejemplo.',
+    'X와 GitHub의 글을 요약했어요. 원문을 확인하거나 관련 용어를 눌러 예제를 실행해 보세요.',
+    'Résumés de publications sur X et GitHub. Consulte la source ou ouvre un terme pour tester un exemple.',
+  ],
+  original: ['Original', '原帖', '原文', 'Original', '원문', 'Source'],
   workflowTitle: ['{field} workflow', '{field}流程', '{field}の流れ', 'Proceso de {field}', '{field} 흐름', 'Parcours · {field}'],
   workflowIntro: [
     'Pick a field. Learn the terms at each step of the workflow.',

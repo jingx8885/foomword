@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { runInNewContext } from 'node:vm'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { posts, researchers } from '../content/research'
+import { Research } from '../src/Research'
 import { defaultTarget, fields, locales, targets } from '../src/data/word'
 import { byId, catalog, execute, explain, searchWords, starters, words } from '../src/dictionary'
 import { Visualization } from '../src/Visualization'
@@ -20,8 +22,36 @@ function checkText(value: string, context: string) {
 }
 
 assert.equal(words.length, byId.size, 'Every word must have a unique URL')
-assert.equal(new Set(searchWords(words, '土豆姐', 'zh')).size, 12)
-assert.deepEqual(searchWords(words, '@poteto', 'en'), starters)
+assert.equal(new Set(posts.map(post => post.source)).size, posts.length)
+assert.equal(readRoute('#research').section, 'research')
+const research = renderToStaticMarkup(createElement(Research, { open: () => {} }))
+for (const [index, post] of posts.entries()) {
+  if (post.kind === 'X') {
+    assert.match(post.source, /^https:\/\/x\.com\/\w+\/status\/\d+$/)
+    assert.equal(post.source.split('/')[3], post.author)
+    checkText(post.topic ?? '', post.source)
+  } else {
+    assert.match(post.source, /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(pull|issues)\/\d+$/)
+    assert.equal(post.source.split('/')[5], post.kind === 'PR' ? 'pull' : 'issues')
+  }
+  assert.ok(research.includes(post.source) && research.includes(researchers[post.author]))
+  assert.equal(new Date(post.date).toISOString().slice(0, 10), post.date)
+  if (index) assert.ok(posts[index - 1].date >= post.date, 'Newest posts first')
+  assert.equal(post.summary.length, locales.length)
+  for (const text of post.summary) checkText(text, post.source)
+  assert.ok(post.terms.length && new Set(post.terms).size === post.terms.length)
+  const matches = searchWords(words, `@${post.author}`, 'en')
+  for (const id of post.terms) {
+    const route = readRoute(`#research/${id}`)
+    assert.equal(viewLink(route), '#research')
+    assert.ok(route.lesson && route.lesson.id === id && matches.includes(route.lesson), id)
+  }
+}
+const potetoWords = searchWords(words, '土豆姐', 'zh')
+assert.deepEqual(searchWords(words, '@poteto', 'en'), potetoWords)
+assert.equal(starters.length, 12)
+assert.ok(starters.every(entry => potetoWords.includes(entry)))
+assert.ok(potetoWords.some(entry => entry.id === 'agent-trust-level'))
 assert.equal(defaultTarget('cuda'), 'CUDA C++')
 for (const field of ['inference', 'pretraining', 'posttraining'] as const) assert.equal(defaultTarget(field), 'Python')
 for (const target of targets) {

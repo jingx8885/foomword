@@ -1,4 +1,5 @@
 import type { VideoDefinition, WordDefinition } from '../content/types'
+import { posts, researchers } from '../content/research'
 import { fields, locales, targets, validWordId, type Field, type Language } from './data/word'
 
 type Metadata = {
@@ -61,6 +62,12 @@ export const catalog = buildCatalog()
 const length = Math.max(...fields.map(field => catalog[field].length))
 export const words = Array.from({ length }, (_, position) => fields.flatMap(field => catalog[field][position] ?? [])).flat()
 export const byId = new Map(words.map(entry => [entry.id, entry]))
+for (const { author, terms } of posts) {
+  for (const id of terms) {
+    const entry = byId.get(id)
+    if (entry) entry.index += ` ${normalize(`@${author} ${researchers[author]}`)}`
+  }
+}
 export const starters = [
   'coyote-time', 'hitstop', 'impact-frame', 'perceived-latency',
   'optimistic-ui', 'graceful-degradation', 'progressive-disclosure', 'information-scent',
@@ -80,7 +87,10 @@ const aliases = new Map([
 export function searchWords(pool: Word[], query: string, lang: Language) {
   const text = normalize(query)
   if (!text) return pool
-  if (isStarterQuery(text)) return starters.filter(entry => pool.includes(entry))
+  if (isStarterQuery(text)) {
+    const related = pool.filter(entry => entry.index.includes('@poteto'))
+    return [...new Set([...related, ...starters.filter(entry => pool.includes(entry))])]
+  }
   const terms = text.split(' ').map(term => aliases.get(term) ?? term)
   const subject = terms.filter(term => !targetNames.has(term)).join(' ') || text
   function priority(entry: Word) {

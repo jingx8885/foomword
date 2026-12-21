@@ -27,5 +27,5 @@ export function defaultTarget(field: Field) {
 }
 
 export function validWordId(id: string) {
-  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !['flow', 'projects', 'words', 'saved'].includes(id)
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !['flow', 'projects', 'words', 'saved', 'research'].includes(id)
 }

@@ -122,9 +122,33 @@
 .library-banner .wrap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; align-items: center }
 .library-banner h2 { font-size: clamp(30px, 3.2vw, 45px); line-height: 1.12; letter-spacing: -.04em; font-weight: 820; grid-row: 1/3 }
 .library-banner .suggestions { margin-top: 14px; grid-column: 2 }
+.research .library-banner p { line-height: 1.6 }
+.research-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 880px; padding-block: 32px 60px }
+.research-filter { display: flex; align-items: center; gap: 12px; font-weight: 700 }
+.research-filter select { flex: 1; min-width: 0; max-width: 360px; border: 1px solid var(--faint); border-radius: 8px; padding: 9px; background: var(--card); color: inherit; font: inherit }
+.research-list article {
+  padding: clamp(16px, 3vw, 26px);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+.research-byline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted) }
+.research-byline a { color: var(--ink); font-weight: 700; text-underline-offset: 4px }
+.research-list h3 { margin-top: 12px; font-size: 22px }
+.research-list h3 small { color: var(--muted); font-size: 15px; font-weight: 500 }
+.research-list p { margin-block: 8px 16px; line-height: 1.65 }
+.research-list button { text-align: left; justify-content: flex-start }
+.research-list button:first-child { background: var(--yellow); color: #121937; border-color: var(--line) }
+.research-list button:first-child small { color: inherit }
 .find-phase { margin-top: 16px; font-size: 14px; border-radius: 7px; padding: 7px 10px; background: var(--tint); color: var(--accent); text-align: left }
 .find-phase:hover { text-decoration: underline; text-underline-offset: 3px }
 
+@media (min-width: 981px) and (max-width: 1280px) {
+  .site-header nav { gap: 12px }
+  .site-header nav button svg { display: none }
+}
 @media (max-width: 1180px) {
   .header-row { grid-template-columns: auto 1fr auto; gap: 12px }
   nav { gap: 18px; justify-content: center }
@@ -137,6 +161,9 @@
   .flow-track li > .lucide { left: calc(100% + 7px); width: 16px }
   .flow-track strong { font-size: 16px }
 }
+@media (min-width: 981px) and (max-width: 1050px) {
+  .site-header nav button { font-size: 13px }
+}
 @media (max-width: 1050px) {
   .language { font-size: 14px; gap: 5px }
   nav button svg { display: none }
@@ -146,12 +173,14 @@
   .header-actions:after { margin-inline: 2px }
   .flow-heading h2 { font-size: 28px }
 }
-@media (max-width: 930px) {
+@media (max-width: 980px) {
   .header-row { height: auto; grid-template-columns: 1fr auto; grid-template-rows: 58px 44px; gap: 0 }
   nav { grid-column: 1/-1; grid-row: 2; height: 100%; justify-content: space-around; gap: 8px }
   nav button { height: 100% }
   nav button[aria-current]:after, nav button:hover:after { bottom: 0; height: 4px }
   nav button svg { display: inline }
+}
+@media (max-width: 930px) {
   .hero p { font-size: 15px; max-width: 54vw }
   .hero-content { padding-bottom: 50px }
   .flow-fields { gap: 8px; width: 55vw; margin-top: 16px }
@@ -220,6 +249,7 @@
 }
 @media (max-width: 540px) {
   nav button svg { display: none }
+  nav button { white-space: normal; line-height: 1.12 }
   .brand { font-size: 30px; gap: 5px }
   .brand img { width: 30px; height: 30px }
   .flow-fields { width: 100%; margin-top: 18px; gap: 7px }

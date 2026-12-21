@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import {
   ArrowRight, ArrowUp, Bookmark, BookOpen, Check, ChevronDown, Dices, Gamepad2, Github, Globe2,
-  LayoutGrid, List, Moon, Rocket, Route, Search, Sun, X,
+  LayoutGrid, List, Moon, Newspaper, Rocket, Route, Search, Sun, X,
 } from 'lucide-react'
 import { fields, languages, locales, type Language } from './data/word'
 import { byId, explain, isStarterQuery, searchWords, words, type Word, type Subject, type Sort } from './dictionary'
@@ -16,6 +16,7 @@ import { flowLink, readRoute, viewLink } from './routes'
 import { flows, phaseIndex, phaseWords } from './flows'
 import { Workflow } from './Workflow'
 import { repository } from './community'
+import { Research } from './Research'
 
 const pageSize = 18
 const subjects = ['all', ...fields] as const
@@ -37,6 +38,7 @@ function Header({ section, go, practice, count, savedPage, dark, setDark, setLan
         <button onClick={showFlow} aria-current={section === 'flow' ? 'page' : undefined}><Route />{label('workflows')}</button>
         <button onClick={() => go('#projects')} aria-current={section === 'projects' ? 'page' : undefined}><Rocket />{label('guided')}</button>
         <button onClick={() => go('#words')} aria-current={section === 'words' ? 'page' : undefined}><BookOpen />{label('library')}</button>
+        <button onClick={() => go('#research')} aria-current={section === 'research' ? 'page' : undefined}><Newspaper />{label('research')}</button>
       </nav>
       <div className="header-actions">
         {repository && <a className="icon-btn repo-link" href={repository} title="Foomword · GitHub" aria-label="Foomword · GitHub"
@@ -110,7 +112,8 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang
-    const page = flow ? label('workflowTitle').replace('{field}', label(flow)) : project ? local(project.title, lang) : section === 'projects' ? label('guided') : label('heading')
+    const page = flow ? label('workflowTitle').replace('{field}', label(flow)) : project ? local(project.title, lang)
+      : section === 'projects' ? label('guided') : section === 'research' ? label('research') : label('heading')
     document.title = `${lesson?.name.en ?? 'Foomword'} — ${page}`
   }, [lang, lesson, label, section, project, flow])
   useEffect(() => {
@@ -184,10 +187,10 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
     open(pool[Math.floor(Math.random() * pool.length)])
   }
   const starterSet = isStarterQuery(query) && subject === 'all' && !savedPage
-  const title = starterSet ? label('starters') : query.trim() ? label('results') : subject !== 'all' ? label(subject) : label(savedPage ? 'savedWords' : 'allWords')
+  const title = starterSet ? 'Lauren Tan · @poteto' : query.trim() ? label('results') : subject !== 'all' ? label(subject) : label(savedPage ? 'savedWords' : 'allWords')
   const noSaved = savedPage && savedWords.length === 0
   const lessonQueue = lesson && courseWords?.includes(lesson) ? courseWords : lesson && visible.includes(lesson) ? visible : words
-  const wordStep = lesson && section === 'words' ? phaseIndex(lesson) : -1
+  const wordStep = lesson && (section === 'words' || section === 'research') ? phaseIndex(lesson) : -1
   return <>
     <Header section={section} go={go} savedPage={savedPage} showFlow={() => go(lastFlow.current)} practice={() => setPractice(true)}
       count={savedWords.length} dark={dark} setDark={setDark} setLang={setLang} />
@@ -195,6 +198,7 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
     : project ? <ProjectPage key={project.field} project={project} step={step} go={go} open={open}
       progress={progress} setProgress={setProgress} practice={() => setPractice(true)} />
     : section === 'projects' ? <main className="projects-page"><ProjectList progress={progress} go={go} /></main>
+    : section === 'research' ? <Research open={open} />
     : <main className="dictionary-page">
       <section className="library-banner">
         <div className="wrap">
@@ -228,7 +232,7 @@ function Dictionary({ setLang }: { setLang: (value: Language) => void }) {
           </button>)}
         </div>
         <div className="toolbar">
-          <h2 id="catalog-title" aria-live="polite">{title}{!starterSet && <span className="count">{visible.length}</span>}</h2>
+          <h2 id="catalog-title" aria-live="polite">{title}<span className="count">{visible.length}</span></h2>
           <div className="view-actions">
             <Select title={label('sort')} value={sort} options={orders} change={option => { setSort(option); setLimit(pageSize) }}
               className="order" display={label} />

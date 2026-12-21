@@ -7,7 +7,7 @@ export const stageLink = (field: Field, step: number) => `#projects/${field}/${s
 export const flowLink = (field: Field, step: number) => `#flow/${field}/${step + 1}`
 
 type Route = {
-  section: 'flow' | 'projects' | 'words'
+  section: 'flow' | 'projects' | 'words' | 'research'
   project?: Field
   flow?: Field
   saved?: boolean
@@ -20,6 +20,7 @@ export function readRoute(hash: string, search = ''): Route {
   const field = fields.find(item => item === name)
   const index = Math.max(0, (Number(position) || 1) - 1)
   const step = Number.isInteger(index) ? index : 0
+  if (section === 'research') return { section, step: 0, lesson: byId.get(name) }
   if (section === 'projects') {
     return {
       section, project: field, step: field ? Math.min(step, projects[field].steps.length) : 0,
@@ -37,5 +38,6 @@ export function viewLink(route: Route) {
   if (route.flow) return flowLink(route.flow, route.step)
   if (route.project) return stageLink(route.project, route.step)
   if (route.section === 'projects') return '#projects'
+  if (route.section === 'research') return '#research'
   return route.saved ? '#saved' : '#words'
 }
